@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../../assets/style.css">
   <link rel="stylesheet" href="261127_0708_beads_Laude.css">
   <link rel="stylesheet" href="../../assets/i18n/261121_1836_language_Laude.css">
-  <script type="module" src="../../assets/i18n/261128_2032_language_Shana.js"></script>
+  <script type="module" src="../../assets/i18n/261129_1516_language_Laude.js"></script>
 </head>
 <body>
   <!-- 261126_2146 LAUDE: 2탄 8괘 구슬 — 정육면체 꼭짓점 구슬·고무줄·온도(반대 짝 자석)·구슬의 기분(JJDD). -->
@@ -178,6 +178,56 @@
       </ul>
     </section>
 
+    <!-- 261129_1516 LAUDE: 8괘구슬과 인구슬(JJDD) — 가운데 인 구슬에서 여덟 구슬까지 여의봉 -->
+    <section class="beads-text rods-section" aria-labelledby="hm-title">
+      <h2 id="hm-title">8괘구슬과 인구슬</h2>
+      <p>이번엔 여덟 구슬 한가운데에 인(人) 구슬을 놓고, 인에서 여덟 구슬까지 여의봉을 하나씩 이었습니다. 인이 여의봉을 늘이면 구슬을 밀어내고, 줄이면 끌어당깁니다. 막대를 골라 늘이고 줄여 보세요.</p>
+      <div class="beads-view">
+        <canvas id="hm" class="beads-canvas" tabindex="0" role="img" aria-label="가운데 인 구슬에서 여덟 개의 8괘 구슬까지 이은 여의봉"></canvas>
+        <div class="beads-near">
+            <label class="beads-label" for="hm-len">고른 막대 길이</label>
+            <div class="beads-temp-row">
+              <span class="rods-end" aria-hidden="true">×0.2</span>
+              <input type="range" id="hm-len" min="-1.61" max="1.61" step="0.01" value="0" aria-valuetext="×1.00" disabled>
+              <span class="rods-end" aria-hidden="true">×5</span>
+            </div>
+            <div class="beads-presets">
+              <button type="button" class="beads-chip" data-hm-act="shrink" disabled>줄어들어라!</button>
+              <button type="button" class="beads-chip" data-hm-act="grow" disabled>늘어나라!</button>
+              <button type="button" class="beads-chip" data-hm-act="reset" disabled>처음 길이로</button>
+              <button type="button" class="beads-chip" data-hm-act="all-reset">모두 처음으로</button>
+            </div>
+            <p class="rods-meet" id="hm-touch" aria-live="polite" hidden><span aria-hidden="true">🤝</span> <span id="hm-touch-names"></span> — <span>인 구슬에 맞닿았습니다!</span></p>
+            <p class="beads-stats rods-near-stats" aria-live="polite"><span>고른 막대</span> <b id="hm-count">0</b> · <span>길이</span> <b id="hm-mul">—</b> · <span>다른 막대의 변형</span> <b id="hm-strain">0%</b></p>
+        </div>
+        <p class="beads-hint">구슬이나 막대를 화면에서 누르거나 아래 버튼으로 고르세요. 한 손가락으로 돌리고, 두 손가락으로 키우거나 줄입니다. 두 번 누르면 처음 자리로 돌아옵니다.</p>
+        <div class="beads-panel">
+          <p class="beads-label" id="hm-g-label">한꺼번에 고르기</p>
+          <div class="beads-pairs" role="group" aria-labelledby="hm-g-label">
+            <button type="button" class="beads-chip" data-hm-group="all">모두 8개</button>
+            <button type="button" class="beads-chip" data-hm-group="0-1">위 효가 양인 넷</button>
+            <button type="button" class="beads-chip" data-hm-group="0-0">위 효가 음인 넷</button>
+            <button type="button" class="beads-chip" data-hm-group="1-1">가운데 효가 양인 넷</button>
+            <button type="button" class="beads-chip" data-hm-group="1-0">가운데 효가 음인 넷</button>
+            <button type="button" class="beads-chip" data-hm-group="2-1">아래 효가 양인 넷</button>
+            <button type="button" class="beads-chip" data-hm-group="2-0">아래 효가 음인 넷</button>
+            <button type="button" class="beads-chip" data-hm-group="none">고르기 지우기</button>
+          </div>
+          <p class="rods-opp-row"><button type="button" class="beads-chip rods-opp-btn" id="hm-edge" aria-pressed="true"><span data-edge="true">모서리 막대: 넣음</span><span data-edge="false" hidden>모서리 막대: 뺌</span></button></p>
+          <p class="beads-label" id="hm-one-label">하나씩 고르기</p>
+          <div class="rods-chips" id="hm-chips" role="group" aria-labelledby="hm-one-label"></div>
+        </div>
+        <p class="beads-error" id="hm-error" hidden>팔괘 자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>
+      </div>
+      <ul>
+        <li>인에서 구슬까지 여덟 막대는 처음에 모두 같은 길이입니다. 정육면체 한가운데에서 꼭짓점까지의 거리라서 모서리 길이의 √3/2배입니다.</li>
+        <li>여덟 막대를 모두 함께 늘이거나 줄이면 정육면체가 모양 그대로 커지거나 작아지려 하고, 모서리 막대가 버팁니다.</li>
+        <li>한 효가 양인 넷을 함께 늘이면 그 쪽 면이 통째로 인에게서 멀어집니다. 음인 넷을 늘이면 반대쪽 면이 멀어집니다.</li>
+        <li>모서리 막대를 빼면 구슬은 인에서 뻗은 막대를 따라서만 움직입니다. 넣으면 이웃 구슬이 함께 끌려가거나 밀리며 버팁니다(다른 막대의 변형).</li>
+        <li>막대를 ×0.2까지 줄이면 그 구슬이 가운데 인 구슬에 맞닿습니다. 여덟 구슬이 모두 인에 모일 수도 있습니다.</li>
+      </ul>
+    </section>
+
     <p class="try beads-back"><a href="../more/">← 8면체로</a> · <a href="../">← 8괘로</a> · <a href="../../">아이역 홈으로</a></p>
   </main>
 
@@ -186,5 +236,6 @@
   </footer>
   <script type="module" src="261128_2101_beads_Shana.js"></script>
   <script type="module" src="261128_2101_rods_Shana.js"></script>
+  <script type="module" src="261129_1516_human_Laude.js"></script>
 </body>
 </html>

@@ -9,9 +9,9 @@
   <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/style.css">
-  <link rel="stylesheet" href="261127_0708_beads_Laude.css">
+  <link rel="stylesheet" href="261130_0739_beads_Laude.css">
   <link rel="stylesheet" href="../../assets/i18n/261121_1836_language_Laude.css">
-  <script type="module" src="../../assets/i18n/261130_0649_language_Laude.js"></script>
+  <script type="module" src="../../assets/i18n/261130_0739_language_Laude.js"></script>
 </head>
 <body>
   <!-- 261126_2146 LAUDE: 2탄 8괘 구슬 — 정육면체 꼭짓점 구슬·고무줄·온도(반대 짝 자석)·구슬의 기분(JJDD). -->
@@ -27,11 +27,23 @@
 
   <main class="beads-page">
     <p class="eyebrow">아이역 · 8괘 더 알아보기 2탄</p>
-    <h1>8괘 구슬</h1>
+    <h1 id="beads-top">8괘 구슬</h1>
     <p class="beads-sub">밀고 당기고, 마주 보고 토라지는 여덟 구슬</p>
     <p class="beads-intro">구의 중심에서 같은 거리, 여덟 방향에 8괘 구슬을 놓고 한 효 차이인 구슬끼리 고무줄로 엮었습니다. 온도를 바꾸면 반대 짝 구슬이 자석처럼 끌리거나 밀어냅니다. 나머지 구슬과 고무줄이 어떻게 변하는지 돌려 가며 살펴보세요.</p>
 
-    <section class="beads-view" aria-label="고무줄로 엮은 여덟 개의 8괘 구슬">
+    <!-- 261130_0739 LAUDE: 이 페이지 장 바로 가기(JJDD) -->
+    <nav class="beads-toc" aria-label="이 페이지 바로 가기">
+      <p class="beads-label">이 페이지 바로 가기</p>
+      <ul>
+        <li><a href="#beads-start">고무줄로 엮은 8구슬</a></li>
+        <li><a href="#x-title">구슬과 고무줄의 규칙</a></li>
+        <li><a href="#e-title">온도 실험</a></li>
+        <li><a href="#rods-title">8구슬 여의봉</a></li>
+        <li><a href="#hm-title">8괘구슬과 인구슬</a></li>
+      </ul>
+    </nav>
+
+    <section class="beads-view" id="beads-start" aria-label="고무줄로 엮은 여덟 개의 8괘 구슬">
       <canvas id="beads" class="beads-canvas" tabindex="0" role="img" aria-label="고무줄로 엮은 여덟 개의 8괘 구슬"></canvas>
       <!-- 261126_2255 LAUDE: 온도 막대를 그림 바로 아래로(JJDD: 모바일에서 그림과 함께 보이게) -->
       <div class="beads-near">
@@ -126,6 +138,7 @@
       </ul>
       <p class="beads-note">얼굴(괘상)이 우리 쪽을 보면 또렷하고, 옆을 보면 납작해지고, 등을 돌리면 흐려집니다.</p>
       <p class="beads-note">이 그림은 간단한 물리 모형입니다. 고무줄은 늘어날 때만 당기고, 자석 힘은 거리와 상관없이 일정하며, 구슬은 부딪치면 튕깁니다. 얼굴 방향은 기분을 보여 주는 연출이고 위치 계산에는 들어가지 않습니다.</p>
+      <p class="beads-jump"><a href="#beads-top"><span aria-hidden="true">↑</span> <span>맨 위로</span></a> · <a href="../more/">← 8면체로</a> · <a href="../">← 8괘로</a></p>
     </section>
 
     <!-- 261126_2206 LAUDE: 8구슬 여의봉(JJDD) — 막대를 골라 늘이고 줄이기 -->
@@ -176,6 +189,7 @@
         <li>반대 짝 막대를 ×0.2까지 줄이면 반대 짝 구슬이 가운데에서 맞닿습니다. 길이 눈금은 가운데가 처음 길이(×1)이고, 왼쪽 끝 ×0.2와 오른쪽 끝 ×5가 같은 배율만큼 떨어져 있습니다.</li>
         <li>고무줄과 달리 여의봉은 밀 수도 있어서, 줄이면 양 끝 구슬을 끌어당기고 늘이면 밀어냅니다.</li>
       </ul>
+      <p class="beads-jump"><a href="#beads-top"><span aria-hidden="true">↑</span> <span>맨 위로</span></a> · <a href="../more/">← 8면체로</a> · <a href="../">← 8괘로</a></p>
     </section>
 
     <!-- 261129_1516 LAUDE: 8괘구슬과 인구슬(JJDD) — 가운데 인 구슬에서 여덟 구슬까지 여의봉 -->
@@ -226,6 +240,7 @@
         <li>모서리 막대를 빼면 구슬은 인에서 뻗은 막대를 따라서만 움직입니다. 넣으면 이웃 구슬이 함께 끌려가거나 밀리며 버팁니다(다른 막대의 변형).</li>
         <li>막대를 ×0.2까지 줄이면 그 구슬이 가운데 인 구슬에 맞닿습니다. 여덟 구슬이 모두 인에 모일 수도 있습니다.</li>
       </ul>
+      <p class="beads-jump"><a href="#beads-top"><span aria-hidden="true">↑</span> <span>맨 위로</span></a> · <a href="../more/">← 8면체로</a> · <a href="../">← 8괘로</a></p>
     </section>
 
     <p class="try beads-back"><a href="../more/">← 8면체로</a> · <a href="../">← 8괘로</a> · <a href="../../">아이역 홈으로</a></p>

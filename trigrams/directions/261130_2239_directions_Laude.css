@@ -1,0 +1,10 @@
+/* 261130_2239 LAUDE: 인과 8방 페이지. 8괘 구슬·64괘 알아보기 모양을 함께 씀. */
+.dr-stepno { text-align: center; margin: 0.2rem 0; font-weight: 700; color: var(--seal); font-variant-numeric: tabular-nums; }
+.dr-cap { min-height: 7.5rem; }
+.dr-info { text-align: center; min-height: 3.2em; }
+.dr-info b { color: var(--seal); }
+.dr-glyph { display: inline-grid; gap: 3px; width: 26px; vertical-align: middle; margin-right: 0.35rem; }
+.dr-glyph i { display: block; height: 3.5px; background: var(--ink); }
+.dr-glyph i.yin { background: linear-gradient(90deg, var(--ink) 42%, transparent 42% 58%, var(--ink) 58%); }
+.dr-bin { font: 700 0.95rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+.sp-nav .beads-chip { font-weight: 600; }

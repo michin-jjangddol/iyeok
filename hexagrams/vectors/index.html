@@ -11,9 +11,9 @@
   <link rel="stylesheet" href="../../assets/style.css">
   <link rel="stylesheet" href="../../trigrams/beads/261130_0739_beads_Laude.css">
   <link rel="stylesheet" href="../space/261130_1314_space_Laude.css">
-  <link rel="stylesheet" href="261130_2157_vectors_Laude.css">
+  <link rel="stylesheet" href="261130_2228_vectors_Laude.css">
   <link rel="stylesheet" href="../../assets/i18n/261121_1836_language_Laude.css">
-  <script type="module" src="../../assets/i18n/261130_2157_language_Laude.js"></script>
+  <script type="module" src="../../assets/i18n/261130_2228_language_Laude.js"></script>
 </head>
 <body>
   <!-- 261130_1841 LAUDE: 64괘 단위벡터 좌표(JJDD 제목) — 여섯 효 = 여섯 축, 성분 ±1/√6, 길이 1. 64괘 알아보기 아래 추가 메뉴. -->
@@ -73,8 +73,18 @@
       <p class="sp-info" id="vc-sum-info" aria-live="polite"></p>
     </section>
 
+
+    <!-- 261130_2228 LAUDE: 곱하기 규칙(JJDD) -->
+    <section class="beads-text" aria-labelledby="vc-mul-title">
+      <h2 id="vc-mul-title">땅 괘 × 하늘 괘: 곱한 좌표</h2>
+      <p>이번엔 두 8괘를 효끼리 곱합니다. 양(+1)과 음(−1)을 곱하는 셈이라, 같은 효끼리는 양(+1 × +1 = +1, −1 × −1 = +1)이 되고 다른 효끼리는 음(−1)이 됩니다. 그래서 곱한 좌표는 다시 8괘 하나가 됩니다. 위아래가 같은 괘(중천건, 중지곤 …)는 곱이 건이고, 위아래가 반대괘인 괘(천지비, 지천태 …)는 곱이 곤입니다. 세 칸 곱을 더한 값(내적)은 3 − 2 × (다른 효 수)라서 3, 1, −1, −3 가운데 하나입니다. 64괘가 8괘 자리에 8개씩 모입니다.</p>
+      <canvas id="vc3dx" class="beads-canvas sp-canvas" tabindex="0" role="img" aria-label="땅 괘와 하늘 괘를 효끼리 곱한 8괘 자리 3차원 그래프"></canvas>
+      <p class="beads-hint">한 손가락으로 돌리고, 두 손가락으로 키웁니다. 고른 괘는 인 → 땅 괘(녹색), 인 → 하늘 괘(파랑), 인 → 곱(보라) 화살표로 보입니다. 꼭짓점마다 8괘씩 모입니다.</p>
+      <p class="sp-info" id="vc-mul-info" aria-live="polite"></p>
+    </section>
+
     <section class="beads-text" aria-labelledby="vc-table-title">
-      <h2 id="vc-table-title">64괘 더한 좌표 표</h2>
+      <h2 id="vc-table-title">64괘 더한 좌표 · 곱한 좌표 표</h2>
       <p class="beads-note">땅 괘·하늘 괘 칸은 +1(양)과 −1(음), 더한 좌표 칸은 −2 · 0 · +2입니다. 길이는 0, 2, 2√2 ≈ 2.83, 2√3 ≈ 3.46 가운데 하나입니다. 단위벡터(길이 1)로 보려면 모든 숫자를 √3으로 나누면 됩니다. 줄을 누르면 그 괘를 고릅니다. 표는 옆으로 밀어 볼 수 있습니다.</p>
       <div class="vc-order" role="group" aria-label="차례">
         <button type="button" class="beads-chip" data-order="binary" aria-pressed="true">000 000 → 111 111 차례</button>
@@ -83,8 +93,8 @@
       <div class="vc-wrap">
         <table class="vc-table" id="vc-table">
           <thead>
-            <tr><th rowspan="2" scope="col">이진수</th><th rowspan="2" scope="col">괘상</th><th rowspan="2" scope="col">이름</th><th colspan="3" scope="colgroup" class="vc-h-up">하늘 괘 (6~4효)</th><th colspan="3" scope="colgroup" class="vc-h-lo">땅 괘 (3~1효)</th><th colspan="3" scope="colgroup" class="vc-h-sum">더한 좌표</th><th rowspan="2" scope="col">길이</th><th rowspan="2" scope="col">같은 자리</th><th rowspan="2" scope="col">번호</th></tr>
-            <tr><th scope="col">천</th><th scope="col">지</th><th scope="col">인</th><th scope="col">천</th><th scope="col">지</th><th scope="col">인</th><th scope="col">천</th><th scope="col">지</th><th scope="col">인</th></tr>
+            <tr><th rowspan="2" scope="col">이진수</th><th rowspan="2" scope="col">괘상</th><th rowspan="2" scope="col">이름</th><th colspan="3" scope="colgroup" class="vc-h-up">하늘 괘 (6~4효)</th><th colspan="3" scope="colgroup" class="vc-h-lo">땅 괘 (3~1효)</th><th colspan="3" scope="colgroup" class="vc-h-sum">더한 좌표</th><th rowspan="2" scope="col">길이</th><th rowspan="2" scope="col">같은 자리</th><th colspan="3" scope="colgroup" class="vc-h-mul">곱한 좌표</th><th rowspan="2" scope="col" class="vc-h-mul">곱 괘</th><th rowspan="2" scope="col" class="vc-h-mul">내적</th><th rowspan="2" scope="col">번호</th></tr>
+            <tr><th scope="col">천</th><th scope="col">지</th><th scope="col">인</th><th scope="col">천</th><th scope="col">지</th><th scope="col">인</th><th scope="col">천</th><th scope="col">지</th><th scope="col">인</th><th scope="col">천</th><th scope="col">지</th><th scope="col">인</th></tr>
           </thead>
           <tbody></tbody>
         </table>
@@ -99,6 +109,6 @@
   <footer class="site-footer">
     <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
   </footer>
-  <script type="module" src="261130_2157_vectors_Laude.js"></script>
+  <script type="module" src="261130_2228_vectors_Laude.js"></script>
 </body>
 </html>

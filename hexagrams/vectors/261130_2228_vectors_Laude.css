@@ -1,0 +1,85 @@
+/* 261130_2228 LAUDE: 원본 261130_2157_vectors_Laude.css. 곱(보라). */
+/* 261130_2157 LAUDE: 원본 261130_2150_vectors_Laude.css. 색 약속: 아래 괘(땅) 녹색, 위 괘(하늘) 파랑, 더한 벡터 빨강. */
+/* 261130_2150 LAUDE: 원본 261130_1938_vectors_Laude.css. 위 괘 · 아래 괘 고르기 두 줄. */
+/* 261130_1938 LAUDE: 원본 261130_1848_vectors_Laude.css. 이진수 차례, 벡터 값, 8×8 격자, 막대 그림. */
+/* 261130_1848 LAUDE: 원본 261130_1841_vectors_Laude.css. 열 머리에 효 번호. */
+/* 261130_1841 LAUDE: 64괘 단위벡터 좌표 페이지. */
+.vc-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--rule); border-radius: 10px; }
+.vc-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.vc-table th, .vc-table td { padding: 0.3rem 0.4rem; border-bottom: 1px dashed var(--rule); text-align: center; white-space: nowrap; }
+.vc-table thead th { background: var(--paper-deep); color: var(--seal); font-weight: 700; position: sticky; top: 0; }
+.vc-table td.vc-name { text-align: left; }
+.vc-table td.vc-p { color: #a8432f; font-weight: 700; }
+.vc-table td.vc-m { color: #2f6fb5; }
+.vc-table tr.is-pick td { background: rgba(168, 67, 47, 0.08); }
+.vc-glyph { display: inline-grid; gap: 2px; width: 18px; vertical-align: middle; }
+.vc-glyph i { display: block; height: 2.5px; background: var(--ink); }
+.vc-glyph i.yin { background: linear-gradient(90deg, var(--ink) 42%, transparent 42% 58%, var(--ink) 58%); }
+.vc-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.5rem 0; }
+.vc-pick label { display: grid; gap: 0.2rem; font-size: 0.8rem; color: var(--ink-soft); }
+.vc-pick select { padding: 0.4rem 0.5rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; }
+.vc-angle { text-align: center; min-height: 1.6em; }
+.vc-angle b { color: var(--seal); }
+.vc-pick select, .vc-wrap { touch-action: manipulation; }
+.vc-yao { display: block; font-size: 0.62rem; font-weight: 500; color: var(--ink-soft); }
+
+.vc-table td.vc-bin { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.04em; }
+.vc-table td.vc-no { color: var(--ink-soft); font-size: 0.75rem; }
+.vc-han { color: var(--ink-soft); font-size: 0.75rem; }
+.vc-bars { display: inline-grid; grid-template-columns: repeat(6, 5px); gap: 2px; height: 22px; align-items: stretch; vertical-align: middle; }
+.vc-bars i { display: block; position: relative; }
+.vc-bars i::after { content: ""; position: absolute; left: 0; right: 0; }
+.vc-bars i.up::after { top: 0; height: 50%; background: #a8432f; }
+.vc-bars i.down::after { bottom: 0; height: 50%; background: #2f6fb5; }
+.vc-bars { background: linear-gradient(transparent calc(50% - 0.5px), var(--rule) calc(50% - 0.5px), var(--rule) calc(50% + 0.5px), transparent calc(50% + 0.5px)); }
+.vc-table tbody tr { cursor: pointer; }
+.vc-order { display: flex; justify-content: center; gap: 0.35rem; margin: 0.4rem 0; }
+.vc-grid { display: grid; grid-template-columns: 2.2rem repeat(8, 1fr); gap: 2px; max-width: 28rem; margin: 0.6rem auto; }
+.vc-g-head { font: 600 0.58rem ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink-soft); display: grid; place-items: center; }
+.vc-g-cell { aspect-ratio: 1; display: grid; place-items: center; padding: 0; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); cursor: pointer; touch-action: manipulation; }
+.vc-g-cell.is-pick { border-color: var(--seal); box-shadow: inset 0 0 0 2px var(--seal); }
+.vc-glyph-s { width: 14px; gap: 1.5px; }
+.vc-glyph-s i { height: 2px; }
+.vc-table td.vc-sum { font-weight: 800; }
+.vc-table td.vc-z { color: var(--ink-soft); }
+.vc-table td.vc-len { font-size: 0.78rem; }
+.vc-table tr.is-cur td { background: rgba(168, 67, 47, 0.16); }
+#vc3d { margin-top: 0.4rem; }
+
+.vc-pick2 { display: grid; gap: 0.45rem; max-width: 28rem; margin: 0.6rem auto; }
+.vc-pick2-label { font-size: 0.8rem; font-weight: 700; color: var(--seal); margin: 0.2rem 0 0; }
+.vc-trow { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; }
+.vc-t-btn { display: grid; justify-items: center; gap: 2px; padding: 0.35rem 0 0.25rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; touch-action: manipulation; }
+.vc-t-btn[aria-pressed="true"] { border-color: var(--seal); box-shadow: inset 0 0 0 2px var(--seal); color: var(--seal); }
+.vc-glyph-t { width: 20px; gap: 2.5px; }
+.vc-glyph-t i { height: 3px; }
+.vc-t-name { font-size: 0.72rem; font-weight: 700; }
+.vc-t-code { font: 600 0.58rem ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink-soft); }
+.vc-chosen { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.6rem; margin-top: 0.3rem; font-size: 1rem; }
+.vc-chosen .vc-bin { font: 700 0.95rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+.vc-glyph-big { width: 30px; gap: 3px; }
+.vc-glyph-big i { height: 3.5px; }
+.vc-chosen b { color: var(--seal); }
+
+:root { --vc-up: #2f6fb5; --vc-lo: #2e8b57; --vc-sum: #c0392b; }
+#vc-up .vc-t-btn[aria-pressed="true"] { border-color: var(--vc-up); box-shadow: inset 0 0 0 2px var(--vc-up); color: var(--vc-up); background: rgba(47, 111, 181, 0.08); }
+#vc-lo .vc-t-btn[aria-pressed="true"] { border-color: var(--vc-lo); box-shadow: inset 0 0 0 2px var(--vc-lo); color: var(--vc-lo); background: rgba(46, 139, 87, 0.08); }
+.vc-pick2-label.is-up { color: var(--vc-up); }
+.vc-pick2-label.is-lo { color: var(--vc-lo); }
+.vc-chosen b { color: var(--vc-sum); }
+.vc-c-up { color: var(--vc-up); font-weight: 700; }
+.vc-c-lo { color: var(--vc-lo); font-weight: 700; }
+.vc-c-sum { color: var(--vc-sum); font-weight: 800; }
+.vc-table td.vc-up { background: rgba(47, 111, 181, 0.06); }
+.vc-table td.vc-lo { background: rgba(46, 139, 87, 0.07); }
+.vc-table td.vc-sum { background: rgba(192, 57, 43, 0.06); }
+.vc-table th.vc-h-up { color: var(--vc-up); }
+.vc-table th.vc-h-lo { color: var(--vc-lo); }
+.vc-table th.vc-h-sum { color: var(--vc-sum); }
+
+:root { --vc-mul: #8e44ad; }
+.vc-c-mul { color: var(--vc-mul); font-weight: 800; }
+.vc-table td.vc-mul { background: rgba(142, 68, 173, 0.07); font-weight: 800; }
+.vc-table td.vc-mul-name { color: var(--vc-mul); font-weight: 700; }
+.vc-table th.vc-h-mul { color: var(--vc-mul); }
+#vc3dx { margin-top: 0.4rem; }

@@ -13,9 +13,10 @@
   <link rel="stylesheet" href="../space/261130_1314_space_Laude.css">
   <link rel="stylesheet" href="261130_2228_vectors_Laude.css">
   <link rel="stylesheet" href="../../assets/i18n/261121_1836_language_Laude.css">
-  <script type="module" src="../../assets/i18n/261201_0705_language_Laude.js"></script>
+  <script type="module" src="../../assets/i18n/261201_0718_language_Laude.js"></script>
 </head>
 <body>
+  <!-- 261201_0718 LAUDE: 3차원 그림 조작을 공용 조작(두 손가락 사이를 가운데로 확대, 함께 끌면 옮기기)으로 맞춤(JJDD). -->
   <!-- 261130_1841 LAUDE: 64괘 단위벡터 좌표(JJDD 제목) — 여섯 효 = 여섯 축, 성분 ±1/√6, 길이 1. 64괘 알아보기 아래 추가 메뉴. -->
   <header class="site-header">
     <a class="brand" href="../../" aria-label="아이역 홈">
@@ -69,7 +70,7 @@
       <h2 id="vc-sum-title">땅 괘 + 하늘 괘: 더한 좌표</h2>
       <p>64괘는 아래 괘(땅)와 위 괘(하늘) 두 8괘로 되어 있습니다. 두 8괘를 3차원 벡터로 보고(효가 양이면 +1, 음이면 −1, 1효부터 인·지·천) 더하면, 같은 효끼리는 2배가 되고(+2 또는 −2) 다른 효끼리는 지워집니다(0). 그래서 더한 좌표는 축마다 −2, 0, +2 가운데 하나이고, 64괘가 27자리에 모입니다.</p>
       <canvas id="vc3d" class="beads-canvas sp-canvas" tabindex="0" role="img" aria-label="땅 괘 벡터와 하늘 괘 벡터를 더한 27자리 3차원 그래프"></canvas>
-      <p class="beads-hint">한 손가락으로 돌리고, 두 손가락으로 키웁니다. 점 옆 숫자는 그 자리에 모이는 괘의 수입니다. 고른 괘는 인 → 땅 괘(녹색), 거기서 하늘 괘만큼 더(파랑), 그리고 인 → 더한 끝(빨강) 화살표로 보입니다. 옅은 파랑 점선은 인에서 바로 그린 하늘 괘입니다.</p>
+      <p class="beads-hint">한 손가락으로 돌리고, 두 손가락을 벌리거나 오므리면 손가락 사이를 가운데로 키우거나 줄이며, 두 손가락을 함께 끌면 옮겨집니다(컴퓨터: 휠, 오른쪽 버튼이나 Shift 끌기). 두 번 누르면 처음 보기로 돌아옵니다. 점 옆 숫자는 그 자리에 모이는 괘의 수입니다. 고른 괘는 인 → 땅 괘(녹색), 거기서 하늘 괘만큼 더(파랑), 그리고 인 → 더한 끝(빨강) 화살표로 보입니다. 옅은 파랑 점선은 인에서 바로 그린 하늘 괘입니다.</p>
       <p class="sp-info" id="vc-sum-info" aria-live="polite"></p>
     </section>
 
@@ -79,7 +80,7 @@
       <h2 id="vc-mul-title">땅 괘 × 하늘 괘: 곱한 좌표</h2>
       <p>이번엔 두 8괘를 효끼리 곱합니다. 양(+1)과 음(−1)을 곱하는 셈이라, 같은 효끼리는 양(+1 × +1 = +1, −1 × −1 = +1)이 되고 다른 효끼리는 음(−1)이 됩니다. 그래서 곱한 좌표는 다시 8괘 하나가 됩니다. 위아래가 같은 괘(중천건, 중지곤 …)는 곱이 건이고, 위아래가 반대괘인 괘(천지비, 지천태 …)는 곱이 곤입니다. 세 칸 곱을 더한 값(내적)은 3 − 2 × (다른 효 수)라서 3, 1, −1, −3 가운데 하나입니다. 64괘가 8괘 자리에 8개씩 모입니다.</p>
       <canvas id="vc3dx" class="beads-canvas sp-canvas" tabindex="0" role="img" aria-label="땅 괘와 하늘 괘를 효끼리 곱한 8괘 자리 3차원 그래프"></canvas>
-      <p class="beads-hint">한 손가락으로 돌리고, 두 손가락으로 키웁니다. 고른 괘는 인 → 땅 괘(녹색), 인 → 하늘 괘(파랑), 인 → 곱(보라) 화살표로 보입니다. 꼭짓점마다 8괘씩 모입니다.</p>
+      <p class="beads-hint">한 손가락으로 돌리고, 두 손가락을 벌리거나 오므리면 손가락 사이를 가운데로 키우거나 줄이며, 두 손가락을 함께 끌면 옮겨집니다(컴퓨터: 휠, 오른쪽 버튼이나 Shift 끌기). 두 번 누르면 처음 보기로 돌아옵니다. 고른 괘는 인 → 땅 괘(녹색), 인 → 하늘 괘(파랑), 인 → 곱(보라) 화살표로 보입니다. 꼭짓점마다 8괘씩 모입니다.</p>
       <p class="sp-info" id="vc-mul-info" aria-live="polite"></p>
     </section>
 
@@ -109,6 +110,6 @@
   <footer class="site-footer">
     <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
   </footer>
-  <script type="module" src="261130_2228_vectors_Laude.js"></script>
+  <script type="module" src="261201_0718_vectors_Laude.js"></script>
 </body>
 </html>

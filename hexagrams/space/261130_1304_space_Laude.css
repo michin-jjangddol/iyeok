@@ -1,0 +1,24 @@
+/* 261130_1304 LAUDE: 원본 261130_1251_space_Laude.css. 진하기 막대를 그림 바로 아래에(JJDD). */
+/* 261130_1251 LAUDE: 64괘 알아보기(3차원 형상) 페이지. 8괘 구슬 페이지 모양(261130_0739_beads_Laude.css)을 함께 씀. */
+.sp-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; margin: 0.4rem 0 0.6rem; }
+.sp-step { min-width: 2.4rem; font-weight: 600; }
+.sp-cap { max-width: 28rem; margin: 0 auto 0.6rem; }
+.sp-cap p { margin: 0.35rem 0; font-size: 0.95rem; }
+.sp-step-title { margin: 0.2rem 0 0.3rem !important; font-size: 1.05rem !important; color: var(--seal); }
+.sp-canvas { touch-action: none; }
+.sp-nav { margin-top: 0.6rem; }
+.sp-nav .beads-chip { font-weight: 600; }
+.sp-zoom .beads-chip { font-size: 0.8rem; }
+.sp-pick { max-width: 28rem; margin: 0.6rem auto; text-align: center; }
+.sp-pick select { width: 100%; max-width: 20rem; padding: 0.45rem 0.6rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; }
+.sp-info { min-height: 1.6em; margin: 0.4rem 0; font-size: 0.92rem; }
+.sp-info b { color: var(--seal); }
+.sp-hand { text-align: center; margin: 0.2rem 0 0.6rem; }
+.sp-alpha { display: grid; gap: 0.25rem; max-width: 22rem; margin: 0 auto; }
+.sp-alpha input { width: 100%; }
+.sp-page .beads-chip, .sp-page select, .sp-canvas { touch-action: manipulation; }
+.sp-canvas { touch-action: none; }
+.sp-alpha-near { margin: 0.7rem auto 0.3rem; padding: 0.5rem 0.8rem; border: 1px solid var(--rule); border-radius: 10px; }
+/* 화면이 잘리지 않게: 이름과 막대를 한 줄에, 작게 */
+.sp-alpha-near { grid-template-columns: minmax(0, 9.5rem) 1fr; align-items: center; column-gap: 0.6rem; row-gap: 0.15rem; padding: 0.35rem 0.7rem; }
+.sp-alpha-near .beads-label { margin: 0; font-size: 0.74rem; line-height: 1.3; }

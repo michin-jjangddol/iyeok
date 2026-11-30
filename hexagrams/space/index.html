@@ -10,7 +10,7 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/style.css">
   <link rel="stylesheet" href="../../trigrams/beads/261130_0739_beads_Laude.css">
-  <link rel="stylesheet" href="261130_1251_space_Laude.css">
+  <link rel="stylesheet" href="261130_1304_space_Laude.css">
   <link rel="stylesheet" href="../../assets/i18n/261121_1836_language_Laude.css">
   <script type="module" src="../../assets/i18n/261130_1251_language_Laude.js"></script>
 </head>
@@ -75,6 +75,13 @@
       </div>
 
       <canvas id="sp" class="beads-canvas sp-canvas" tabindex="0" role="img" aria-label="인지천 세 축과 8괘, 64괘의 3차원 형상"></canvas>
+      <!-- 261130 LAUDE: 진하기 막대를 그림 바로 아래로(JJDD) -->
+        <div class="sp-alpha sp-alpha-near" id="sp-alpha">
+          <label class="beads-label" for="sp-in">안쪽 진하기 (땅 정육면체·구)</label>
+          <input type="range" id="sp-in" min="0" max="100" value="70">
+          <label class="beads-label" for="sp-out">바깥 진하기 (하늘 정육면체·작은 구)</label>
+          <input type="range" id="sp-out" min="0" max="100" value="45">
+        </div>
       <div class="beads-presets sp-nav">
         <button type="button" class="beads-chip" id="sp-prev">← 이전 단계</button>
         <button type="button" class="beads-chip" id="sp-next">다음 단계 →</button>
@@ -103,12 +110,6 @@
           <button type="button" class="beads-chip" id="sp-right">오른손 기본으로</button>
         </div>
         <p class="beads-stats sp-hand" aria-live="polite"><span data-hand="right">지금은 오른손 약속입니다.</span><span data-hand="left" hidden>지금은 왼손 약속입니다(거울에 비친 모습).</span></p>
-        <div class="sp-alpha" id="sp-alpha">
-          <label class="beads-label" for="sp-in">안쪽 진하기 (땅 정육면체·구)</label>
-          <input type="range" id="sp-in" min="0" max="100" value="70">
-          <label class="beads-label" for="sp-out">바깥 진하기 (하늘 정육면체·작은 구)</label>
-          <input type="range" id="sp-out" min="0" max="100" value="45">
-        </div>
       </div>
       <p class="beads-error" id="sp-error" hidden>괘 자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>
     </section>

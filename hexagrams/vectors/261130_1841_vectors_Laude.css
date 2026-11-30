@@ -1,0 +1,18 @@
+/* 261130_1841 LAUDE: 64괘 단위벡터 좌표 페이지. */
+.vc-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--rule); border-radius: 10px; }
+.vc-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.vc-table th, .vc-table td { padding: 0.3rem 0.4rem; border-bottom: 1px dashed var(--rule); text-align: center; white-space: nowrap; }
+.vc-table thead th { background: var(--paper-deep); color: var(--seal); font-weight: 700; position: sticky; top: 0; }
+.vc-table td.vc-name { text-align: left; }
+.vc-table td.vc-p { color: #a8432f; font-weight: 700; }
+.vc-table td.vc-m { color: #2f6fb5; }
+.vc-table tr.is-pick td { background: rgba(168, 67, 47, 0.08); }
+.vc-glyph { display: inline-grid; gap: 2px; width: 18px; vertical-align: middle; }
+.vc-glyph i { display: block; height: 2.5px; background: var(--ink); }
+.vc-glyph i.yin { background: linear-gradient(90deg, var(--ink) 42%, transparent 42% 58%, var(--ink) 58%); }
+.vc-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.5rem 0; }
+.vc-pick label { display: grid; gap: 0.2rem; font-size: 0.8rem; color: var(--ink-soft); }
+.vc-pick select { padding: 0.4rem 0.5rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; }
+.vc-angle { text-align: center; min-height: 1.6em; }
+.vc-angle b { color: var(--seal); }
+.vc-pick select, .vc-wrap { touch-action: manipulation; }

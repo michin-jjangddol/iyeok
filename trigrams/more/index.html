@@ -11,9 +11,10 @@
   <link rel="stylesheet" href="../../assets/style.css">
   <link rel="stylesheet" href="261126_2110_octa_Laude.css">
   <link rel="stylesheet" href="../../assets/i18n/261121_1836_language_Laude.css">
-  <script type="module" src="../../assets/i18n/261201_0705_language_Laude.js"></script>
+  <script type="module" src="../../assets/i18n/261201_0718_language_Laude.js"></script>
 </head>
 <body>
+  <!-- 261201_0718 LAUDE: 3차원 그림 조작을 공용 조작(두 손가락 사이를 가운데로 확대, 함께 끌면 옮기기)으로 맞춤(JJDD). -->
   <!-- 261126_2110 LAUDE: 8괘 더 알아보기 — 투명한 정팔면체 위의 8괘(효 = 축 배치), 규칙·다른 배치 견주기·전개도(JJDD). -->
   <header class="site-header">
     <a class="brand" href="../../" aria-label="아이역 홈">
@@ -32,7 +33,7 @@
 
     <section class="octa-view" aria-label="8괘를 면에 놓은 투명한 정팔면체">
       <canvas id="octa" class="octa-canvas" tabindex="0" role="img" aria-label="8괘를 면에 놓은 투명한 정팔면체"></canvas>
-      <p class="octa-hint">한 손가락(마우스)으로 돌리고, 두 손가락(휠)으로 키우거나 줄입니다. 두 번 누르면 처음 자리로 돌아옵니다. 면을 누르면 그 면의 이웃이 보입니다.</p>
+      <p class="octa-hint">한 손가락으로 돌리고, 두 손가락을 벌리거나 오므리면 손가락 사이를 가운데로 키우거나 줄이며, 두 손가락을 함께 끌면 옮겨집니다(컴퓨터: 휠, 오른쪽 버튼이나 Shift 끌기). 두 번 누르면 처음 보기로 돌아옵니다. 면을 누르면 그 면의 이웃이 보입니다.</p>
       <div class="octa-controls">
         <button type="button" class="octa-btn" data-act="left" aria-label="왼쪽으로 돌리기">↺</button>
         <button type="button" class="octa-btn" data-act="right" aria-label="오른쪽으로 돌리기">↻</button>
@@ -170,6 +171,6 @@
   <footer class="site-footer">
     <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
   </footer>
-  <script type="module" src="261129_0158_octa_Laude.js"></script>
+  <script type="module" src="261201_0718_octa_Laude.js"></script>
 </body>
 </html>

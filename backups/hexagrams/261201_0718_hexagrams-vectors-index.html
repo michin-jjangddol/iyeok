@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>64괘 단위벡터 좌표 · 아이역 iYeok</title>
+  <meta name="description" content="64괘의 여섯 효를 여섯 축으로 놓고, 원점에서 길이 1만큼 떨어진 단위벡터 좌표로 정리한 표">
+  <meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../trigrams/beads/261130_0739_beads_Laude.css">
+  <link rel="stylesheet" href="../space/261130_1314_space_Laude.css">
+  <link rel="stylesheet" href="261130_2228_vectors_Laude.css">
+  <link rel="stylesheet" href="../../assets/i18n/261121_1836_language_Laude.css">
+  <script type="module" src="../../assets/i18n/261201_0705_language_Laude.js"></script>
+</head>
+<body>
+  <!-- 261130_1841 LAUDE: 64괘 단위벡터 좌표(JJDD 제목) — 여섯 효 = 여섯 축, 성분 ±1/√6, 길이 1. 64괘 알아보기 아래 추가 메뉴. -->
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="아이역 홈">
+      <span class="brand-mark">i易</span>
+      <span class="brand-name">iYeok</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../../trigrams/">8괘</a>
+    </nav>
+  </header>
+
+  <main class="beads-page">
+    <p class="eyebrow">아이역 · 64괘 알아보기</p>
+    <h1 id="vc-top">64괘 단위벡터 좌표</h1>
+    <p class="beads-sub">여섯 효, 여섯 축, 길이 1</p>
+    <p class="beads-intro">8괘는 효가 셋이라 3차원 공간에 놓였습니다. 64괘는 효가 여섯이니, 축을 여섯 개 두면 똑같은 방법으로 놓을 수 있습니다. 효마다 양이면 +, 음이면 −로 적고, 원점에서 거리가 꼭 1이 되도록 √6으로 나누면 64괘가 모두 길이 1인 단위벡터가 됩니다.</p>
+
+    <section class="beads-text" aria-labelledby="vc-rule-title">
+      <h2 id="vc-rule-title">좌표를 정하는 약속</h2>
+      <ul>
+        <li>여섯 축은 1효부터 차례로 인·지·천(아래 괘, 땅), 인·지·천(위 괘, 하늘)입니다. 64괘 알아보기와 같은 약속입니다(아래 효부터 인 → 지 → 천).</li>
+        <li>효가 양이면 +1, 음이면 −1입니다. 여섯 성분을 모두 √6으로 나누면 성분은 ±1/√6 ≈ ±0.408이고, 길이는 √(6 × 1/6) = 1입니다.</li>
+        <li>아래 괘 세 성분은 8괘 단위벡터를 √2로 나눈 것이고, 위 괘 세 성분도 마찬가지입니다. 그래서 64괘 단위벡터는 (땅 8괘 단위벡터, 하늘 8괘 단위벡터) ÷ √2입니다.</li>
+      </ul>
+    </section>
+
+    <section class="beads-text" aria-labelledby="vc-angle-title">
+      <h2 id="vc-angle-title">두 괘 사이 각도</h2>
+      <p>두 단위벡터 사이 각도는 다른 효의 수로 정해집니다. 다른 효가 d개이면 cos θ = 1 − d/3 입니다. 한 효만 다르면 약 48.2°, 여섯 효가 다 다른 반대괘끼리는 180°입니다.</p>
+      <div class="vc-pick">
+        <label for="vc-a"><span>괘 하나</span><select id="vc-a"></select></label>
+        <label for="vc-b"><span>괘 둘</span><select id="vc-b"></select></label>
+      </div>
+      <p class="vc-angle" id="vc-angle" aria-live="polite"></p>
+    </section>
+
+    <!-- 261130_1938 LAUDE: 000 000 → 111 111 차례 표와 그림(JJDD) -->
+    <section class="beads-text" aria-labelledby="vc-grid-title">
+      <h2 id="vc-grid-title">000 000 → 111 111: 위 괘와 아래 괘 고르기</h2>
+      <p>효가 양이면 1, 음이면 0으로 놓고 위 효(6효)부터 아래 효(1효)까지 차례로 적으면, 64괘는 000 000(중지곤)부터 111 111(중천건)까지의 이진수가 됩니다. 맨 오른쪽 자리가 1효라서 1씩 늘 때 맨 아래 효부터 바뀝니다. 000 000 바로 다음 000 001은 1효만 양인 지뢰복입니다. 앞 세 자리는 위 괘(하늘), 뒤 세 자리는 아래 괘(땅)이고, 8괘 셈 순서(곤 000 · 진 001 … 건 111)와 같은 방식입니다. 아래에서 위 괘(하늘)와 아래 괘(땅)를 8괘 가운데 하나씩 고르면 그 64괘가 됩니다. 두 줄 모두 왼쪽부터 000 → 111 차례입니다.</p>
+      <div class="vc-pick2" role="group" aria-label="위 괘와 아래 괘 고르기">
+        <p class="vc-pick2-label is-up">위 괘 (하늘) · 앞 세 자리</p>
+        <div class="vc-trow" id="vc-up"></div>
+        <p class="vc-pick2-label is-lo">아래 괘 (땅) · 뒤 세 자리</p>
+        <div class="vc-trow" id="vc-lo"></div>
+        <p class="vc-chosen" id="vc-chosen" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="beads-text" aria-labelledby="vc-sum-title">
+      <h2 id="vc-sum-title">땅 괘 + 하늘 괘: 더한 좌표</h2>
+      <p>64괘는 아래 괘(땅)와 위 괘(하늘) 두 8괘로 되어 있습니다. 두 8괘를 3차원 벡터로 보고(효가 양이면 +1, 음이면 −1, 1효부터 인·지·천) 더하면, 같은 효끼리는 2배가 되고(+2 또는 −2) 다른 효끼리는 지워집니다(0). 그래서 더한 좌표는 축마다 −2, 0, +2 가운데 하나이고, 64괘가 27자리에 모입니다.</p>
+      <canvas id="vc3d" class="beads-canvas sp-canvas" tabindex="0" role="img" aria-label="땅 괘 벡터와 하늘 괘 벡터를 더한 27자리 3차원 그래프"></canvas>
+      <p class="beads-hint">한 손가락으로 돌리고, 두 손가락으로 키웁니다. 점 옆 숫자는 그 자리에 모이는 괘의 수입니다. 고른 괘는 인 → 땅 괘(녹색), 거기서 하늘 괘만큼 더(파랑), 그리고 인 → 더한 끝(빨강) 화살표로 보입니다. 옅은 파랑 점선은 인에서 바로 그린 하늘 괘입니다.</p>
+      <p class="sp-info" id="vc-sum-info" aria-live="polite"></p>
+    </section>
+
+
+    <!-- 261130_2228 LAUDE: 곱하기 규칙(JJDD) -->
+    <section class="beads-text" aria-labelledby="vc-mul-title">
+      <h2 id="vc-mul-title">땅 괘 × 하늘 괘: 곱한 좌표</h2>
+      <p>이번엔 두 8괘를 효끼리 곱합니다. 양(+1)과 음(−1)을 곱하는 셈이라, 같은 효끼리는 양(+1 × +1 = +1, −1 × −1 = +1)이 되고 다른 효끼리는 음(−1)이 됩니다. 그래서 곱한 좌표는 다시 8괘 하나가 됩니다. 위아래가 같은 괘(중천건, 중지곤 …)는 곱이 건이고, 위아래가 반대괘인 괘(천지비, 지천태 …)는 곱이 곤입니다. 세 칸 곱을 더한 값(내적)은 3 − 2 × (다른 효 수)라서 3, 1, −1, −3 가운데 하나입니다. 64괘가 8괘 자리에 8개씩 모입니다.</p>
+      <canvas id="vc3dx" class="beads-canvas sp-canvas" tabindex="0" role="img" aria-label="땅 괘와 하늘 괘를 효끼리 곱한 8괘 자리 3차원 그래프"></canvas>
+      <p class="beads-hint">한 손가락으로 돌리고, 두 손가락으로 키웁니다. 고른 괘는 인 → 땅 괘(녹색), 인 → 하늘 괘(파랑), 인 → 곱(보라) 화살표로 보입니다. 꼭짓점마다 8괘씩 모입니다.</p>
+      <p class="sp-info" id="vc-mul-info" aria-live="polite"></p>
+    </section>
+
+    <section class="beads-text" aria-labelledby="vc-table-title">
+      <h2 id="vc-table-title">64괘 더한 좌표 · 곱한 좌표 표</h2>
+      <p class="beads-note">땅 괘·하늘 괘 칸은 +1(양)과 −1(음), 더한 좌표 칸은 −2 · 0 · +2입니다. 길이는 0, 2, 2√2 ≈ 2.83, 2√3 ≈ 3.46 가운데 하나입니다. 단위벡터(길이 1)로 보려면 모든 숫자를 √3으로 나누면 됩니다. 줄을 누르면 그 괘를 고릅니다. 표는 옆으로 밀어 볼 수 있습니다.</p>
+      <div class="vc-order" role="group" aria-label="차례">
+        <button type="button" class="beads-chip" data-order="binary" aria-pressed="true">000 000 → 111 111 차례</button>
+        <button type="button" class="beads-chip" data-order="number" aria-pressed="false">주역 번호 차례</button>
+      </div>
+      <div class="vc-wrap">
+        <table class="vc-table" id="vc-table">
+          <thead>
+            <tr><th rowspan="2" scope="col">이진수</th><th rowspan="2" scope="col">괘상</th><th rowspan="2" scope="col">이름</th><th colspan="3" scope="colgroup" class="vc-h-up">하늘 괘 (6~4효)</th><th colspan="3" scope="colgroup" class="vc-h-lo">땅 괘 (3~1효)</th><th colspan="3" scope="colgroup" class="vc-h-sum">더한 좌표</th><th rowspan="2" scope="col">길이</th><th rowspan="2" scope="col">같은 자리</th><th colspan="3" scope="colgroup" class="vc-h-mul">곱한 좌표</th><th rowspan="2" scope="col" class="vc-h-mul">곱 괘</th><th rowspan="2" scope="col" class="vc-h-mul">내적</th><th rowspan="2" scope="col">번호</th></tr>
+            <tr><th scope="col">천</th><th scope="col">지</th><th scope="col">인</th><th scope="col">천</th><th scope="col">지</th><th scope="col">인</th><th scope="col">천</th><th scope="col">지</th><th scope="col">인</th><th scope="col">천</th><th scope="col">지</th><th scope="col">인</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="beads-error" id="vc-error" hidden>괘 자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>
+      <p class="beads-note">이 좌표는 아이역이 정한 하나의 약속입니다. 축의 순서와 양음 방향을 바꾸면 숫자는 바뀌지만, 두 괘 사이 각도는 그대로입니다.</p>
+    </section>
+
+    <p class="try beads-back"><a href="../flower/">← 64괘 꽃</a> · <a href="../space/">← 64괘 알아보기</a> · <a href="../../">아이역 홈으로</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
+  </footer>
+  <script type="module" src="261130_2228_vectors_Laude.js"></script>
+</body>
+</html>

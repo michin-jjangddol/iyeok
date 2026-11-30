@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>64괘 단위벡터 좌표 · 아이역 iYeok</title>
+  <meta name="description" content="64괘의 여섯 효를 여섯 축으로 놓고, 원점에서 길이 1만큼 떨어진 단위벡터 좌표로 정리한 표">
+  <meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../trigrams/beads/261130_0739_beads_Laude.css">
+  <link rel="stylesheet" href="261130_1841_vectors_Laude.css">
+  <link rel="stylesheet" href="../../assets/i18n/261121_1836_language_Laude.css">
+  <script type="module" src="../../assets/i18n/261130_1841_language_Laude.js"></script>
+</head>
+<body>
+  <!-- 261130_1841 LAUDE: 64괘 단위벡터 좌표(JJDD 제목) — 여섯 효 = 여섯 축, 성분 ±1/√6, 길이 1. 64괘 알아보기 아래 추가 메뉴. -->
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="아이역 홈">
+      <span class="brand-mark">i易</span>
+      <span class="brand-name">iYeok</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../../trigrams/">8괘</a>
+    </nav>
+  </header>
+
+  <main class="beads-page">
+    <p class="eyebrow">아이역 · 64괘 알아보기</p>
+    <h1 id="vc-top">64괘 단위벡터 좌표</h1>
+    <p class="beads-sub">여섯 효, 여섯 축, 길이 1</p>
+    <p class="beads-intro">8괘는 효가 셋이라 3차원 공간에 놓였습니다. 64괘는 효가 여섯이니, 축을 여섯 개 두면 똑같은 방법으로 놓을 수 있습니다. 효마다 양이면 +, 음이면 −로 적고, 원점에서 거리가 꼭 1이 되도록 √6으로 나누면 64괘가 모두 길이 1인 단위벡터가 됩니다.</p>
+
+    <section class="beads-text" aria-labelledby="vc-rule-title">
+      <h2 id="vc-rule-title">좌표를 정하는 약속</h2>
+      <ul>
+        <li>여섯 축은 아래 괘(땅)의 인·지·천, 위 괘(하늘)의 인·지·천입니다. 64괘 알아보기와 같은 약속입니다(인 = 가운데 효, 지 = 아래 효, 천 = 위 효).</li>
+        <li>효가 양이면 +1, 음이면 −1입니다. 여섯 성분을 모두 √6으로 나누면 성분은 ±1/√6 ≈ ±0.408이고, 길이는 √(6 × 1/6) = 1입니다.</li>
+        <li>아래 괘 세 성분은 8괘 단위벡터를 √2로 나눈 것이고, 위 괘 세 성분도 마찬가지입니다. 그래서 64괘 단위벡터는 (땅 8괘 단위벡터, 하늘 8괘 단위벡터) ÷ √2입니다.</li>
+      </ul>
+    </section>
+
+    <section class="beads-text" aria-labelledby="vc-angle-title">
+      <h2 id="vc-angle-title">두 괘 사이 각도</h2>
+      <p>두 단위벡터 사이 각도는 다른 효의 수로 정해집니다. 다른 효가 d개이면 cos θ = 1 − d/3 입니다. 한 효만 다르면 약 48.2°, 여섯 효가 다 다른 반대괘끼리는 180°입니다.</p>
+      <div class="vc-pick">
+        <label for="vc-a"><span>괘 하나</span><select id="vc-a"></select></label>
+        <label for="vc-b"><span>괘 둘</span><select id="vc-b"></select></label>
+      </div>
+      <p class="vc-angle" id="vc-angle" aria-live="polite"></p>
+    </section>
+
+    <section class="beads-text" aria-labelledby="vc-table-title">
+      <h2 id="vc-table-title">64괘 단위벡터 표</h2>
+      <p class="beads-note">표의 + 와 − 는 각각 +1/√6 ≈ +0.408, −1/√6 ≈ −0.408입니다. 표는 옆으로 밀어 볼 수 있습니다.</p>
+      <div class="vc-wrap">
+        <table class="vc-table" id="vc-table">
+          <thead>
+            <tr><th rowspan="2" scope="col">번호</th><th rowspan="2" scope="col">괘상</th><th rowspan="2" scope="col">이름</th><th colspan="3" scope="colgroup">아래 괘 (땅)</th><th colspan="3" scope="colgroup">위 괘 (하늘)</th></tr>
+            <tr><th scope="col">인</th><th scope="col">지</th><th scope="col">천</th><th scope="col">인</th><th scope="col">지</th><th scope="col">천</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="beads-error" id="vc-error" hidden>괘 자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>
+      <p class="beads-note">이 좌표는 아이역이 정한 하나의 약속입니다. 축의 순서와 양음 방향을 바꾸면 숫자는 바뀌지만, 두 괘 사이 각도는 그대로입니다.</p>
+    </section>
+
+    <p class="try beads-back"><a href="../flower/">← 64괘 꽃</a> · <a href="../space/">← 64괘 알아보기</a> · <a href="../../">아이역 홈으로</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
+  </footer>
+  <script type="module" src="261130_1841_vectors_Laude.js"></script>
+</body>
+</html>

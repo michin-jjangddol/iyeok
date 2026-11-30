@@ -4,13 +4,13 @@
 // 인터넷이 되면 새 파일을 받고(network-first), 끊기면 저장해 둔 파일로 연다.
 // 새 파일을 받을 때 브라우저 캐시(GitHub Pages는 10분)를 그대로 믿지 않고 서버에 바뀌었는지 묻는다.
 
-const CACHE = "iyeok-app-v122"; // 261130_1841: 언어 사전 새 판(64괘 단위벡터 좌표)
+const CACHE = "iyeok-app-v123"; // 261130_1848: 언어 사전 새 판(효 ↔ 축 아래부터 인·지·천)
 const FILES = [
-  "../assets/i18n/261130_1841_language_Laude.js",
+  "../assets/i18n/261130_1848_language_Laude.js",
   "../assets/i18n/261121_1836_language_Laude.css",
-  "../assets/i18n/261130_1841_locales_Laude.json",
-  "../assets/i18n/261130_1841_ko_Laude.json",
-  "../assets/i18n/261130_1841_en_Laude.json",
+  "../assets/i18n/261130_1848_locales_Laude.json",
+  "../assets/i18n/261130_1848_ko_Laude.json",
+  "../assets/i18n/261130_1848_en_Laude.json",
 
   "./",
   "./index.html",

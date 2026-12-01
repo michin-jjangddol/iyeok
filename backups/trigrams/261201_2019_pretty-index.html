@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>인과 8방 (예쁘게) · iYeok</title>
+  <meta name="description" content="둔덕에 선 사람을 중심으로 만나는 파스텔빛 팔괘 자연 세계. 산과 물길, 버드나무와 구름 속에서 여덟 방향을 발견합니다.">
+  <meta name="theme-color" content="#f4f1e9">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="261201_1749_pretty_Shana.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="../../../"><span>i易</span> iYeok</a><nav aria-label="페이지 이동"><a href="../">원본 인과 8방 ↗</a><a href="../../">8괘</a></nav></header>
+  <main>
+    <section class="intro"><p class="eyebrow">IYEOK · A LITTLE WORLD OF EIGHT</p><div class="intro-row"><h1>인과 8방 <span>(예쁘게)</span></h1><span class="edition">SHANA’S PASTEL WORLD</span></div><p>내가 선 자리에서, 여덟 자연을 만나다.</p></section>
+    <section class="world-card" aria-label="사람 중심의 팔괘 3차원 자연 공간">
+      <div class="world-top"><span class="world-tag"><i></i> 작은 세계를 둘러보세요</span><button id="fullscreen" class="quiet" type="button">크게 보기 ⛶</button></div>
+      <div id="viewport" tabindex="0" role="group" aria-label="드래그하여 회전하는 3차원 세계. 아래 팔괘 버튼으로도 모든 구슬을 선택할 수 있습니다.">
+        <canvas id="world" aria-label="둔덕에 선 사람과 파스텔 팔괘 자연 세계"></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <p id="loading" role="status">작은 자연 세계를 빚고 있어요…</p>
+        <div class="compass" aria-hidden="true"><span>천 ↑</span><b>人</b><small>발밑이 중심</small></div>
+        <div class="scene-caption"><span>산에서 물길로, 물길에서 너른 물로.</span><small>사람은 제자리 · 바라보는 화면만 움직입니다</small></div>
+      </div>
+    <section class="journey" aria-labelledby="journey-title"><div class="step-actions"><button id="prev" type="button">← 이전</button><div id="dots" class="dots" role="group" aria-label="단계 선택"></div><button id="next" type="button">다음 →</button></div><div class="section-heading"><div><p class="eyebrow">ONE DIRECTION AT A TIME</p><h2 id="journey-title">방향이 생기는 순서</h2></div><button id="learn" type="button">처음부터 따라가기 →</button></div><div class="step-content"><span id="step-number">14 / 14</span><div><h3 id="step-title"></h3><p id="step-text"></p></div></div></section>
+      <div class="toolbar"><div class="toolgroup"><button id="reset" type="button">↺ 처음 보기</button><button id="zoom-in" type="button" aria-label="확대">＋</button><button id="zoom-out" type="button" aria-label="축소">−</button></div><div class="toolgroup toggles"><button id="axes" type="button" aria-pressed="true">천지인 축</button><button id="cutaway" type="button" aria-pressed="false">땅속 보기</button><button id="motion" type="button" aria-pressed="true">살랑이는 풍경</button></div></div>
+      <p class="gesture-hint">드래그로 회전 · 휠로 확대 · Shift/오른쪽 드래그로 이동<br class="mobile"> 두 손가락으로 확대·이동 · 방향키로 회전 · 0으로 처음 보기</p>
+    </section>
+    <section class="explore" aria-labelledby="explore-title">
+      <div class="section-heading"><div><p class="eyebrow">FIND THE EIGHT</p><h2 id="explore-title">풍경 속, 여덟 구슬</h2></div><p id="found" role="status">발견한 구슬 0 / 8</p></div>
+      <div id="trigrams" class="trigrams" role="group" aria-label="팔괘 선택"></div>
+      <div id="detail" class="detail" aria-live="polite"><span class="detail-glyph">人</span><div><p class="eyebrow">YOU ARE HERE</p><h3>풍경을 천천히 둘러보세요</h3><p>구슬이나 팔괘 버튼을 누르면 그 자연의 이야기와 방향을 볼 수 있어요.</p></div></div>
+    </section>
+    <section class="notes"><h2>풍경은 이어지고, 방향은 제자리에</h2><p>발밑에는 인축과 지축이 만드는 대지가 깔립니다. 곤·진 쪽은 둔덕보다 완만하게 낮고, 간의 산자락에서 내려온 물은 감을 지나 태의 넓은 수역으로 이어집니다. 강가에는 손의 바람, 들판에는 리의 불, 물 위로는 건의 가을 하늘이 열립니다.</p><p>자연 형상은 서로 이어진 풍경입니다. 구슬은 풍경의 높이와 별개로, 원점에서 같은 거리에 놓인 팔괘의 수학적 방향을 표시합니다. 땅 아래 구슬도 찾을 수 있도록 구슬 표시는 지형 너머로 보입니다.</p><details><summary>이진수와 좌표, 읽는 순서가 다릅니다</summary><ul><li>괘의 이진수는 위 효 · 가운데 효 · 아래 효 순서입니다.</li><li>좌표는 인 · 지 · 천, 곧 아래 효 · 가운데 효 · 위 효 순서입니다.</li><li>인축은 앞(+)/뒤(−), 지축은 왼쪽(+)/오른쪽(−), 천축은 위(+)/아래(−)입니다.</li><li>진 001 → (+1, −1, −1). 간 100 → (−1, −1, +1).</li><li>구슬 위치는 위 부호에 같은 반지름을 곱하고 √3으로 나눕니다. 한 효 차이의 연결은 정육면체의 열두 모서리, 반대괘는 정반대 방향입니다.</li></ul><p>여기서 8방은 수평면의 여덟 방위가 아니라 공간의 여덟 영역을 대표합니다. 아이역이 정한 창작 공간 표현이며, 전통 방위나 자연 법칙을 뜻하지 않습니다.</p></details><a class="original" href="../">원본의 설명과 그림으로 보기 ↗</a></section>
+  </main><footer>iYeok · J의 구상과 SHANA의 파스텔 작은 세계<br><a href="../../../">아이역 홈</a> · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="../../../LICENSE">AGPL-3.0</a> · Three.js (MIT)</footer>
+  <script type="module" src="261201_1253_pretty_Shana.js"></script>
+</body>
+</html>

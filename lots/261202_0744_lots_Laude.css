@@ -1,0 +1,12 @@
+/* 261202_0744 LAUDE: 첨점 맛보기 메뉴·설정. 시초점 메뉴·설정 모양을 함께 쓰고 몇 가지만 더한다. */
+.lots-note { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+.yopt-form [hidden] { display: none !important; }
+.lots-preview { margin: 0.8rem 0 0; }
+.lots-preview summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.lots-examples { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.lots-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .lots-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+.lots-tile { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; padding: 0.35rem 0.2rem; border: 1px solid var(--rule); border-radius: 8px; background: rgba(214, 196, 150, 0.12); min-width: 4.2rem; text-align: center; }
+.lots-tile .g { font-size: 1.5rem; line-height: 1.1; }
+.lots-tile .n { font: 700 0.78rem ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--seal); }
+.lots-tile .k { font-size: 0.78rem; }

@@ -13,9 +13,10 @@
   <link rel="stylesheet" href="../../yarrow/options/261123_2158_options_Laude.css">
   <link rel="stylesheet" href="../261202_0744_lots_Laude.css">
   <link rel="stylesheet" href="../../assets/i18n/261121_1836_language_Laude.css">
-  <script type="module" src="../../assets/i18n/261202_0744_language_Laude.js"></script>
+  <script type="module" src="../../assets/i18n/261202_0755_language_Laude.js"></script>
 </head>
 <body>
+  <!-- 261202_0755 LAUDE: 변효 기호(동전점·시초점과 같은 저장값), [첨점]을 실제 뽑기로(JJDD·SHANA). 백업 backups/lots/261202_0755_options-index.html -->
   <!-- 261202_0744 LAUDE: 첨점 설정(JJDD 구상, SHANA 정리). 저장은 이 기기에만. 순서는 패의 배열과 표시 번호만 바꾸고 확률은 바꾸지 않는다. -->
   <header class="site-header">
     <a class="brand" href="../../" aria-label="아이역 홈">
@@ -49,6 +50,16 @@
           <span><b>끄기</b><small>첫 패를 제외한 63개 중 뽑습니다. 반드시 한 효 이상 달라집니다.</small></span></label>
       </fieldset>
 
+      <fieldset id="lots-symbols-set">
+        <legend>변효 기호 <small>(동전점·시초점과 같은 설정)</small></legend>
+        <label class="option"><input type="radio" name="symbols" value="iyeok" checked>
+          <span><b>노양 × · 노음 ○ — 기본값</b><small>본괘의 노양에 ×, 노음에 ○를 붙입니다.</small></span></label>
+        <label class="option"><input type="radio" name="symbols" value="classic">
+          <span><b>노양 ○ · 노음 ×</b><small>본괘의 노양에 ○, 노음에 ×를 붙입니다.</small></span></label>
+        <p class="hint">동전점·시초점에 이미 있는 변효 기호 설정을 함께 씁니다. 여기서 바꾸면 동전점·시초점에도 똑같이 적용됩니다. 첨점에서는 둘첨점의 변효에만 기호를 붙입니다.</p>
+        <p class="hint" id="lots-symbols-conflict" hidden>지금 동전점과 시초점의 변효 기호가 서로 다릅니다. 첨점은 동전점 설정을 따르며, 여기서 고르면 둘이 같아집니다.</p>
+      </fieldset>
+
       <fieldset>
         <legend>괘 순서</legend>
         <label class="option"><input type="radio" name="order" value="kingwen" checked>
@@ -66,7 +77,7 @@
 
       <p class="yopt-status" id="lots-status" role="status" aria-live="polite"></p>
       <div class="yopt-actions">
-        <button type="button" class="yopt-btn yopt-primary" id="lots-start">첨점</button>
+        <a class="yopt-btn yopt-primary" id="lots-start" href="../try/">첨점</a>
         <a class="yopt-btn" href="../">첨점 메뉴</a>
         <button type="button" class="yopt-btn" id="lots-reset">기본값 되돌리기</button>
       </div>
@@ -76,18 +87,9 @@
     <p class="try"><a href="../">← 첨점 메뉴로</a> · <a href="../../">아이역 홈으로</a></p>
   </main>
 
-  <dialog class="yarrow-dialog" id="soon" aria-labelledby="soon-title" aria-describedby="soon-desc">
-    <h2 id="soon-title"><span class="en">Coming Soon</span><span>첨점</span></h2>
-    <div id="soon-desc">
-      <p>첨점 뽑기 준비 중 ^^</p>
-      <p class="soon-mark">Coming Soon</p>
-    </div>
-    <button type="button" class="yarrow-close" id="soon-close">닫기</button>
-  </dialog>
-
   <footer class="site-footer">
     <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
   </footer>
-  <script type="module" src="261202_0744_lots-options_Laude.js"></script>
+  <script type="module" src="261202_0755_lots-options_Laude.js"></script>
 </body>
 </html>

@@ -7,6 +7,10 @@
 Shardhana Thought Archive · iYeok Research Notes
 Written: 2026-12-01
 
+## 🎬 YouTube Video
+
+[Watch on YouTube](https://youtu.be/vWsvO713Qss)
+
 <p align="center">
   <img src="../assets/images/iyeok-in_en.png" width="90%">
 </p>
@@ -437,6 +441,10 @@ This document was prepared with the assistance of Shana (GPT) and Laude (Claude)
 
 샤드하나 생각창고 · iYeok 연구노트
 작성일: 2026-12-01
+
+## 🎬 YouTube Video
+
+[Watch on YouTube](https://youtu.be/gPjougHaUw0)
 
 <p align="center">
   <img src="../assets/images/iyeok-in_ko.png" width="90%">

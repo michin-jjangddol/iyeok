@@ -1,0 +1,83 @@
+/* 261202_1155 LAUDE: 원본 261202_0755_try_Laude.css. 하나첨점은 본괘 자리 하나만(가운데), 패와 통 사이를 띄움(JJDD). */
+/* 261202_0755 LAUDE: 첨점 뽑기 — 대나무 패와 통, 패 바로 아래 버튼(모바일에서 멀리 내리지 않게). 괘사 글 모양은 시초점·동전점과 같게. */
+.lots-try { max-width: 40rem; }
+.lots-now { margin: 0.2rem 0 0.6rem; font-size: 0.88rem; color: var(--ink-soft); }
+.lots-stage { position: relative; display: flex; flex-direction: column; align-items: center; }
+.lots-slots { display: flex; justify-content: center; align-items: flex-start; gap: clamp(0.8rem, 5vw, 2rem); position: relative; z-index: 2; }
+.lots-slot { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+.lots-slot figcaption { font-weight: 700; font-size: 0.9rem; color: var(--ink-soft); }
+.lots-place { width: var(--tile-w); height: var(--tile-h); display: flex; align-items: flex-end; justify-content: center; border: 1.5px dashed var(--rule); border-radius: 14px; }
+.lots-place.has-tile { border-color: transparent; }
+:root { --tile-w: 8.4rem; --tile-h: 17.5rem; }
+@media (max-width: 480px) { :root { --tile-w: 7.8rem; --tile-h: 15.2rem; } .lots-try h1 { margin-bottom: 0.2rem; } }
+@media (max-width: 360px) { :root { --tile-w: 7.2rem; --tile-h: 14.2rem; } }
+
+/* 대나무 패: 세로로 긴 판, 마디, 결 */
+.lots-tile {
+  width: 100%; height: 100%; box-sizing: border-box; border-radius: 12px; padding: 0.7rem 0.55rem 0.5rem; overflow: hidden;
+  display: grid; grid-template-rows: auto auto 1fr; justify-items: center; gap: 0.45rem;
+  color: #2a2318;
+  background:
+    linear-gradient(180deg, transparent 31%, rgba(120, 92, 40, 0.28) 31.6%, rgba(255, 255, 255, 0.35) 32.4%, transparent 33.2%, transparent 66%, rgba(120, 92, 40, 0.28) 66.6%, rgba(255, 255, 255, 0.35) 67.4%, transparent 68.2%),
+    repeating-linear-gradient(90deg, rgba(110, 85, 30, 0.07) 0 2px, transparent 2px 7px),
+    linear-gradient(90deg, #c9b36d 0%, #e9d99a 18%, #f3e8b6 45%, #e3d08c 75%, #bfa55c 100%);
+  box-shadow: inset 0 0 0 1px rgba(110, 85, 30, 0.45), inset 3px 0 6px rgba(255, 255, 255, 0.35), 0 6px 14px rgba(60, 45, 20, 0.22);
+}
+.lots-figure { display: grid; gap: 0.32rem; width: 100%; }
+.lots-row { display: grid; grid-template-columns: 1fr 1.1rem; align-items: center; gap: 0.25rem; height: 0.72rem; }
+.lots-line { height: 0.56rem; background: #231d14; border-radius: 2px; }
+.lots-line.yin { background: linear-gradient(90deg, #231d14 0 42%, transparent 42% 58%, #231d14 58% 100%); }
+.lots-line.changing { background-color: #8a2a17; }
+.lots-line.yin.changing { background: linear-gradient(90deg, #8a2a17 0 42%, transparent 42% 58%, #8a2a17 58% 100%); }
+.lots-mark { font-weight: 800; font-size: 0.95rem; line-height: 1; color: #8a2a17; text-align: center; }
+.lots-no { font: 700 0.8rem ui-monospace, SFMono-Regular, Menlo, monospace; color: #6b4f1d; background: rgba(255, 255, 255, 0.45); border-radius: 6px; padding: 0.05rem 0.35rem; }
+.lots-name { writing-mode: vertical-rl; text-orientation: upright; font-family: var(--serif); font-weight: 700; font-size: 1.08rem; letter-spacing: 0.04em; line-height: 1.1; align-self: start; white-space: nowrap; }
+
+/* 통 */
+.lots-tube { position: relative; z-index: 1; width: 11rem; height: 3.4rem; margin-top: -0.6rem; border-radius: 0 0 18px 18px; display: flex; justify-content: center; gap: 4px; padding-top: 0.25rem; box-sizing: border-box;
+  background: linear-gradient(90deg, #7a5a2e, #a98352 35%, #b8925f 55%, #84612f); box-shadow: inset 0 6px 8px rgba(0, 0, 0, 0.25), 0 4px 10px rgba(60, 45, 20, 0.2); }
+.lots-tube::before { content: ""; position: absolute; left: -4px; right: -4px; top: 0; height: 9px; border-radius: 6px; background: #6b4c24; }
+.lots-tube i { display: block; width: 7px; height: 1.3rem; margin-top: -1rem; border-radius: 3px 3px 0 0; background: linear-gradient(90deg, #c9b36d, #efe2a8, #c2a75e); box-shadow: inset 0 0 0 1px rgba(110, 85, 30, 0.4); }
+.lots-tube i:nth-child(odd) { height: 1.6rem; margin-top: -1.3rem; }
+
+/* 패가 올라오는 짧은 연출(움직임 줄이기면 생략) */
+.lots-tile.rising { animation: lots-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes lots-rise { from { transform: translateY(70%) scale(0.92); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lots-tile.rising { animation: none; } }
+
+.lots-changes { text-align: center; min-height: 1.5em; margin: 0.7rem 0 0.2rem; font-weight: 600; word-break: keep-all; }
+.lots-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0.4rem 0 0; }
+.lots-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.5rem 1.1rem; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 0.95rem; text-decoration: none; cursor: pointer; }
+.lots-btn[hidden] { display: none; }
+.lots-btn:hover { border-color: var(--ink-faint); }
+.lots-btn:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+.lots-btn[aria-expanded="true"] { border-color: var(--ink); font-weight: 700; }
+.lots-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.lots-primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.lots-why, .lots-msg { text-align: center; font-size: 0.85rem; color: var(--ink-soft); margin: 0.4rem 0 0; }
+.lots-about { margin: 2rem 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+.lots-soon { padding: 1rem; border-top: 1px solid var(--rule); }
+
+/* 괘사·효사(동전점·시초점과 같은 모양) */
+.texts { margin: 1.25rem 0 0; }
+.text-section { margin: 0 0 1.75rem; padding: 1.1rem 1rem 0.4rem; border-top: 1px solid var(--rule); }
+.text-section h3 { margin: 0 0 0.9rem; font-size: 1.05rem; }
+.text-hex { margin-left: 0.35rem; font-weight: normal; color: var(--ink-soft); }
+.text-block { margin: 0 0 1rem; }
+.text-block h4 { margin: 0 0 0.3rem; font-size: 0.78rem; font-weight: normal; letter-spacing: 0.08em; color: var(--ink-faint); }
+.text-block p { margin: 0; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
+.is-original p { font-family: var(--serif); font-size: 1.2rem; letter-spacing: 0.06em; line-height: 1.9; }
+.is-reading p { color: var(--ink-soft); }
+.text-block p.text-annotation { margin: 0.35rem 0 0; font-size: 0.82rem; line-height: 1.6; color: var(--ink-faint); }
+.load-failed { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0 0 1rem; padding: 0.7rem 0.85rem; border-left: 3px solid var(--seal); background: var(--paper-deep); }
+.load-failed p { margin: 0; }
+.pending { margin: 0; color: var(--ink-faint); font-style: italic; }
+.draft-note { margin: 0.25rem 0 0; padding: 0.6rem 0.8rem; border-left: 3px solid var(--rule); background: var(--paper-deep); font-size: 0.85rem; line-height: 1.6; color: var(--ink-soft); word-break: keep-all; }
+.text-source { margin: 0.5rem 0 0.75rem; font-size: 0.82rem; color: var(--ink-faint); }
+/* 한국어가 아니면 괘 이름을 가로로 */
+html:not([lang="ko"]) .lots-name { writing-mode: horizontal-tb; text-orientation: mixed; font-size: 0.85rem; letter-spacing: 0; text-align: center; align-self: end; }
+.load-failed button { min-height: 40px; padding: 0.3rem 0.9rem; border: 1px solid var(--rule); border-radius: 999px; background: transparent; font: inherit; cursor: pointer; }
+/* 261202_1155: hidden 이 display: flex 에 덮이던 문제 — 하나첨점에서 지괘 빈 자리가 보여 본괘가 왼쪽으로 쏠렸다 */
+.lots-slot[hidden] { display: none; }
+/* 261202_1155: 패와 통을 겹치지 않고 조금 띄운다 */
+.lots-tube { margin-top: 1.6rem; }

@@ -1,0 +1,28 @@
+/* 261202_2206 LAUDE: 천지인 입문 — 파스텔 그림, 단계 표시·버튼은 그림 바로 아래, 작은 발견(접기), 좌표 약속 표. */
+.cj-opening { margin: 0.6rem 0 1.2rem; }
+.cj-opening p { margin: 0.25rem 0; line-height: 1.8; }
+.cj-motto { font-weight: 700; color: var(--seal); margin-top: 0.6rem !important; }
+.cj-canvas { background: radial-gradient(ellipse at 50% 30%, #fbf6ea 0%, #eef2e4 55%, #e3ecef 100%); }
+.cj-stepno { text-align: center; margin: 0.4rem 0 0.1rem; font-weight: 700; color: var(--seal); font-variant-numeric: tabular-nums; }
+.cj-cap { min-height: 6.5rem; }
+.cj-info { text-align: center; min-height: 1.2em; }
+.cj-info b { color: var(--seal); }
+.cj-tris { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; max-width: 30rem; margin: 0.5rem auto; }
+.cj-tris[hidden] { display: none; }
+.cj-tris .beads-chip { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; padding-inline: 0.4rem; }
+.cj-tris .beads-chip[aria-pressed="true"] { background: var(--seal); color: #fff; border-color: var(--seal); }
+.cj-glyph { display: inline-grid; gap: 2.5px; width: 20px; vertical-align: middle; }
+.cj-glyph i { display: block; height: 3px; background: currentColor; }
+.cj-glyph i.yin { background: linear-gradient(90deg, currentColor 42%, transparent 42% 58%, currentColor 58%); }
+.cj-info .cj-glyph { width: 26px; margin-right: 0.35rem; }
+.cj-info .cj-glyph i { height: 3.5px; }
+.cj-bin { font: 700 0.95rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+.cj-find details { border-top: 1px solid var(--rule); padding: 0.2rem 0; }
+.cj-find details:last-of-type { border-bottom: 1px solid var(--rule); }
+.cj-find summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.cj-find details p { margin: 0 0 0.7rem; }
+.cj-table-wrap { overflow-x: auto; }
+.cj-table { border-collapse: collapse; margin: 0.4rem 0 0.8rem; min-width: 18rem; }
+.cj-table th, .cj-table td { border: 1px solid var(--rule); padding: 0.35rem 0.7rem; text-align: center; }
+.cj-table thead th { background: rgba(214, 196, 150, 0.18); }
+.cj-next-links { margin-top: 0.4rem; }

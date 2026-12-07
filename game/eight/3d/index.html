@@ -12,9 +12,10 @@
   <link rel="stylesheet" href="../261129_1550_game_Laude.css">
   <link rel="stylesheet" href="261207_1246_game3d_Laude.css">
   <link rel="stylesheet" href="../../../assets/i18n/261121_1836_language_Laude.css">
-  <script type="module" src="../../../assets/i18n/261207_1246_language_Laude.js"></script>
+  <script type="module" src="../../../assets/i18n/261207_1843_language_Laude.js"></script>
 </head>
 <body>
+  <!-- 261207_1843 LAUDE: 경사 대신 계단(수평 디딤판), 말판을 감싸는 투명 구(JJDD·SHANA). 백업 backups/site/261207_1843_game-eight-3d-index.html -->
   <!-- 261207_1246 LAUDE: 8괘 게임(3D)(JJDD 구상, SHANA 정리). 규칙은 2D 게임의 규칙 모듈 그대로, 말판만 입체 계단 길(곤 → 건, 42칸). -->
   <header class="site-header">
     <a class="brand" href="../../../" aria-label="아이역 홈">
@@ -70,9 +71,11 @@
       <p class="g-actions g3d-view">
         <button type="button" class="g-btn" data-view="me">내 말로 보기</button>
         <button type="button" class="g-btn" data-view="reset">보기 처음으로</button>
+        <button type="button" class="g-btn" data-view="sphere" aria-pressed="true">투명 구</button>
         <button type="button" class="g-btn" data-view="in" aria-label="키우기">＋</button>
         <button type="button" class="g-btn" data-view="out" aria-label="줄이기">−</button>
       </p>
+      <p class="g-note g3d-hint">칸마다 수평 디딤판이 놓인 계단입니다. 말판 전체를 감싸는 투명 구는 [투명 구] 단추로 켜고 끌 수 있습니다.</p>
       <p class="g-note g3d-hint">한 손가락으로 돌리고, 두 손가락을 벌리거나 오므리면 손가락 사이를 가운데로 키우거나 줄이며, 두 손가락을 함께 끌면 옮겨집니다(컴퓨터: 휠, 오른쪽 버튼이나 Shift 끌기). 두 번 누르면 처음 보기로 돌아옵니다.</p>
       <p class="g-actions">
         <button type="button" class="g-btn" data-again="same">같은 설정으로 다시</button>
@@ -113,6 +116,6 @@
   <footer class="site-footer">
     <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
   </footer>
-  <script type="module" src="261207_1246_game3d_Laude.js"></script>
+  <script type="module" src="261207_1843_game3d_Laude.js"></script>
 </body>
 </html>

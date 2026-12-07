@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>첨점 맛보기 · 아이역 iYeok</title>
+  <meta name="description" content="아이역 첨점 맛보기: 64괘가 새겨진 대나무 패에서 하나를 뽑습니다. 하나첨점은 본괘 하나를, 둘첨점은 본괘와 지괘를 뽑습니다.">
+  <meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../yarrow/261119_0748_yarrow_Laude.css">
+  <link rel="stylesheet" href="../yarrow/261119_2027_yarrow-menu_Laude.css">
+  <link rel="stylesheet" href="../yarrow/261121_1936_yarrow-menu_Laude.css">
+  <link rel="stylesheet" href="261202_0744_lots_Laude.css">
+  <link rel="stylesheet" href="../assets/i18n/261121_1836_language_Laude.css">
+  <script type="module" src="../assets/i18n/261207_1938_language_Laude.js"></script>
+</head>
+<body>
+  <!-- 261202_0755 LAUDE: [첨점]을 실제 뽑기(try/)로 연결, 변효 기호 요약(JJDD·SHANA). 백업 backups/lots/261202_0755_lots-index.html -->
+  <!-- 261202_0744 LAUDE: 첨점 맛보기 소개와 메뉴(JJDD 구상, SHANA 정리). [첨점](이번엔 준비 중 안내) · [설정](options/). 값은 첨점 설정(이 기기 저장)에서 읽는다. -->
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="아이역 홈">
+      <span class="brand-mark">i易</span>
+      <span class="brand-name">iYeok</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../app/">동전점 맛보기</a>
+      <a href="../yarrow/">시초점 맛보기</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="yarrow-intro" aria-labelledby="lots-title">
+      <p class="eyebrow">아이역 · 첨점</p>
+      <h1 id="lots-title">첨점 맛보기</h1>
+      <p class="lead">64괘가 새겨진 대나무 패에서 하나를 뽑습니다. 하나첨점은 본괘 하나를, 둘첨점은 본괘와 지괘를 뽑습니다. 둘첨점에서는 두 괘의 같은 자리에서 음양이 다른 효를 변효로 정합니다.</p>
+      <p class="lots-note">아이역의 둘첨점은 두 괘를 뽑아 그 차이에서 변효를 정합니다. 시초점·동전점과 절차 및 확률 분포가 다릅니다. 이 규칙은 아이역에서 정한 첨점 방식이며, 전통적으로 확립된 방식이 아닙니다.</p>
+
+      <dl class="ymenu-summary" id="lots-summary">
+        <dt>첨점 방식</dt><dd id="lots-method">하나첨점</dd>
+        <dt id="lots-replace-dt" hidden>첫 패 다시 넣기</dt><dd id="lots-replace" hidden>켜기</dd>
+        <dt>괘 순서</dt><dd id="lots-order">문왕괘서 순서</dd>
+        <dt id="lots-symbols-dt" hidden>변효 기호</dt><dd id="lots-symbols" hidden>노양 × · 노음 ○</dd>
+      </dl>
+
+      <div class="ymenu-actions">
+        <a class="ymenu-btn ymenu-primary" id="lots-start" href="try/">첨점</a>
+        <a class="ymenu-btn" href="options/">설정</a>
+      </div>
+      <p class="ymenu-note">설정에서 첨점 방식과 괘 순서를 정할 수 있습니다. 고른 값은 이 기기에만 저장됩니다.</p>
+    </section>
+
+    <section class="section" aria-labelledby="plan-title">
+      <h2 id="plan-title"><span class="en">Plan</span>앞으로 준비할 방향</h2>
+      <ul class="yarrow-plan">
+        <!-- 261202_0817 LAUDE: 이미 만든 기능 두 줄을 빼고 효사 보기만 남김(JJDD) -->
+        <li><strong>효사 보기</strong>: 둘첨점에서 변효의 효사를 볼 수 있게 준비하고 있습니다.</li>
+        <li>어느 방식이 더 낫다는 것은 없습니다. 각자에게 맞는 방식을 존중합니다.</li>
+      </ul>
+      <p class="try"><a href="../">← 아이역 홈으로</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
+  </footer>
+  <script type="module" src="261202_0755_lots-menu_Laude.js"></script>
+</body>
+</html>

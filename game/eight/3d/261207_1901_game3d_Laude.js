@@ -1,0 +1,434 @@
+// 261207_1901 LAUDE: 원본 261207_1853_game3d_Laude.js. 말을 발판 위에 놓인 입체 구슬로(1번 주황 · 2번 파랑, 하이라이트·명암·그림자, 차례 고리)(JJDD·SHANA). 규칙·좌표·논리 위치는 그대로.
+// 261207_1853 LAUDE: 원본 261207_1843_game3d_Laude.js. 수직 보조선은 팔괘 여덟 곳만, 투명 구 안에 세 좌표축(천인지 약속, 원점 (0,0,0)), [좌표축] 켜기·끄기(JJDD·SHANA).
+// 261207_1843 LAUDE: 원본 261207_1246_game3d_Laude.js. 경사 대신 계단 — 수평 디딤판(두께·옆면 명암), 받침 구조물, 디딤판 사이를 올라서는 이동, 말판을 감싸는 투명 구(켜기·끄기)(JJDD·SHANA).
+// 261207_1246 LAUDE: 8괘 게임(3D)(JJDD 구상, SHANA 정리). 2D 게임(../261130_0649_game_Laude.js)의 흐름을 따르고,
+//   규칙은 2D 규칙 모듈(../261130_0649_rules_Laude.js)을 그대로 쓴다. 말판만 계단 말판(261207_1246_stair_Laude.js)으로 바꾼다.
+//   1단 규칙: 소양 1칸 · 소음 2칸 · 노양 3칸 · 노음 뒤로 3칸, 팔괘 자리에 멈추면 한 번 더(노양 = 반대괘로 점프, 노음 = 상대 3칸 뒤로).
+//   반대괘: 건↔곤 · 태↔간 · 리↔감 · 진↔손(세는 순서의 거울 자리). 이 높이 배치에서 기하학적으로 정반대일 필요는 없다.
+//   3D: 게임 좌표 x 지 · y 인 · z 천(수직). 카메라를 돌려도 말과 게임 좌표는 바뀌지 않는다. 조작은 아이역 공용 조작.
+import { CODE, RESULT_NAME, newGame, play, sideInfo } from "../261130_0649_rules_Laude.js";
+import { makeStairBoard, xyzOf, treadOf, boundingSphere } from "./261207_1843_stair_Laude.js";
+import { attachGestures } from "../../../assets/261201_0736_view-gestures_Laude.js";
+
+const $ = (id) => document.getElementById(id);
+const span = (text, cls = "") => Object.assign(document.createElement("span"), { textContent: text, className: cls });
+const NAMES = { kun: ["곤", "땅"], zhen: ["진", "우레"], kan: ["감", "물"], dui: ["태", "못"], gen: ["간", "산"], li: ["리", "불"], xun: ["손", "바람"], qian: ["건", "하늘"] };
+const COLORS = { kun: "#c9a36b", zhen: "#e6b422", kan: "#3b6fb6", dui: "#4fb3a9", gen: "#9a7b5b", li: "#e0673f", xun: "#7bbf6a", qian: "#6fa8dc" };
+const PLAYER = { 1: "#e8843c", 2: "#5b9bd5" }; // 261207_1901: 1번 따뜻한 주황, 2번 부드러운 파랑(JJDD·SHANA)
+export const BALL_R = 0.3; // 말 구슬 반지름(게임 좌표). 디딤판(0.95)보다 작게
+const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+const sleep = (ms) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
+const tr = (s) => { const L = window.iyeokLanguage; try { return L?.t && L.getLanguage?.() !== "ko" ? L.t(L.keyFor(s), {}, s) : s; } catch { return s; } };
+const BOARD = makeStairBoard();
+const TREADS = new Map(Array.from({ length: BOARD.N + 3 }, (_, i) => [i - 1, treadOf(BOARD, i - 1)])); // 칸마다 수평 디딤판
+const SPHERE = boundingSphere(BOARD); // 말판을 감싸는 투명 구
+
+// ---- 설정(2D 게임과 같은 저장 칸, 누구와 · 규칙 · 말 잡기만 쓴다) ----
+const KEY = "iyeok.game8.v1";
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const save = (o) => { try { localStorage.setItem(KEY, JSON.stringify({ ...load(), ...o })); } catch { /* 저장 못 해도 놀이는 된다 */ } };
+let showSphere = load().sphere !== false, showAxes = load().axes !== false, hop = new Map();
+// 261207_1853: 세 좌표축(천인지와 같은 이름·색). 길이는 투명 구 안(원점에서 축 끝·이름까지 구 반지름보다 짧게)
+const AXES = [
+  { name: "지", pos: "앞", neg: "뒤", color: "#9a7a46" },
+  { name: "인", pos: "왼쪽", neg: "오른쪽", color: "#4a7fbf" },
+  { name: "천", pos: "위", neg: "아래", color: "#b8573f" },
+]; // 투명 구 켜기(이 기기 저장) · hop: 말이 디딤판 사이를 올라서는 중인 자리(그리기용)
+const form = $("game-setup");
+function readSetup() {
+  const f = new FormData(form);
+  return { mode: f.get("mode") || "cpu", capture: f.get("capture") === "on", rule: f.get("rule") === "flip" ? "flip" : "iyeok" };
+}
+(function restore() {
+  const s = load();
+  for (const [name, val] of [["mode", s.mode], ["rule", s.rule]]) if (val) { const r = form.querySelector(`input[name="${name}"][value="${val}"]`); if (r) r.checked = true; }
+  if (s.capture === false) form.querySelector('input[name="capture"]').checked = false;
+})();
+function rulesTable() {
+  const flip = readSetup().rule === "flip";
+  const put = (id, text) => { const c = document.querySelector(`[data-rt="${id}"]`); if (c && c.textContent !== text) c.textContent = text; };
+  put("yy", flip ? "앞으로 2칸" : "앞으로 1칸"); put("yyb", flip ? "앞으로 2칸" : "앞으로 1칸");
+  put("yi", flip ? "앞으로 1칸" : "앞으로 2칸"); put("yib", flip ? "앞으로 1칸" : "앞으로 2칸");
+  put("oy", flip ? "뒤로 3칸" : "앞으로 3칸"); put("oi", flip ? "앞으로 3칸" : "뒤로 3칸");
+  put("oyb", flip ? "상대 말 3칸 뒤로!" : "반대괘로 점프!"); put("oib", flip ? "반대괘로 점프!" : "상대 말 3칸 뒤로!");
+  $("rules-now")?.replaceChildren(span("지금 고른 설정:"), " ", span(flip ? "반대 규칙" : "아이역 규칙", "g-result-name"));
+}
+form.addEventListener("change", rulesTable);
+rulesTable();
+
+// ---- 동전 (시험용: window.__iyeokGameRig 에 [앞뒤,앞뒤,앞뒤] 목록을 넣으면 그 순서대로) ----
+function throwCoins() {
+  const rig = window.__iyeokGameRig;
+  if (Array.isArray(rig) && rig.length) return rig.shift();
+  return [0, 1, 2].map(() => Math.random() < 0.5);
+}
+
+// ---- 화면 단계 ----
+const show = (id) => { for (const s of document.querySelectorAll(".g-step")) s.hidden = s.id !== id; if (id === "step-play") schedule(); };
+let state = null, players = [], busy = false;
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const s = readSetup();
+  save(s);
+  players = s.mode === "solo" ? [{ name: "나", kind: "human", label: "1" }]
+    : s.mode === "cpu" ? [{ name: "나", kind: "human", label: "1" }, { name: "컴퓨터", kind: "cpu", label: "2" }]
+    : [{ name: "1번", kind: "human", label: "1" }, { name: "2번", kind: "human", label: "2" }];
+  askSide(0);
+});
+let chooser = 0;
+function askSide(who) {
+  chooser = who;
+  show("step-side");
+  $("side-who").replaceChildren(span(players[who].name, "g-name"), " ", span("출발할 곳을 고르세요."));
+  if (players[who].kind === "cpu") { $("side-buttons").hidden = true; setTimeout(() => begin(Math.random() < 0.5 ? "earth" : "heaven"), 700); }
+  else $("side-buttons").hidden = false;
+}
+for (const b of document.querySelectorAll("[data-side]")) b.addEventListener("click", () => begin(b.dataset.side));
+// 규칙 모듈의 새 판에 계단 말판을 끼운다(출발 자리도 계단 말판 기준으로)
+function stairGame(ps, s) {
+  const st = newGame({ players: ps, capture: s.capture, rule: s.rule });
+  st.board = BOARD;
+  for (const p of st.players) p.pos = sideInfo(p.side, BOARD).start;
+  return st;
+}
+function begin(side) {
+  const s = readSetup();
+  const ordered = [chooser, ...players.keys()].filter((v, i, a) => a.indexOf(v) === i);
+  const ps = ordered.map((i, n) => ({ ...players[i], side: n === 0 ? side : side === "earth" ? "heaven" : "earth" }));
+  state = stairGame(ps, s);
+  $("game-log").replaceChildren();
+  show("step-play");
+  shown = state.players.map((p) => p.pos);
+  arrows = [];
+  coinsView(null);
+  $("game-result").replaceChildren();
+  resetView();
+  nextTurn();
+}
+
+// ---- 3D 말판 ----
+const canvas = $("g3d"), ctx = canvas.getContext("2d");
+const mul = (A, B) => A.map((r) => [0, 1, 2].map((j) => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j]));
+const rotX = (a) => [[1, 0, 0], [0, Math.cos(a), -Math.sin(a)], [0, Math.sin(a), Math.cos(a)]];
+const rotY = (a) => [[Math.cos(a), 0, Math.sin(a)], [0, 1, 0], [-Math.sin(a), 0, Math.cos(a)]];
+// 화면: 오른쪽 = +x(지) 쪽에서 조금 비켜, 위 = +z(천). 게임 좌표 (x, y, z) → 보기 좌표
+const BASE = [[1, 0, 0], [0, 0, 1], [0, -1, 0]];
+const START = mul(rotX(0.5), mul(rotY(0.62), BASE));
+let M = START, zoom = 1, pan = [0, 0], raf = 0, shown = [], arrows = [], flash = 0;
+const CENTER = SPHERE.c; // 말판(투명 구) 가운데
+// 축 끝(이름표 자리 ×1.07 포함)이 구 안에 들도록: 원점에서 ±축 방향으로 갈 때 구 중심까지 거리 < 반지름
+export const AXIS_LEN = (() => { let L = SPHERE.r; const inside = (L) => [0, 1, 2].every((k) => [1, -1].every((sg) => { const v = [0, 0, 0]; v[k] = sg * L * 1.07; return Math.hypot(v[0] - SPHERE.c[0], v[1] - SPHERE.c[1], v[2] - SPHERE.c[2]) < SPHERE.r * 0.96; })); while (!inside(L)) L -= 0.05; return +L.toFixed(2); })();
+const view = (v) => M.map((row) => row[0] * (v[0] - CENTER[0]) + row[1] * (v[1] - CENTER[1]) + row[2] * (v[2] - CENTER[2]));
+const clampZoom = (z) => Math.min(4, Math.max(0.5, z));
+const ORIGIN_Y = 0.5;
+function schedule() { if (!raf) raf = requestAnimationFrame(draw); }
+const FONT = getComputedStyle(document.body).fontFamily || "sans-serif";
+const shadeHex = (hex, k) => { const n = parseInt(hex.slice(1), 16); return `rgb(${[(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v * k)).join(",")})`; };
+let project = null;
+
+function draw() {
+  raf = 0;
+  if (!state) return;
+  const dpr = window.devicePixelRatio || 1, W = canvas.clientWidth, H = canvas.clientHeight;
+  if (!W || !H) return;
+  if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  const FIT = SPHERE.r * 1.02, S = (Math.min(W, H) * 0.5 * zoom) / FIT, D = FIT * 4;
+  const P = (v) => { const q = view(v), f = D / (D - q[2]); return { x: W / 2 + pan[0] + q[0] * S * f, y: H * ORIGIN_Y + pan[1] - q[1] * S * f, z: q[2], f }; };
+  project = P;
+  const items = [], labels = [], axisLabels = [];
+  const put = (z, fn) => items.push({ z, draw: fn });
+  // 261207_1843: 말판을 감싸는 투명 구 — 아주 옅은 면을 맨 뒤에 깔고, 둥근 테두리와 하이라이트는 맨 나중에 옅게(안쪽이 가려지지 않게)
+  const SC = P(SPHERE.c), SR = SPHERE.r * S * SC.f;
+  if (showSphere) {
+    const g = ctx.createRadialGradient(SC.x - SR * 0.3, SC.y - SR * 0.35, SR * 0.1, SC.x, SC.y, SR);
+    g.addColorStop(0, "rgba(255,255,255,0.10)"); g.addColorStop(0.75, "rgba(196,220,232,0.10)"); g.addColorStop(1, "rgba(170,200,220,0.20)");
+    ctx.save(); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(SC.x, SC.y, SR, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  // 바닥판(옅게)과 칸마다 바닥까지 내린 실선 — 높이를 읽기 쉽게
+  const FLOOR = -5.6;
+  const fl = [[-6.5, -8.5], [6.5, -8.5], [6.5, 8.5], [-6.5, 8.5]].map(([x, y]) => P([x, y, FLOOR]));
+  put(-99, () => { ctx.save(); ctx.fillStyle = "rgba(205,220,190,0.45)"; ctx.strokeStyle = "rgba(160,180,140,0.6)"; ctx.beginPath(); fl.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y))); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); });
+  for (const pos of BOARD.stations) { // 261207_1853: 수직 보조선은 팔괘 여덟 곳만(JJDD·SHANA)
+    const c = BOARD.cells[pos], a = P(c.xyz), b = P([c.xyz[0], c.xyz[1], FLOOR]);
+    put((a.z + b.z) / 2 - 0.2, () => { ctx.save(); ctx.strokeStyle = "rgba(140,125,100,0.28)"; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.restore(); });
+  }
+  // 261207_1853: 세 좌표축 — 천인지 약속(x 지 앞·뒤 · y 인 왼쪽·오른쪽 · z 천 위·아래), 게임 좌표 원점 (0,0,0)에서 직각으로. 투명 구 안에 들어가는 길이.
+  if (showAxes) {
+    for (const [k, ax] of AXES.entries()) {
+      const e = [0, 0, 0]; e[k] = AXIS_LEN; const n = [0, 0, 0]; n[k] = -AXIS_LEN;
+      for (const [end, pos] of [[e, true], [n, false]]) {
+        const O = P([0, 0, 0]), E = P(end), Lb = P(end.map((v) => v * 1.07));
+        put((O.z + E.z) / 2 - 0.3, () => {
+          const dx = E.x - O.x, dy = E.y - O.y, l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l, h = 9;
+          ctx.save(); ctx.strokeStyle = ax.color; ctx.fillStyle = ax.color; ctx.lineCap = "round";
+          ctx.globalAlpha = pos ? 0.8 : 0.5; ctx.lineWidth = pos ? 1.8 : 1.3; if (!pos) ctx.setLineDash([5, 5]);
+          ctx.beginPath(); ctx.moveTo(O.x, O.y); ctx.lineTo(pos ? E.x - ux * h * 0.8 : E.x, pos ? E.y - uy * h * 0.8 : E.y); ctx.stroke(); ctx.setLineDash([]);
+          if (pos) { ctx.beginPath(); ctx.moveTo(E.x, E.y); ctx.lineTo(E.x - ux * h - uy * h * 0.45, E.y - uy * h + ux * h * 0.45); ctx.lineTo(E.x - ux * h + uy * h * 0.45, E.y - uy * h - ux * h * 0.45); ctx.closePath(); ctx.fill(); }
+          ctx.restore();
+        });
+        axisLabels.push({ text: `${tr(ax.name)} ${tr(pos ? "양" : "음")}(${pos ? "+" : "−"}) · ${tr(pos ? ax.pos : ax.neg)}`, x: Lb.x, y: Lb.y, color: ax.color, alpha: pos ? 0.95 : 0.7 });
+      }
+    }
+    const O = P([0, 0, 0]);
+    put(O.z - 0.3, () => { ctx.save(); ctx.fillStyle = "#b8573f"; ctx.globalAlpha = 0.8; ctx.beginPath(); ctx.arc(O.x, O.y, 3, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }); // 원점
+  }
+  // 261207_1843: 매끈한 경사 띠 대신, 디딤판 아래를 잇는 가는 받침 구조물(이웃한 칸끼리만)
+  for (let pos = -1; pos <= BOARD.N; pos++) {
+    const a = TREADS.get(pos), b = TREADS.get(pos + 1);
+    const A = P([a.center[0], a.center[1], a.center[2] - a.th]), B = P([b.center[0], b.center[1], b.center[2] - b.th]);
+    put(Math.min(A.z, B.z) - 0.4, () => { ctx.save(); ctx.strokeStyle = "rgba(150,130,95,0.55)"; ctx.lineWidth = Math.max(1.5, 0.06 * S * A.f); ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke(); ctx.restore(); });
+  }
+  // 261207_1843: 디딤판 — 윗면은 수평(칸 높이 그대로), 두께와 옆면 명암으로 단차를 보인다
+  const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v * k)); return `rgb(${c.join(",")})`; };
+  const facing = (n) => M[2][0] * n[0] + M[2][1] * n[1] + M[2][2] * n[2]; // 보기 쪽(+)을 향하면 보인다
+  for (let pos = -1; pos <= BOARD.N + 1; pos++) {
+    const t = TREADS.get(pos), c = BOARD.cells[pos], Q = P(t.center), isIn = t.kind === "in";
+    const base = isIn ? "#fbf1dc" : c.station ? COLORS[c.station] : "#efe6cf";
+    const T = t.top.map(P), Bt = t.bottom.map(P);
+    put(Q.z, () => {
+      ctx.save(); ctx.lineJoin = "round";
+      const quad = (pts, fill, stroke) => { ctx.beginPath(); pts.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y))); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); };
+      if (facing([0, 0, -1]) > 0) quad(Bt, shade(base, 0.55), "rgba(80,65,45,0.5)"); // 아래에서 볼 때 밑면
+      for (let i = 0; i < 4; i++) { // 옆면 네 개 중 보이는 것
+        const j = (i + 1) % 4, ex = t.top[j][0] - t.top[i][0], ey = t.top[j][1] - t.top[i][1], n = [ey, -ex, 0], cx = (t.top[i][0] + t.top[j][0]) / 2 - t.center[0], cy = (t.top[i][1] + t.top[j][1]) / 2 - t.center[1];
+        const out = n[0] * cx + n[1] * cy > 0 ? n : [-n[0], -n[1], 0];
+        if (facing(out) <= 0) continue;
+        const light = 0.62 + 0.18 * Math.max(0, (out[0] * 0.6 + out[1] * 0.8) / (Math.hypot(out[0], out[1]) || 1)); // 옆면마다 다른 밝기
+        quad([T[i], T[j], Bt[j], Bt[i]], shade(base, light), "rgba(80,65,45,0.45)");
+      }
+      if (facing([0, 0, 1]) > 0) quad(T, base, isIn ? "#a8432f" : "rgba(90,72,48,0.65)"); // 윗면(수평)
+      if (isIn) { ctx.fillStyle = "#a8432f"; ctx.font = `700 ${Math.max(10, 0.42 * S * Q.f)}px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(tr("인"), Q.x, Q.y); }
+      else if (c.station) {
+        const w = Math.max(14, 0.62 * S * Q.f), h = w * 0.16, gap = w * 0.12, top = Q.y - (3 * h + 2 * gap) / 2; ctx.fillStyle = "#1d1b18";
+        for (let i = 0; i < 3; i++) { const yy = top + i * (h + gap); if (CODE[c.station][i] === "1") ctx.fillRect(Q.x - w / 2, yy, w, h); else { ctx.fillRect(Q.x - w / 2, yy, w * 0.42, h); ctx.fillRect(Q.x + w * 0.08, yy, w * 0.42, h); } }
+        labels.push({ text: `${tr(NAMES[c.station][0])} ${tr(NAMES[c.station][1])}`, x: Q.x, y: Q.y - w * 0.62, size: Math.max(10, Math.min(14, 0.36 * S * Q.f)) }); // 이름은 맨 위 층에
+      }
+      ctx.restore();
+    });
+  }
+  // 점프·밀기 화살표(화면에서 휘는 선)
+  for (const a of arrows) {
+    const A = P(xyzOf(BOARD, a.from)), B = P(xyzOf(BOARD, a.to)), dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy) || 1, bend = Math.min(70, L * 0.25);
+    const cx = (A.x + B.x) / 2 - (dy / L) * bend, cy = (A.y + B.y) / 2 + (dx / L) * bend - bend * 0.4;
+    put(50, () => {
+      ctx.save(); ctx.strokeStyle = PLAYER[a.label]; ctx.fillStyle = PLAYER[a.label]; ctx.lineWidth = 2.5; if (a.kind === "push") ctx.setLineDash([6, 5]);
+      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.quadraticCurveTo(cx, cy, B.x, B.y); ctx.stroke(); ctx.setLineDash([]);
+      const ux = B.x - cx, uy = B.y - cy, l = Math.hypot(ux, uy) || 1, s = 10;
+      ctx.beginPath(); ctx.moveTo(B.x, B.y); ctx.lineTo(B.x - (ux / l) * s - (uy / l) * s * 0.5, B.y - (uy / l) * s + (ux / l) * s * 0.5); ctx.lineTo(B.x - (ux / l) * s + (uy / l) * s * 0.5, B.y - (uy / l) * s - (ux / l) * s * 0.5); ctx.closePath(); ctx.fill(); ctx.restore();
+    });
+  }
+  // 261207_1901: 말 = 발판 위에 놓인 입체 구슬. 가운데는 디딤판 윗면에서 반지름만큼 위(파묻히거나 뜨지 않게).
+  //   같은 칸이면 디딤판 폭 방향으로 나란히. 번호는 화면 쪽에서 늘 읽히게. 앞뒤 가림은 깊이 순서대로(다른 디딤판이 앞이면 가린다).
+  const tokenAt = [];
+  shown.forEach((pos, i) => {
+    const cell = hop.get(i) || xyzOf(BOARD, pos), t = TREADS.get(pos), same = shown.filter((q) => q === pos).length > 1 && !hop.has(i);
+    const v = [t.top[0][0] - t.top[3][0], t.top[0][1] - t.top[3][1]], vl = Math.hypot(v[0], v[1]) || 1, off = same ? (i === 0 ? -1 : 1) * 0.27 : 0;
+    const c = [cell[0] + (v[0] / vl) * off, cell[1] + (v[1] / vl) * off, cell[2] + BALL_R]; // 구슬 가운데
+    const Q = P(c), r = Math.max(11, BALL_R * S * Q.f), turn = state.turn === i && state.winner === null, lb = state.players[i].label, col = PLAYER[lb];
+    const shadow = Array.from({ length: 16 }, (_, k) => { const a = (k / 16) * Math.PI * 2; return P([c[0] + Math.cos(a) * BALL_R * 0.85, c[1] + Math.sin(a) * BALL_R * 0.85, cell[2] + 0.002]); });
+    tokenAt.push([Math.round(Q.x), Math.round(Q.y)]);
+    put(Math.max(Q.z, P(cell).z) + 0.05, () => {
+      ctx.save();
+      ctx.fillStyle = "rgba(40,30,20,0.28)"; ctx.beginPath(); shadow.forEach((q, k) => (k ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y))); ctx.closePath(); ctx.fill(); // 발판에 닿는 그림자
+      if (turn) { ctx.beginPath(); ctx.arc(Q.x, Q.y, r + 3.5, 0, Math.PI * 2); ctx.strokeStyle = "rgba(255,214,102,0.95)"; ctx.lineWidth = 2.5; ctx.shadowColor = "rgba(255,200,80,0.9)"; ctx.shadowBlur = 8; ctx.stroke(); ctx.shadowBlur = 0; } // 차례인 말: 빛나는 고리
+      const g = ctx.createRadialGradient(Q.x - r * 0.38, Q.y - r * 0.42, r * 0.08, Q.x, Q.y, r);
+      g.addColorStop(0, "#ffffff"); g.addColorStop(0.28, col); g.addColorStop(1, shadeHex(col, 0.74));
+      ctx.beginPath(); ctx.arc(Q.x, Q.y, r, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = "rgba(60,45,30,0.35)"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.font = `800 ${Math.round(r * 1.05)}px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.lineWidth = 3; ctx.strokeStyle = "rgba(40,28,15,0.55)"; ctx.strokeText(lb, Q.x, Q.y + 1); ctx.fillStyle = "#fff"; ctx.fillText(lb, Q.x, Q.y + 1);
+      ctx.restore();
+    });
+  });
+  items.sort((a, b) => a.z - b.z);
+  for (const it of items) it.draw();
+  for (const l of axisLabels) { ctx.save(); ctx.globalAlpha = l.alpha; ctx.font = `700 10.5px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = 3; ctx.strokeStyle = "rgba(255,252,244,0.9)"; ctx.strokeText(l.text, l.x, l.y); ctx.fillStyle = l.color; ctx.fillText(l.text, l.x, l.y); ctx.restore(); } // 축 이름(작게)
+  // 팔괘 이름: 길·기둥에 가리지 않게 마지막에(말보다는 아래 층이 아니어도 됨 — 말은 이름보다 위쪽에 떠 있다)
+  for (const l of labels) { ctx.save(); ctx.font = `700 ${l.size}px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.lineWidth = 3.5; ctx.strokeStyle = "rgba(255,252,244,0.95)"; ctx.strokeText(l.text, l.x, l.y); ctx.fillStyle = "#3a3229"; ctx.fillText(l.text, l.x, l.y); ctx.restore(); }
+  if (showSphere) { // 구의 둥근 테두리와 하이라이트(옅게)
+    ctx.save(); ctx.strokeStyle = "rgba(120,160,185,0.55)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(SC.x, SC.y, SR, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,0.75)"; ctx.lineWidth = Math.max(2, SR * 0.025); ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(SC.x, SC.y, SR * 0.9, Math.PI * 1.08, Math.PI * 1.38); ctx.stroke(); ctx.restore();
+  }
+  if (flash) { ctx.save(); ctx.fillStyle = `rgba(255,236,170,${0.35 * flash})`; ctx.fillRect(0, 0, W, H); ctx.restore(); } // 순간이동 번쩍
+  canvas.dataset.pos = shown.join(",");
+  canvas.dataset.tokens = JSON.stringify(tokenAt);
+  canvas.dataset.view = JSON.stringify({ zoom: +zoom.toFixed(2), pan: pan.map(Math.round), sphere: showSphere, sphereR: Math.round(SR), axes: showAxes, axisLen: AXIS_LEN });
+}
+// 말 위치(시험·화면 읽기용)
+const syncPos = () => { $("game-board").dataset.pos = shown.join(","); schedule(); };
+
+// ---- 조작: 공용 조작, 보기 처음으로 · 내 말로 보기 ----
+function resetView() { M = START; zoom = 1; pan = [0, 0]; schedule(); }
+const gest = attachGestures(canvas, {
+  rotate: (dx, dy) => { M = mul(rotX(dy), mul(rotY(dx), M)); }, getZoom: () => zoom, setZoom: (z) => { zoom = z; }, clamp: clampZoom,
+  getPan: () => pan, setPan: (p) => { pan = p; }, origin: () => [canvas.clientWidth / 2, canvas.clientHeight * ORIGIN_Y], reset: resetView, redraw: schedule,
+});
+function focusToken() { // 지금 차례인 말을 그림 가운데로, 조금 키워서
+  if (!state || !project) return;
+  const who = state.winner ?? state.turn, xyz = xyzOf(BOARD, shown[who]);
+  gest.zoomAt(canvas.clientWidth / 2, canvas.clientHeight * ORIGIN_Y, Math.max(zoom, 1.8));
+  draw();
+  const Q = project(xyz);
+  pan = [pan[0] + canvas.clientWidth / 2 - Q.x, pan[1] + canvas.clientHeight * ORIGIN_Y - Q.y];
+  schedule();
+}
+for (const b of document.querySelectorAll("[data-view]")) b.addEventListener("click", () => {
+  const a = b.dataset.view;
+  if (a === "axes") { showAxes = !showAxes; save({ axes: showAxes }); b.setAttribute("aria-pressed", String(showAxes)); schedule(); return; }
+  if (a === "sphere") { showSphere = !showSphere; save({ sphere: showSphere }); b.setAttribute("aria-pressed", String(showSphere)); schedule(); return; }
+  if (a === "in") gest.zoomBy(1.25); else if (a === "out") gest.zoomBy(1 / 1.25); else if (a === "me") focusToken(); else resetView();
+});
+document.querySelector('[data-view="sphere"]')?.setAttribute("aria-pressed", String(showSphere));
+document.querySelector('[data-view="axes"]')?.setAttribute("aria-pressed", String(showAxes));
+window.addEventListener("resize", schedule);
+window.addEventListener("iyeok:languagechange", schedule);
+
+async function animate(who, from, to, jump) {
+  if (jump) { // 순간이동: 번쩍 하고 바로
+    for (const f of reduced ? [] : [1, 0.6, 0.3]) { flash = f; schedule(); await sleep(90); }
+    shown[who] = to; flash = 0; syncPos(); await sleep(260);
+    return;
+  }
+  const step = to > from ? 1 : -1;
+  for (let p = from; p !== to; p += step) { // 261207_1843: 한 디딤판에서 다음 디딤판으로 짧게 올라서기(뒤로는 내려서기)
+    if (!reduced) {
+      const a = xyzOf(BOARD, p), b = xyzOf(BOARD, p + step), up = Math.max(a[2], b[2]) + 0.35;
+      for (const k of [0.25, 0.5, 0.75]) { // 먼저 올라서고(높이) 다음 디딤판 위로 옮겨 간다
+        const z = k <= 0.5 ? a[2] + (up - a[2]) * (k / 0.5) : up + (b[2] - up) * ((k - 0.5) / 0.5);
+        hop.set(who, [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, z]); schedule(); await sleep(45);
+      }
+    }
+    hop.delete(who); shown[who] = p + step; syncPos(); await sleep(reduced ? 0 : 110);
+  }
+}
+
+// ---- 동전·결과 보이기(2D 게임과 같은 모양) ----
+function coinsView(coins) {
+  $("game-coins").replaceChildren(...[0, 1, 2].map((i) => {
+    const c = Object.assign(document.createElement("span"), { className: `g-coin${coins ? (coins[i] ? " is-head" : " is-tail") : ""}` });
+    c.textContent = coins ? (coins[i] ? "양" : "음") : "?";
+    return c;
+  }));
+}
+const ACTION = { youngYang: "앞으로 1칸", youngYin: "앞으로 2칸", oldYang: "앞으로 3칸", oldYin: "뒤로 3칸" };
+function logLine(...parts) {
+  const li = document.createElement("li");
+  li.append(...parts);
+  const log = $("game-log");
+  log.prepend(li);
+  while (log.children.length > 8) log.lastChild.remove();
+  return li;
+}
+const NOTE = { youngYang: "1칸", youngYin: "2칸", oldYang: "3칸", oldYin: "뒤로 3칸" };
+const BONUS_NOTE = { youngYang: "1칸", youngYin: "2칸", oldYang: "징 점프", oldYin: "상대 3칸 뒤로" };
+const note = (li, text) => li?.append(" · ", span(text, "g-log-note"));
+let lastLog = null;
+
+// ---- 차례 ----
+function nextTurn() {
+  const me = state.players[state.turn];
+  syncPos();
+  $("game-turn").replaceChildren(span("차례:"), " ", span(me.name, `g-name c${me.label}`));
+  const btn = $("game-throw");
+  btn.textContent = state.phase === "bonus" ? "한 번 더 던지기" : "동전 던지기";
+  btn.classList.remove("c1", "c2"); btn.classList.add(`c${me.label}`);
+  btn.hidden = state.winner !== null;
+  btn.disabled = me.kind === "cpu";
+  if (me.kind === "cpu" && state.winner === null) setTimeout(turn, 800);
+}
+async function turn() {
+  if (busy || !state || state.winner !== null) return; // 움직이는 동안 다시 눌러도 한 번만
+  busy = true;
+  $("game-throw").disabled = true;
+  const coins = throwCoins();
+  arrows = [];
+  const before = state.players.map((p) => p.pos);
+  const events = play(state, coins);
+  const out = $("game-result");
+  out.replaceChildren();
+  out.className = `g-result is-c${state.players[state.turn].label}`;
+  for (const e of events) {
+    const name = span(state.players[e.who]?.name ?? "", `g-name c${state.players[e.who]?.label}`);
+    if (e.type === "throw") {
+      coinsView(e.coins);
+      const bonus = e.phase === "bonus", a = e.act ?? e.result;
+      out.append(span(state.players[e.who].name, `g-name c${state.players[e.who].label}`), " ", span(RESULT_NAME[e.result], "g-result-name"), " — ", span(bonus && a === "oldYang" ? "반대괘로 점프!" : bonus && a === "oldYin" ? "상대 말을 3칸 뒤로!" : ACTION[a]));
+      lastLog = logLine(name, " ", span(RESULT_NAME[e.result]));
+      if (bonus) note(lastLog, "한 번 더");
+      note(lastLog, (bonus ? BONUS_NOTE : NOTE)[a]);
+      await sleep(350);
+    } else if (e.type === "push") {
+      const victim = () => span(state.players[e.victim].name, `g-name c${state.players[e.victim].label}`);
+      arrows.push({ from: before[e.victim], to: e.to, label: state.players[e.victim].label, kind: "push" });
+      await animate(e.victim, before[e.victim], e.to, false);
+      before[e.victim] = e.to;
+      out.append(" ", victim(), " ", span("말이 뒤로 밀려납니다!", "g-bad"));
+      logLine(name, " ", span("노음!"), " ", victim(), " ", span("말이 뒤로 밀려납니다!"));
+    } else if (e.type === "push-none") {
+      out.append(" ", span("혼자라서 밀 상대가 없어요."));
+    } else if (e.type === "bounce") {
+      await animate(e.who, before[e.who], e.via, false);
+      before[e.who] = e.via;
+      out.append(" ", span("인에는 딱 맞게! 넘친 만큼 되돌아갑니다.", "g-bonus"));
+      note(lastLog, "인 찍고 되돌아옴");
+    } else if (e.type === "move") {
+      await animate(e.who, before[e.who], e.to, false);
+      before[e.who] = e.to;
+    } else if (e.type === "clamp") {
+      logLine(name, " ", span("출발점이라 더 뒤로 못 갑니다."));
+    } else if (e.type === "door") {
+      const msg = e.good ? "징—! 인생역전!" : "징—! 망했다!";
+      out.append(" ", span(msg, e.good ? "g-good" : "g-bad"));
+      logLine(name, " ", span(msg, e.good ? "g-good" : "g-bad"));
+    } else if (e.type === "jump") {
+      arrows.push({ from: before[e.who], to: e.to, label: state.players[e.who].label, kind: "jump" });
+      await animate(e.who, before[e.who], e.to, true);
+      before[e.who] = e.to;
+    } else if (e.type === "capture") {
+      shown[e.victim] = e.to;
+      before[e.victim] = e.to;
+      syncPos();
+      const victim = () => span(state.players[e.victim].name, `g-name c${state.players[e.victim].label}`);
+      out.append(" ", span("잡았다!", "g-good"), " ", victim(), " ", span("출발점으로 돌아갑니다."));
+      logLine(name, " ", span("잡았다!", "g-good"), " ", victim(), " ", span("출발점으로 돌아갑니다."));
+    } else if (e.type === "bonus") {
+      out.append(" ", span("8괘 자리! 한 번 더 던지세요.", "g-bonus"));
+      note(lastLog, "다시 던지기");
+    } else if (e.type === "win") {
+      finish(e.who);
+    }
+  }
+  shown = state.players.map((p) => p.pos); // 연출을 건너뛰어도 결과는 같다
+  syncPos();
+  busy = false;
+  if (state.winner === null) nextTurn();
+}
+$("game-throw").addEventListener("click", turn);
+
+function finish(who) {
+  const p = state.players[who], box = $("game-win");
+  box.replaceChildren();
+  if (state.players.length === 1) {
+    const bkey = state.rule === "flip" ? "stair3d-flip" : "stair3d"; // 계단 말판 최고 기록은 따로
+    const best = load().best?.[bkey];
+    box.append(span("도착!"), " ", span("던진 횟수"), " ", span(String(p.throws), "g-num"));
+    if (!best || p.throws < best) { save({ best: { ...(load().best || {}), [bkey]: p.throws } }); box.append(" · ", span("새 최고 기록!", "g-good")); }
+    else box.append(" · ", span("최고 기록"), " ", span(String(best), "g-num"));
+  } else box.append(span(p.name, `g-name c${p.label}`), " ", span("승리!"), " 🎉");
+  box.hidden = false;
+  $("game-throw").hidden = true;
+  $("game-turn").replaceChildren(span("끝!"));
+  $("game-board").dataset.winner = String(who);
+  syncPos();
+}
+for (const b of document.querySelectorAll("[data-again]")) b.addEventListener("click", () => {
+  $("game-win").hidden = true;
+  delete $("game-board").dataset.winner;
+  if (b.dataset.again === "same" && state) {
+    state = stairGame(state.players.map((p) => ({ name: p.name, kind: p.kind, label: p.label, side: p.side })), readSetup());
+    shown = state.players.map((p) => p.pos); arrows = [];
+    $("game-log").replaceChildren(); $("game-result").replaceChildren(); coinsView(null);
+    show("step-play"); resetView(); nextTurn();
+  } else { state = null; show("step-setup"); }
+});
+show("step-setup");

@@ -1,0 +1,9 @@
+/* 261207_1246 LAUDE: 8괘 게임(3D) — 2D 게임 모양(../261129_1550_game_Laude.css)에 입체 말판만 더한다. 차례·동전·결과는 그림 바로 아래. */
+.g3d-board { padding: 0; overflow: hidden; }
+.g3d-canvas { display: block; width: 100%; height: min(72vh, 34rem); min-height: 20rem; touch-action: none; border-radius: 14px; outline: none;
+  background: radial-gradient(ellipse at 50% 25%, #fbf6ea 0%, #eef2e4 55%, #e3ecef 100%); }
+.g3d-canvas:focus-visible { outline: 3px solid var(--seal); outline-offset: 2px; }
+@media (max-width: 480px) { .g3d-canvas { height: min(62vh, 28rem); } }
+.g3d-board + .g-turn { margin-top: 0.6rem; }
+.g3d-view { flex-wrap: wrap; }
+.g3d-hint { font-size: 0.8rem; text-align: center; }

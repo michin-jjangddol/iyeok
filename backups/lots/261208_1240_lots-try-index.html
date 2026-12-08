@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>첨점 · 아이역 iYeok</title>
+  <meta name="description" content="대나무 패가 담긴 통에서 패를 뽑아 본괘를 봅니다. 둘첨점은 지괘까지 뽑아 두 괘의 차이에서 변효를 정합니다.">
+  <meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../yarrow/261119_0748_yarrow_Laude.css">
+  <link rel="stylesheet" href="../../assets/261125_0640_trigrams_Laude.css">
+  <link rel="stylesheet" href="261202_1159_try_Laude.css">
+  <link rel="stylesheet" href="../../assets/i18n/261121_1836_language_Laude.css">
+  <script type="module" src="../../assets/i18n/261208_1230_language_Laude.js"></script>
+</head>
+<body>
+  <!-- 261202_1159 LAUDE: 괘상을 대나무 패 정가운데로(JJDD). 백업 backups/lots/261202_1159_try-index.html -->
+  <!-- 261202_1155 LAUDE: 하나첨점은 본괘 자리 하나만 가운데, 패와 통 사이 띄움(JJDD). 백업 backups/lots/261202_1155_try-index.html -->
+  <!-- 261202_0755 LAUDE: 첨점 뽑기(JJDD 구상, SHANA 정리). 하나첨점 = 본괘 하나, 둘첨점 = 본괘 + 지괘, 두 괘의 차이로 변효. 변효 기호는 동전점·시초점과 같은 설정. -->
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="아이역 홈">
+      <span class="brand-mark">i易</span>
+      <span class="brand-name">iYeok</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../">첨점 메뉴</a>
+    </nav>
+  </header>
+
+  <main class="lots-try">
+    <p class="eyebrow">아이역 · 첨점</p>
+    <h1>첨점</h1>
+    <p class="lots-now" id="lots-now"></p>
+
+    <section class="lots-stage" aria-label="대나무 패와 통">
+      <div class="lots-slots" id="lots-slots">
+        <figure class="lots-slot" id="slot-primary"><figcaption>본괘</figcaption><div class="lots-place" id="place-primary"></div></figure>
+        <figure class="lots-slot" id="slot-changed" hidden><figcaption>지괘</figcaption><div class="lots-place" id="place-changed"></div></figure>
+      </div>
+      <div class="lots-tube" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <div class="lots-actions" id="lots-actions">
+      <button type="button" class="lots-btn lots-primary" id="draw-first">한 패 뽑기</button>
+      <button type="button" class="lots-btn lots-primary" id="draw-second" hidden>지괘 뽑기</button>
+      <button type="button" class="lots-btn" id="text-primary" hidden aria-expanded="false" aria-controls="lots-texts">본괘 괘사</button>
+      <button type="button" class="lots-btn" id="text-changed" hidden aria-expanded="false" aria-controls="lots-texts">지괘 괘사</button>
+      <button type="button" class="lots-btn" id="text-lines" hidden aria-expanded="false" aria-controls="lots-texts" aria-describedby="lines-why">효사</button>
+      <button type="button" class="lots-btn" id="again" hidden>다시 뽑기</button>
+      <button type="button" class="lots-btn" id="restart" hidden>처음부터 다시 뽑기</button>
+      <a class="lots-btn" href="../options/" id="to-settings">설정</a>
+    </div>
+    <p class="lots-changes" id="lots-changes" aria-live="polite"></p>
+    <p class="lots-why" id="lines-why" hidden>변효가 없어 효사를 볼 효가 없습니다.</p>
+    <p class="lots-msg" id="lots-msg" role="status" aria-live="polite"></p>
+
+    <div class="texts" id="lots-texts"></div>
+
+    <p class="lots-about">아이역의 둘첨점은 두 괘를 뽑아 그 차이에서 변효를 정합니다. 시초점·동전점과 절차 및 확률 분포가 다릅니다. 이 규칙은 아이역에서 정한 첨점 방식이며, 전통적으로 확립된 방식이 아닙니다.</p>
+    <p class="beads-error" id="lots-error" hidden>괘 자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>
+    <p class="try"><a href="../">← 첨점 메뉴로</a> · <a href="../options/">설정</a> · <a href="../../">아이역 홈으로</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
+  </footer>
+  <script type="module" src="261202_0755_try_Laude.js"></script>
+</body>
+</html>

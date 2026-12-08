@@ -12,9 +12,10 @@
   <link rel="stylesheet" href="../261129_1550_game_Laude.css">
   <link rel="stylesheet" href="261208_1240_game3d_Laude.css">
   <link rel="stylesheet" href="../../../assets/i18n/261121_1836_language_Laude.css">
-  <script type="module" src="../../../assets/i18n/261208_1240_language_Laude.js"></script>
+  <script type="module" src="../../../assets/i18n/261208_1250_language_Laude.js"></script>
 </head>
 <body>
+  <!-- 261208_1250 LAUDE: 혼자 할 때 던지기 단추 기본 자리 왼쪽(JJDD), 화면 스크립트·언어 사전 261208_1250. 백업 backups/site/261208_1250_game-eight-3d-index.html -->
   <!-- 261208_1240 LAUDE: 던지기 줄 — 동전은 위 가운데, 아래 줄 [왼쪽] 차례 [오른쪽], 단추는 차례인 사람 쪽으로; 설정 [던지기 단추 자리](JJDD). 화면 스크립트·스타일·언어 사전 261208_1240. 백업 backups/site/261208_1240_game-eight-3d-index.html -->
   <!-- 261208_1230 LAUDE: 설정에 말판 길이(짧게 36칸 · 보통 46칸 · 길게 60칸)(JJDD), 화면 스크립트 261208_1230, 언어 사전 261208_1230. 백업 backups/site/261208_1230_game-eight-3d-index.html -->
   <!-- 261208_1212 LAUDE: [아이소] → [등각도](등각 투상도)(JJDD), 언어 사전 261208_1212. 백업 backups/site/261208_1212_game-eight-3d-index.html -->
@@ -74,7 +75,7 @@
           <label class="g-opt"><input type="radio" name="len" value="long"><span><b>길게</b><small>곡선 6칸 · 대각선 8칸 · 모두 60칸</small></span></label>
         </fieldset>
         <fieldset><legend>던지기 단추 자리</legend>
-          <label class="g-opt"><input type="radio" name="btnside" value="basic" checked><span><b>기본</b><small>혼자는 오른쪽 · 둘이면 1번(나) 왼쪽, 2번(컴퓨터) 오른쪽</small></span></label>
+          <label class="g-opt"><input type="radio" name="btnside" value="basic" checked><span><b>기본</b><small>혼자는 왼쪽 · 둘이면 1번(나) 왼쪽, 2번(컴퓨터) 오른쪽</small></span></label>
           <label class="g-opt"><input type="radio" name="btnside" value="swap"><span><b>좌우 바꾸기</b><small>기본과 반대 자리</small></span></label>
         </fieldset>
         <fieldset><legend>어떤 규칙?</legend>
@@ -99,10 +100,10 @@
       <h2 id="board-title" class="g-visually-hidden">입체 말판</h2>
       <div class="g-board g3d-board" id="game-board"><canvas id="g3d" class="g3d-canvas" tabindex="0" role="img" aria-label="곤에서 건까지 높이가 한 칸씩 올라가는 입체 계단 말판과 말"></canvas></div>
       <div class="g-coins g3d-coins" id="game-coins" aria-label="동전"></div>
-      <div class="g3d-throw-row" id="game-throw-row" data-at="right">
-        <div class="g3d-slot" data-slot="left"></div>
+      <div class="g3d-throw-row" id="game-throw-row" data-at="left">
+        <div class="g3d-slot" data-slot="left"><button type="button" class="g-btn g-primary" id="game-throw">동전 던지기</button></div>
         <p class="g-turn" id="game-turn" aria-live="polite"></p>
-        <div class="g3d-slot" data-slot="right"><button type="button" class="g-btn g-primary" id="game-throw">동전 던지기</button></div>
+        <div class="g3d-slot" data-slot="right"></div>
       </div>
       <p class="g-result" id="game-result" aria-live="polite"></p>
       <div class="g-win" id="game-win" hidden aria-live="polite"></div>
@@ -184,6 +185,6 @@
   <footer class="site-footer">
     <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
   </footer>
-  <script type="module" src="261208_1240_game3d_Laude.js"></script>
+  <script type="module" src="261208_1250_game3d_Laude.js"></script>
 </body>
 </html>

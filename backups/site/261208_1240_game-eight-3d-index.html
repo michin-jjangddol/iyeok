@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8괘 게임(3D) · 아이역 iYeok</title>
+  <meta name="description" content="곤에서 건까지 높이가 한 칸씩 올라가는 입체 계단 길. 동전 세 개를 던져 땅(곤)과 하늘(건) 사이를 달려 보세요.">
+  <meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <link rel="stylesheet" href="../261129_1550_game_Laude.css">
+  <link rel="stylesheet" href="261208_1206_game3d_Laude.css">
+  <link rel="stylesheet" href="../../../assets/i18n/261121_1836_language_Laude.css">
+  <script type="module" src="../../../assets/i18n/261208_1230_language_Laude.js"></script>
+</head>
+<body>
+  <!-- 261208_1230 LAUDE: 설정에 말판 길이(짧게 36칸 · 보통 46칸 · 길게 60칸)(JJDD), 화면 스크립트 261208_1230, 언어 사전 261208_1230. 백업 backups/site/261208_1230_game-eight-3d-index.html -->
+  <!-- 261208_1212 LAUDE: [아이소] → [등각도](등각 투상도)(JJDD), 언어 사전 261208_1212. 백업 backups/site/261208_1212_game-eight-3d-index.html -->
+  <!-- 261208_1206 LAUDE: 보기 방향 단추(평면도·정면도·우측면도·아이소)와 [원근] 켜고 끄기(JJDD), 언어 사전 261208_1206. 백업 backups/site/261208_1206_game-eight-3d-index.html -->
+  <!-- 261208_1100 LAUDE: 좌표축·구슬설명 처음엔 꺼짐(JJDD). 백업 backups/site/261208_1100_game-eight-3d-index.html -->
+  <!-- 261208_1050 LAUDE: 팔괘 요강 위 이름표를 늘 지움(JJDD). 백업 backups/site/261208_1050_game-eight-3d-index.html -->
+  <!-- 261208_1040 LAUDE: 구슬설명이 켜져 있으면 팔괘 요강 위 이름표를 숨김(JJDD). 백업 backups/site/261208_1040_game-eight-3d-index.html -->
+  <!-- 261208_1030 LAUDE: 사이 칸을 둥근 도자기 접시로(무지개 파스텔 테두리 선)(JJDD). 백업 backups/site/261208_1030_game-eight-3d-index.html -->
+  <!-- 261208_1020 LAUDE: 팔괘 빈 요강 안쪽 깊이 0.09(JJDD). 백업 backups/site/261208_1020_game-eight-3d-index.html -->
+  <!-- 261208_1010 LAUDE: 팔괘 빈 요강 안쪽 깊이 2/3 더 줄임(JJDD). 백업 backups/site/261208_1010_game-eight-3d-index.html -->
+  <!-- 261208_1000 LAUDE: 팔괘 빈 요강 안쪽 깊이 1/3 줄임(JJDD). 백업 backups/site/261208_1000_game-eight-3d-index.html -->
+  <!-- 261208_0950 LAUDE: 팔괘 요강은 태극 없이 속이 빈 요강, 태극은 인 요강에만(JJDD). 백업 backups/site/261208_0950_game-eight-3d-index.html -->
+  <!-- 261208_0940 LAUDE: 팔괘 8칸도 파스텔 요강 구슬(괘·한자·이름·독음 네 방향 글씨)(JJDD). 백업 backups/site/261208_0940_game-eight-3d-index.html -->
+  <!-- 261208_0920 LAUDE: 요강 구슬 네 방향 글씨(효·人·사람·인)와 [구슬설명] 단추(JJDD), 언어 사전 261208_0920. 백업 backups/site/261208_0920_game-eight-3d-index.html -->
+  <!-- 261208_0900 LAUDE: 요강 몸통은 아가리 아래만(위가 잘린 구), 태극 위로 구슬 모양 없음(JJDD). 백업 backups/site/261208_0900_game-eight-3d-index.html -->
+  <!-- 261208_0845 LAUDE: 요강 크기 그대로, 아가리 벽 두께(금속 테두리 띠·안쪽 벽), 태극은 안쪽에 조금 작게(JJDD). 백업 backups/site/261208_0845_game-eight-3d-index.html -->
+  <!-- 261208_0830 LAUDE: 요강에 두께(목과 벌어진 입의 옆면 띠)(JJDD). 백업 backups/site/261208_0830_game-eight-3d-index.html -->
+  <!-- 261208_0815 LAUDE: 요강 윗면 테두리 고리 없이 윗면 동그라미에 태극만(JJDD). 백업 backups/site/261208_0815_game-eight-3d-index.html -->
+  <!-- 261208_0800 LAUDE: 은요강(땅 쪽)·금요강(하늘 쪽) 반짝임, 태극은 윗면 안쪽으로 작게·태극기 빨강·파랑(JJDD). 백업 backups/site/261208_0800_game-eight-3d-index.html -->
+  <!-- 261208_0745 LAUDE: 인 = 요강 모양 받침, 말 구슬이 올라타면 오뚝이(입체 8자), 말이 떠나면 태극 무늬(JJDD). 백업 backups/site/261208_0745_game-eight-3d-index.html -->
+  <!-- 261208_0720 LAUDE: 인을 천축 위로(곤보다 0.5 아래·건보다 0.5 위), 인과 곤·건 사이 2칸씩, 모두 46칸(JJDD). 화면 스크립트 261208_0715, 언어 사전 261208_0720. 백업 backups/site/261208_0720_game-eight-3d-index.html -->
+  <!-- 261208_0012 LAUDE: 승리·도착 때 차례 수와 던진 횟수(JJDD), 언어 사전 261208_0012. 백업 backups/site/261208_0012_game-eight-3d-index.html -->
+  <!-- 261207_2326 LAUDE: 엘리베이터 화살표를 투명 캡슐·통로 안으로(JJDD). 백업 backups/site/261207_2326_game-eight-3d-index.html -->
+  <!-- 261207_2131 LAUDE: 엘리베이터 자국을 다음 던지기까지 남김(JJDD). 백업 backups/site/261207_2131_game-eight-3d-index.html -->
+  <!-- 261207_2031 LAUDE: 엘리베이터 캡슐 연출(JJDD·SHANA). 백업 backups/site/261207_2031_game-eight-3d-index.html -->
+  <!-- 261207_1938 LAUDE: 팔괘 칸 엘리베이터 규칙(노양 위 · 노음 아래, 없으면 반대괘)·표·설명(JJDD·SHANA). 백업 backups/site/261207_1938_game-eight-3d-index.html -->
+  <!-- 261207_1901 LAUDE: 말을 입체 구슬로(JJDD·SHANA). 백업 backups/site/261207_1901_game-eight-3d-index.html -->
+  <!-- 261207_1853 LAUDE: 수직 보조선은 팔괘 여덟 곳만, 세 좌표축과 [좌표축] 켜기·끄기(JJDD·SHANA). 백업 backups/site/261207_1853_game-eight-3d-index.html -->
+  <!-- 261207_1843 LAUDE: 경사 대신 계단(수평 디딤판), 말판을 감싸는 투명 구(JJDD·SHANA). 백업 backups/site/261207_1843_game-eight-3d-index.html -->
+  <!-- 261207_1246 LAUDE: 8괘 게임(3D)(JJDD 구상, SHANA 정리). 규칙은 2D 게임의 규칙 모듈 그대로, 말판만 입체 계단 길(곤 → 건, 42칸). -->
+  <header class="site-header">
+    <a class="brand" href="../../../" aria-label="아이역 홈">
+      <span class="brand-mark">i易</span>
+      <span class="brand-name">iYeok</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../">8괘 게임(2D)</a>
+    </nav>
+  </header>
+
+  <main class="g-page">
+    <p class="eyebrow">아이역 · 괘 게임</p>
+    <h1>8괘 게임(3D)</h1>
+    <p class="g-intro">곤에서 건까지 높이가 한 칸씩 올라가는 입체 계단 길입니다. 동전 세 개를 던져 땅(곤)과 하늘(건) 사이를 달려 보세요. 말판 길이는 설정에서 고릅니다: 짧게 36칸 · 보통 46칸 · 길게 60칸(팔괘 8칸과 인과 곤·건 사이 4칸을 함께 센 수).</p>
+    <p class="g-note">계단 배치는 이 게임을 위한 것이며, 8괘 구슬의 정육면체 배치와는 다릅니다. 처음 만들어 보는 규칙이라, 놀면서 함께 고쳐 갑니다. <a href="../">2D 말판으로 하기 →</a></p>
+
+    <section class="g-step" id="step-setup">
+      <form id="game-setup" class="g-form">
+        <fieldset><legend>누구와 할까요?</legend>
+          <label class="g-opt"><input type="radio" name="mode" value="solo"><span><b>혼자</b><small>적게 던지고 도착하기</small></span></label>
+          <label class="g-opt"><input type="radio" name="mode" value="cpu" checked><span><b>컴퓨터와</b><small>컴퓨터는 알아서 던져요</small></span></label>
+          <label class="g-opt"><input type="radio" name="mode" value="two"><span><b>둘이서</b><small>한 화면에서 번갈아 던지기</small></span></label>
+        </fieldset>
+        <fieldset><legend>말판 길이</legend>
+          <label class="g-opt"><input type="radio" name="len" value="short"><span><b>짧게</b><small>곡선 3칸 · 대각선 4칸 · 모두 36칸</small></span></label>
+          <label class="g-opt"><input type="radio" name="len" value="normal" checked><span><b>보통</b><small>곡선 4칸 · 대각선 6칸 · 모두 46칸</small></span></label>
+          <label class="g-opt"><input type="radio" name="len" value="long"><span><b>길게</b><small>곡선 6칸 · 대각선 8칸 · 모두 60칸</small></span></label>
+        </fieldset>
+        <fieldset><legend>어떤 규칙?</legend>
+          <label class="g-opt"><input type="radio" name="rule" value="iyeok" checked><span><b>아이역 규칙</b><small>소양 1칸 · 소음 2칸 · 노양 3칸 · 노음 뒤로 3칸</small></span></label>
+          <label class="g-opt"><input type="radio" name="rule" value="flip"><span><b>반대 규칙</b><small>음양을 바꿔서: 소음 1칸 · 소양 2칸 · 노음 3칸 · 노양 뒤로 3칸</small></span></label>
+        </fieldset>
+        <label class="g-check"><input type="checkbox" name="capture" value="on" checked> <span>말 잡기: 상대 말이 있는 칸에 서면 잡기(잡힌 말은 출발점으로)</span></label>
+        <p class="g-actions"><button type="submit" class="g-btn g-primary">시작</button></p>
+      </form>
+    </section>
+
+    <section class="g-step" id="step-side" hidden aria-labelledby="side-title">
+      <h2 id="side-title">출발점 고르기</h2>
+      <p id="side-who" aria-live="polite"></p>
+      <p class="g-actions" id="side-buttons">
+        <button type="button" class="g-btn" data-side="heaven">하늘(건) 쪽, 계단 맨 위 인에서</button>
+        <button type="button" class="g-btn" data-side="earth">땅(곤) 쪽, 계단 맨 아래 인에서</button>
+      </p>
+    </section>
+
+    <section class="g-step" id="step-play" hidden aria-labelledby="board-title">
+      <h2 id="board-title" class="g-visually-hidden">입체 말판</h2>
+      <div class="g-board g3d-board" id="game-board"><canvas id="g3d" class="g3d-canvas" tabindex="0" role="img" aria-label="곤에서 건까지 높이가 한 칸씩 올라가는 입체 계단 말판과 말"></canvas></div>
+      <p class="g-turn" id="game-turn" aria-live="polite"></p>
+      <div class="g-throw-row">
+        <div class="g-coins" id="game-coins" aria-label="동전"></div>
+        <button type="button" class="g-btn g-primary" id="game-throw">동전 던지기</button>
+      </div>
+      <p class="g-result" id="game-result" aria-live="polite"></p>
+      <div class="g-win" id="game-win" hidden aria-live="polite"></div>
+      <p class="g-actions g3d-view">
+        <button type="button" class="g-btn" data-view="me">내 말로 보기</button>
+        <button type="button" class="g-btn" data-view="reset">보기 처음으로</button>
+        <button type="button" class="g-btn" data-view="sphere" aria-pressed="true">투명 구</button>
+        <button type="button" class="g-btn" data-view="axes" aria-pressed="false">좌표축</button>
+        <button type="button" class="g-btn" data-view="beadinfo" aria-pressed="false">구슬설명</button>
+        <button type="button" class="g-btn" data-view="in" aria-label="키우기">＋</button>
+        <button type="button" class="g-btn" data-view="out" aria-label="줄이기">−</button>
+      </p>
+      <p class="g-actions g3d-view g3d-faces" role="group" aria-labelledby="g3d-faces-label">
+        <span id="g3d-faces-label" class="g3d-faces-label">보기 방향</span>
+        <button type="button" class="g-btn" data-face="top" aria-pressed="false">평면도</button>
+        <button type="button" class="g-btn" data-face="front" aria-pressed="false">정면도</button>
+        <button type="button" class="g-btn" data-face="right" aria-pressed="false">우측면도</button>
+        <button type="button" class="g-btn" data-face="iso" aria-pressed="false">등각도</button>
+        <button type="button" class="g-btn" data-view="persp" aria-pressed="true">원근</button>
+      </p>
+      <p class="g-note g3d-hint">칸마다 수평 디딤판이 놓인 계단입니다. 말판 전체를 감싸는 투명 구는 [투명 구] 단추로 켜고 끌 수 있습니다.</p>
+      <p class="g-note g3d-hint">세 좌표축은 천인지와 같은 약속입니다: 지축 앞(+)·뒤(−), 인축 왼쪽(+)·오른쪽(−), 천축 위(+)·아래(−). 원점 (0, 0, 0)에서 만나며, [좌표축] 단추로 켜고 끌 수 있습니다.</p>
+      <p class="g-note g3d-hint">출발점 요강 구슬에는 네 방향 글씨가 있습니다: 지축 앞(+)에 효(1번이 출발한 요강은 양효, 다른 요강은 음효), 지축 뒤(−)에 人, 인축 왼쪽(+)에 사람, 인축 오른쪽(−)에 인. [구슬설명] 단추로 켜고 끌 수 있습니다.</p>
+      <p class="g-note g3d-hint">[보기 방향] 단추는 3차원 모델링의 기본 보기입니다: 평면도(위에서), 정면도(지축 앞에서), 우측면도(인축 오른쪽에서), 등각도(앞·오른쪽·위 대각선에서 본 등각 투상도). [원근]을 끄면 평행 투영(도면 보기)이 되어 멀고 가까운 것이 같은 크기로 보이고, 평면도에서는 위아래 층이 정확히 포개집니다.</p>
+      <p class="g-note g3d-hint">한 손가락으로 돌리고, 두 손가락을 벌리거나 오므리면 손가락 사이를 가운데로 키우거나 줄이며, 두 손가락을 함께 끌면 옮겨집니다(컴퓨터: 휠, 오른쪽 버튼이나 Shift 끌기). 두 번 누르면 처음 보기로 돌아옵니다.</p>
+      <p class="g-actions">
+        <button type="button" class="g-btn" data-again="same">같은 설정으로 다시</button>
+        <button type="button" class="g-btn" data-again="setup">설정으로</button>
+      </p>
+      <h3 class="g-log-h">지난 기록</h3>
+      <ol class="g-log" id="game-log"></ol>
+    </section>
+
+    <section class="g-rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">규칙</h2>
+      <p class="g-note" id="rules-now" aria-live="polite"></p>
+      <div class="g-table-wrap">
+        <table class="g-table">
+          <thead><tr><th scope="col">동전 세 개</th><th scope="col">확률</th><th scope="col">평소</th><th scope="col">8괘 자리에 멈춘 뒤 한 번 더</th></tr></thead>
+          <tbody>
+            <tr><td>소양 (양 하나, 음 둘)</td><td>3/8</td><td data-rt="yy">앞으로 1칸</td><td data-rt="yyb">앞으로 1칸</td></tr>
+            <tr><td>소음 (양 둘, 음 하나)</td><td>3/8</td><td data-rt="yi">앞으로 2칸</td><td data-rt="yib">앞으로 2칸</td></tr>
+            <tr><td>노양 (모두 양)</td><td>1/8</td><td data-rt="oy">앞으로 3칸</td><td><b data-rt="oyb">위쪽 팔괘로 상승!(없으면 반대괘)</b></td></tr>
+            <tr><td>노음 (모두 음)</td><td>1/8</td><td data-rt="oi">뒤로 3칸</td><td><b data-rt="oib">아래쪽 팔괘로 하강!(없으면 반대괘)</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="g-note">표는 위에서 고른 규칙에 맞춰 바뀝니다.</p>
+      <h3 id="lift-title">팔괘 엘리베이터 (한 번 더 던질 때 노양·노음)</h3>
+      <div class="g-table-wrap">
+        <table class="g-table" aria-labelledby="lift-title">
+          <thead><tr><th scope="col">지금 괘</th><th scope="col">노양: 위로 / 없으면 반대괘</th><th scope="col">노음: 아래로 / 없으면 반대괘</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">곤</th><td>간 — 상승</td><td>건 — 반대괘</td></tr>
+            <tr><th scope="row">진</th><td>리 — 상승</td><td>손 — 반대괘</td></tr>
+            <tr><th scope="row">감</th><td>손 — 상승</td><td>리 — 반대괘</td></tr>
+            <tr><th scope="row">태</th><td>건 — 상승</td><td>간 — 반대괘</td></tr>
+            <tr><th scope="row">간</th><td>태 — 반대괘</td><td>곤 — 하강</td></tr>
+            <tr><th scope="row">리</th><td>감 — 반대괘</td><td>진 — 하강</td></tr>
+            <tr><th scope="row">손</th><td>진 — 반대괘</td><td>감 — 하강</td></tr>
+            <tr><th scope="row">건</th><td>곤 — 반대괘</td><td>태 — 하강</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="g-note">반대 규칙을 고르면 음양을 바꿔 읽으므로, 동전의 노음이 노양처럼(위로), 노양이 노음처럼(아래로) 움직입니다.</p>
+      <ul>
+        <li>두 사람 모두 인(人) 구슬에서 출발합니다. 하늘(건) 쪽 인은 건보다 조금 위, 땅(곤) 쪽 인은 곤보다 조금 아래, 둘 다 가운데 천축 위에 있습니다. 인과 곤·건 사이에는 2칸씩 있습니다. 1번(컴퓨터와 할 때는 나)이 출발할 쪽을 고르고 먼저 던집니다. 반대쪽 끝 괘를 지나 그 너머의 인까지 먼저 가면 승리입니다. 끝은 괘가 아니라 사람입니다.</li>
+        <li>8괘 자리에 딱 멈추면 한 번 더 던집니다. 이때 노양이 나오면 같은 가로 자리의 위쪽 팔괘로 엘리베이터를 타고 상승하고, 노음이 나오면 아래쪽 팔괘로 하강합니다. 그 방향에 팔괘가 없으면 세 효를 모두 뒤집은 반대괘로 순간이동합니다. 위아래로 이어진 팔괘는 곤↔간 · 진↔리 · 감↔손 · 태↔건이고, 반대괘는 건↔곤 · 태↔간 · 리↔감 · 진↔손입니다. 엘리베이터로 다른 팔괘에 닿아도 또 던지지 않습니다. (3D 계단 말판만의 규칙입니다.)</li>
+        <li>반대 규칙을 고르면 음양을 바꿔 읽습니다. 소양과 소음, 노양과 노음이 서로 자리를 바꿉니다. 소음 1칸, 소양 2칸, 노음 앞으로 3칸, 노양 뒤로 3칸이고, 8괘 자리의 한 번 더에서도 노양과 노음이 하는 일이 서로 바뀝니다.</li>
+        <li>점프나 한 번 더 던지기로 도착한 자리에서는 또 던지지 않고 상대 차례로 넘어갑니다. 출발점보다 뒤로는 가지 않습니다.</li>
+        <li><b>끝의 인에는 딱 맞게 도착해야 합니다. 수가 크면 인까지 갔다가 넘친 만큼 되돌아갑니다. 끝 괘(곤이나 건)에서 인까지는 3칸입니다. 예를 들어 인 바로 앞 칸에서 소음(2칸)이 나오면 인을 찍고 한 칸 되돌아옵니다.</b></li>
+        <li>동전 한 면은 양, 다른 면은 음입니다. 세 개 가운데 하나뿐인 쪽이 이름을 정합니다. 양이 하나면 소양, 음이 하나면 소음입니다. 셋이 모두 같으면 노(老)가 붙어 모두 양이면 노양, 모두 음이면 노음입니다. 소(少)는 아직 자라는 젊은 기운, 노(老)는 끝까지 차서 반대로 바뀌려는 기운이라서, 이 게임에서 노양·노음은 점프와 밀어내기처럼 판을 크게 흔듭니다. 소양·소음은 각각 3/8, 노양·노음은 각각 1/8로 나옵니다.</li>
+      </ul>
+    </section>
+
+    <p class="try g-back"><a href="../">← 8괘 게임(2D)</a> · <a href="../../../trigrams/">8괘로</a> · <a href="../../../">아이역 홈으로</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
+  </footer>
+  <script type="module" src="261208_1230_game3d_Laude.js"></script>
+</body>
+</html>

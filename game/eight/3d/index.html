@@ -10,11 +10,13 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../../assets/style.css">
   <link rel="stylesheet" href="../261129_1550_game_Laude.css">
-  <link rel="stylesheet" href="261207_1246_game3d_Laude.css">
+  <link rel="stylesheet" href="261208_1206_game3d_Laude.css">
   <link rel="stylesheet" href="../../../assets/i18n/261121_1836_language_Laude.css">
-  <script type="module" src="../../../assets/i18n/261208_0920_language_Laude.js"></script>
+  <script type="module" src="../../../assets/i18n/261208_1212_language_Laude.js"></script>
 </head>
 <body>
+  <!-- 261208_1212 LAUDE: [아이소] → [등각도](등각 투상도)(JJDD), 언어 사전 261208_1212. 백업 backups/site/261208_1212_game-eight-3d-index.html -->
+  <!-- 261208_1206 LAUDE: 보기 방향 단추(평면도·정면도·우측면도·아이소)와 [원근] 켜고 끄기(JJDD), 언어 사전 261208_1206. 백업 backups/site/261208_1206_game-eight-3d-index.html -->
   <!-- 261208_1100 LAUDE: 좌표축·구슬설명 처음엔 꺼짐(JJDD). 백업 backups/site/261208_1100_game-eight-3d-index.html -->
   <!-- 261208_1050 LAUDE: 팔괘 요강 위 이름표를 늘 지움(JJDD). 백업 backups/site/261208_1050_game-eight-3d-index.html -->
   <!-- 261208_1040 LAUDE: 구슬설명이 켜져 있으면 팔괘 요강 위 이름표를 숨김(JJDD). 백업 backups/site/261208_1040_game-eight-3d-index.html -->
@@ -101,9 +103,18 @@
         <button type="button" class="g-btn" data-view="in" aria-label="키우기">＋</button>
         <button type="button" class="g-btn" data-view="out" aria-label="줄이기">−</button>
       </p>
+      <p class="g-actions g3d-view g3d-faces" role="group" aria-labelledby="g3d-faces-label">
+        <span id="g3d-faces-label" class="g3d-faces-label">보기 방향</span>
+        <button type="button" class="g-btn" data-face="top" aria-pressed="false">평면도</button>
+        <button type="button" class="g-btn" data-face="front" aria-pressed="false">정면도</button>
+        <button type="button" class="g-btn" data-face="right" aria-pressed="false">우측면도</button>
+        <button type="button" class="g-btn" data-face="iso" aria-pressed="false">등각도</button>
+        <button type="button" class="g-btn" data-view="persp" aria-pressed="true">원근</button>
+      </p>
       <p class="g-note g3d-hint">칸마다 수평 디딤판이 놓인 계단입니다. 말판 전체를 감싸는 투명 구는 [투명 구] 단추로 켜고 끌 수 있습니다.</p>
       <p class="g-note g3d-hint">세 좌표축은 천인지와 같은 약속입니다: 지축 앞(+)·뒤(−), 인축 왼쪽(+)·오른쪽(−), 천축 위(+)·아래(−). 원점 (0, 0, 0)에서 만나며, [좌표축] 단추로 켜고 끌 수 있습니다.</p>
       <p class="g-note g3d-hint">출발점 요강 구슬에는 네 방향 글씨가 있습니다: 지축 앞(+)에 효(1번이 출발한 요강은 양효, 다른 요강은 음효), 지축 뒤(−)에 人, 인축 왼쪽(+)에 사람, 인축 오른쪽(−)에 인. [구슬설명] 단추로 켜고 끌 수 있습니다.</p>
+      <p class="g-note g3d-hint">[보기 방향] 단추는 3차원 모델링의 기본 보기입니다: 평면도(위에서), 정면도(지축 앞에서), 우측면도(인축 오른쪽에서), 등각도(앞·오른쪽·위 대각선에서 본 등각 투상도). [원근]을 끄면 평행 투영(도면 보기)이 되어 멀고 가까운 것이 같은 크기로 보이고, 평면도에서는 위아래 층이 정확히 포개집니다.</p>
       <p class="g-note g3d-hint">한 손가락으로 돌리고, 두 손가락을 벌리거나 오므리면 손가락 사이를 가운데로 키우거나 줄이며, 두 손가락을 함께 끌면 옮겨집니다(컴퓨터: 휠, 오른쪽 버튼이나 Shift 끌기). 두 번 누르면 처음 보기로 돌아옵니다.</p>
       <p class="g-actions">
         <button type="button" class="g-btn" data-again="same">같은 설정으로 다시</button>
@@ -161,6 +172,6 @@
   <footer class="site-footer">
     <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
   </footer>
-  <script type="module" src="261208_1100_game3d_Laude.js"></script>
+  <script type="module" src="261208_1206_game3d_Laude.js"></script>
 </body>
 </html>

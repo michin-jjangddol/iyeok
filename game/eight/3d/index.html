@@ -12,9 +12,10 @@
   <link rel="stylesheet" href="../261129_1550_game_Laude.css">
   <link rel="stylesheet" href="261208_1206_game3d_Laude.css">
   <link rel="stylesheet" href="../../../assets/i18n/261121_1836_language_Laude.css">
-  <script type="module" src="../../../assets/i18n/261208_1212_language_Laude.js"></script>
+  <script type="module" src="../../../assets/i18n/261208_1230_language_Laude.js"></script>
 </head>
 <body>
+  <!-- 261208_1230 LAUDE: 설정에 말판 길이(짧게 36칸 · 보통 46칸 · 길게 60칸)(JJDD), 화면 스크립트 261208_1230, 언어 사전 261208_1230. 백업 backups/site/261208_1230_game-eight-3d-index.html -->
   <!-- 261208_1212 LAUDE: [아이소] → [등각도](등각 투상도)(JJDD), 언어 사전 261208_1212. 백업 backups/site/261208_1212_game-eight-3d-index.html -->
   <!-- 261208_1206 LAUDE: 보기 방향 단추(평면도·정면도·우측면도·아이소)와 [원근] 켜고 끄기(JJDD), 언어 사전 261208_1206. 백업 backups/site/261208_1206_game-eight-3d-index.html -->
   <!-- 261208_1100 LAUDE: 좌표축·구슬설명 처음엔 꺼짐(JJDD). 백업 backups/site/261208_1100_game-eight-3d-index.html -->
@@ -56,7 +57,7 @@
   <main class="g-page">
     <p class="eyebrow">아이역 · 괘 게임</p>
     <h1>8괘 게임(3D)</h1>
-    <p class="g-intro">곤에서 건까지 높이가 한 칸씩 올라가는 입체 계단 길입니다. 동전 세 개를 던져 땅(곤)과 하늘(건) 사이를 달려 보세요. 팔괘 8칸과 그 사이 34칸, 인과 곤·건 사이 4칸, 모두 46칸입니다.</p>
+    <p class="g-intro">곤에서 건까지 높이가 한 칸씩 올라가는 입체 계단 길입니다. 동전 세 개를 던져 땅(곤)과 하늘(건) 사이를 달려 보세요. 말판 길이는 설정에서 고릅니다: 짧게 36칸 · 보통 46칸 · 길게 60칸(팔괘 8칸과 인과 곤·건 사이 4칸을 함께 센 수).</p>
     <p class="g-note">계단 배치는 이 게임을 위한 것이며, 8괘 구슬의 정육면체 배치와는 다릅니다. 처음 만들어 보는 규칙이라, 놀면서 함께 고쳐 갑니다. <a href="../">2D 말판으로 하기 →</a></p>
 
     <section class="g-step" id="step-setup">
@@ -65,6 +66,11 @@
           <label class="g-opt"><input type="radio" name="mode" value="solo"><span><b>혼자</b><small>적게 던지고 도착하기</small></span></label>
           <label class="g-opt"><input type="radio" name="mode" value="cpu" checked><span><b>컴퓨터와</b><small>컴퓨터는 알아서 던져요</small></span></label>
           <label class="g-opt"><input type="radio" name="mode" value="two"><span><b>둘이서</b><small>한 화면에서 번갈아 던지기</small></span></label>
+        </fieldset>
+        <fieldset><legend>말판 길이</legend>
+          <label class="g-opt"><input type="radio" name="len" value="short"><span><b>짧게</b><small>곡선 3칸 · 대각선 4칸 · 모두 36칸</small></span></label>
+          <label class="g-opt"><input type="radio" name="len" value="normal" checked><span><b>보통</b><small>곡선 4칸 · 대각선 6칸 · 모두 46칸</small></span></label>
+          <label class="g-opt"><input type="radio" name="len" value="long"><span><b>길게</b><small>곡선 6칸 · 대각선 8칸 · 모두 60칸</small></span></label>
         </fieldset>
         <fieldset><legend>어떤 규칙?</legend>
           <label class="g-opt"><input type="radio" name="rule" value="iyeok" checked><span><b>아이역 규칙</b><small>소양 1칸 · 소음 2칸 · 노양 3칸 · 노음 뒤로 3칸</small></span></label>
@@ -172,6 +178,6 @@
   <footer class="site-footer">
     <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
   </footer>
-  <script type="module" src="261208_1206_game3d_Laude.js"></script>
+  <script type="module" src="261208_1230_game3d_Laude.js"></script>
 </body>
 </html>

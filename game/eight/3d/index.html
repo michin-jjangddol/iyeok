@@ -10,11 +10,12 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../../assets/style.css">
   <link rel="stylesheet" href="../261129_1550_game_Laude.css">
-  <link rel="stylesheet" href="261208_1240_game3d_Laude.css">
+  <link rel="stylesheet" href="261209_1230_game3d_Laude.css">
   <link rel="stylesheet" href="../../../assets/i18n/261121_1836_language_Laude.css">
-  <script type="module" src="../../../assets/i18n/261208_1250_language_Laude.js"></script>
+  <script type="module" src="../../../assets/i18n/261209_1230_language_Laude.js"></script>
 </head>
 <body>
+  <!-- 261209_1230 LAUDE: 설정에 단 수(1단·2단·3단) — 팔괘 길 묶음을 천축으로 8씩 올려 쌓고 건 → 다음 단 곤을 연결 계단으로, 인은 양 끝에만(JJDD·SHANA). 칸 수 풀이·지금 자리 줄, 화면 스크립트·스타일·언어 사전 261209_1230. 백업 backups/site/261209_1230_game-eight-3d-index.html -->
   <!-- 261208_1250 LAUDE: 혼자 할 때 던지기 단추 기본 자리 왼쪽(JJDD), 화면 스크립트·언어 사전 261208_1250. 백업 backups/site/261208_1250_game-eight-3d-index.html -->
   <!-- 261208_1240 LAUDE: 던지기 줄 — 동전은 위 가운데, 아래 줄 [왼쪽] 차례 [오른쪽], 단추는 차례인 사람 쪽으로; 설정 [던지기 단추 자리](JJDD). 화면 스크립트·스타일·언어 사전 261208_1240. 백업 backups/site/261208_1240_game-eight-3d-index.html -->
   <!-- 261208_1230 LAUDE: 설정에 말판 길이(짧게 36칸 · 보통 46칸 · 길게 60칸)(JJDD), 화면 스크립트 261208_1230, 언어 사전 261208_1230. 백업 backups/site/261208_1230_game-eight-3d-index.html -->
@@ -59,7 +60,7 @@
   <main class="g-page">
     <p class="eyebrow">아이역 · 괘 게임</p>
     <h1>8괘 게임(3D)</h1>
-    <p class="g-intro">곤에서 건까지 높이가 한 칸씩 올라가는 입체 계단 길입니다. 동전 세 개를 던져 땅(곤)과 하늘(건) 사이를 달려 보세요. 말판 길이는 설정에서 고릅니다: 짧게 36칸 · 보통 46칸 · 길게 60칸(팔괘 8칸과 인과 곤·건 사이 4칸을 함께 센 수).</p>
+    <p class="g-intro">곤에서 건까지 높이가 한 칸씩 올라가는 입체 계단 길입니다. 동전 세 개를 던져 땅(곤)과 하늘(건) 사이를 달려 보세요. 말판 길이와 단 수는 설정에서 고릅니다. 1단은 짧게 36칸 · 보통 46칸 · 길게 60칸, 2단은 72 · 94 · 124칸, 3단은 108 · 142 · 188칸입니다(팔괘 칸, 인 쪽 4칸, 단 사이 연결 칸을 함께 센 수).</p>
     <p class="g-note">계단 배치는 이 게임을 위한 것이며, 8괘 구슬의 정육면체 배치와는 다릅니다. 처음 만들어 보는 규칙이라, 놀면서 함께 고쳐 갑니다. <a href="../">2D 말판으로 하기 →</a></p>
 
     <section class="g-step" id="step-setup">
@@ -73,6 +74,12 @@
           <label class="g-opt"><input type="radio" name="len" value="short"><span><b>짧게</b><small>곡선 3칸 · 대각선 4칸 · 모두 36칸</small></span></label>
           <label class="g-opt"><input type="radio" name="len" value="normal" checked><span><b>보통</b><small>곡선 4칸 · 대각선 6칸 · 모두 46칸</small></span></label>
           <label class="g-opt"><input type="radio" name="len" value="long"><span><b>길게</b><small>곡선 6칸 · 대각선 8칸 · 모두 60칸</small></span></label>
+        </fieldset>
+        <fieldset><legend>몇 단?</legend>
+          <label class="g-opt"><input type="radio" name="levels" value="1" checked><span><b>1단</b><small>팔괘 길 한 묶음</small></span></label>
+          <label class="g-opt"><input type="radio" name="levels" value="2"><span><b>2단</b><small>팔괘 길 두 묶음을 이어서</small></span></label>
+          <label class="g-opt"><input type="radio" name="levels" value="3"><span><b>3단</b><small>팔괘 길 세 묶음을 이어서</small></span></label>
+          <p class="g-note g3d-count" id="board-count" aria-live="polite"></p>
         </fieldset>
         <fieldset><legend>던지기 단추 자리</legend>
           <label class="g-opt"><input type="radio" name="btnside" value="basic" checked><span><b>기본</b><small>혼자는 왼쪽 · 둘이면 1번(나) 왼쪽, 2번(컴퓨터) 오른쪽</small></span></label>
@@ -105,6 +112,7 @@
         <p class="g-turn" id="game-turn" aria-live="polite"></p>
         <div class="g3d-slot" data-slot="right"></div>
       </div>
+      <p class="g3d-where" id="game-where" hidden></p>
       <p class="g-result" id="game-result" aria-live="polite"></p>
       <div class="g-win" id="game-win" hidden aria-live="polite"></div>
       <p class="g-actions g3d-view">
@@ -172,6 +180,7 @@
       <ul>
         <li>두 사람 모두 인(人) 구슬에서 출발합니다. 하늘(건) 쪽 인은 건보다 조금 위, 땅(곤) 쪽 인은 곤보다 조금 아래, 둘 다 가운데 천축 위에 있습니다. 인과 곤·건 사이에는 2칸씩 있습니다. 1번(컴퓨터와 할 때는 나)이 출발할 쪽을 고르고 먼저 던집니다. 반대쪽 끝 괘를 지나 그 너머의 인까지 먼저 가면 승리입니다. 끝은 괘가 아니라 사람입니다.</li>
         <li>8괘 자리에 딱 멈추면 한 번 더 던집니다. 이때 노양이 나오면 같은 가로 자리의 위쪽 팔괘로 엘리베이터를 타고 상승하고, 노음이 나오면 아래쪽 팔괘로 하강합니다. 그 방향에 팔괘가 없으면 세 효를 모두 뒤집은 반대괘로 순간이동합니다. 위아래로 이어진 팔괘는 곤↔간 · 진↔리 · 감↔손 · 태↔건이고, 반대괘는 건↔곤 · 태↔간 · 리↔감 · 진↔손입니다. 엘리베이터로 다른 팔괘에 닿아도 또 던지지 않습니다. (3D 계단 말판만의 규칙입니다.)</li>
+        <li>2단·3단을 고르면 팔괘 길 묶음을 천축 방향으로 8씩 올려 쌓고, 앞 단의 건과 다음 단의 곤을 연결 계단(대각선과 같은 칸 수)으로 잇습니다. 길은 하나로 이어지고, 인은 맨 아랫단 곤 아래와 맨 윗단 건 위, 전체 길의 양 끝에만 있습니다. 엘리베이터와 반대괘는 지금 있는 단 안에서만 찾습니다(예: 2단 곤에서 노양이면 2단 간, 노음이면 2단 건). 연결 계단 칸은 팔괘 칸이 아니라서 한 번 더 던지지 않습니다.</li>
         <li>반대 규칙을 고르면 음양을 바꿔 읽습니다. 소양과 소음, 노양과 노음이 서로 자리를 바꿉니다. 소음 1칸, 소양 2칸, 노음 앞으로 3칸, 노양 뒤로 3칸이고, 8괘 자리의 한 번 더에서도 노양과 노음이 하는 일이 서로 바뀝니다.</li>
         <li>점프나 한 번 더 던지기로 도착한 자리에서는 또 던지지 않고 상대 차례로 넘어갑니다. 출발점보다 뒤로는 가지 않습니다.</li>
         <li><b>끝의 인에는 딱 맞게 도착해야 합니다. 수가 크면 인까지 갔다가 넘친 만큼 되돌아갑니다. 끝 괘(곤이나 건)에서 인까지는 3칸입니다. 예를 들어 인 바로 앞 칸에서 소음(2칸)이 나오면 인을 찍고 한 칸 되돌아옵니다.</b></li>
@@ -185,6 +194,6 @@
   <footer class="site-footer">
     <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
   </footer>
-  <script type="module" src="261208_1250_game3d_Laude.js"></script>
+  <script type="module" src="261209_1230_game3d_Laude.js"></script>
 </body>
 </html>

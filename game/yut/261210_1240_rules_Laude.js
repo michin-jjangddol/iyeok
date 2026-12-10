@@ -1,0 +1,104 @@
+// 261210_1240 LAUDE: 전통 윷놀이 — 차례·보관한 결과·추가 던지기, 말·업기·잡기·완주(JJDD 요청, SHANA 정리).
+//   이 게임의 기본 약속(지역마다 다른 규칙 가운데 이 판에서 쓰는 것):
+//   - 팀마다 말 4개. 자기 말 4개를 모두 완주시키면 승리.
+//   - 한 차례에 한 번 던진다. 윷이나 모가 나오면 결과를 보관하고 한 번 더 던진다.
+//   - 던지기가 끝나면 보관한 결과 가운데 하나와 움직일 말을 고른다. 순서는 마음대로.
+//   - 아직 출발하지 않은 말도 골라 판에 올릴 수 있다.
+//   - 자기 말이 있는 자리에 멈추면 업는다. 업힌 말은 나누지 않고 함께 움직인다.
+//   - 상대 말이 있는 자리에 멈추면 그 자리의 상대 말을 모두 잡아 출발 대기로 돌려보낸다.
+//   - 잡으면 바로 한 번 더 던진다(잡기 한 번에 한 번). 윷·모의 한 번 더와는 따로 센다.
+//   - 남은 결과와 추가 던지기를 다 쓰면 상대 차례.
+//   - 빽도·낙·잡기 고르기 같은 변형 규칙은 이번 판에 없다.
+//   말판의 길과 갈림길은 261210_1240_board_Laude.js, 윷 결과는 261210_1240_throw_Laude.js.
+import { RESULTS, resultOf } from "./261210_1240_throw_Laude.js";
+import { routes, HOME, DONE } from "./261210_1240_board_Laude.js";
+
+export const PIECES = 4;
+
+export function newGame({ teams, first = 0 }) {
+  const state = {
+    teams: teams.map((t, i) => ({ name: t.name, label: i + 1 })),
+    pieces: [],
+    turn: first,
+    phase: "throw", // throw | move | over
+    throwsLeft: 1,
+    results: [], // { id, key, name, steps }
+    nextId: 1,
+    winner: null,
+  };
+  for (let team = 0; team < teams.length; team++) for (let n = 0; n < PIECES; n++) state.pieces.push({ team, n, node: HOME, prev: null });
+  return state;
+}
+
+// 던지기 한 번. sticks: [true=배, …] 네 개
+export function throwOnce(state, sticks) {
+  if (state.phase !== "throw" || state.throwsLeft < 1) throw new Error("지금은 던질 차례가 아님");
+  const key = resultOf(sticks), r = RESULTS[key];
+  state.throwsLeft -= 1;
+  const result = { id: state.nextId++, key, name: r.name, steps: r.steps };
+  state.results.push(result);
+  if (r.again) state.throwsLeft += 1; // 윷·모: 한 번 더
+  state.phase = state.throwsLeft > 0 ? "throw" : "move";
+  return { result, again: r.again };
+}
+
+// 움직일 수 있는 무리: 판 위의 자리마다 하나, 대기 말은 하나로
+export function groups(state, team = state.turn) {
+  const out = [], seen = new Set();
+  for (const p of state.pieces) {
+    if (p.team !== team || p.node === DONE) continue;
+    const k = p.node === HOME ? "home" : p.node;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    const members = p.node === HOME ? [p] : state.pieces.filter((q) => q.team === team && q.node === p.node);
+    out.push({ key: k, node: p.node, prev: p.prev, members: members.map((q) => q.n), size: members.length });
+  }
+  return out;
+}
+
+// 결과 하나로 한 무리가 갈 수 있는 곳들
+export function options(state, resultId, groupKey) {
+  const r = state.results.find((x) => x.id === resultId);
+  const g = groups(state).find((x) => x.key === groupKey);
+  if (!r || !g) return [];
+  return routes(g.node, g.prev, r.steps).map((rt, i) => ({ ...rt, index: i, captures: rt.finish ? [] : opponentsAt(state, rt.dest) }));
+}
+const opponentsAt = (state, node) => state.pieces.filter((p) => p.team !== state.turn && p.node === node).map((p) => ({ team: p.team, n: p.n }));
+
+// 말 움직이기. 돌려주는 것: { path, members, stacked, captured, finished, extra, winner }
+export function move(state, resultId, groupKey, routeIndex = 0) {
+  if (state.phase !== "move") throw new Error("지금은 말을 움직일 차례가 아님");
+  const opts = options(state, resultId, groupKey);
+  const rt = opts[routeIndex];
+  if (!rt) throw new Error("갈 수 없는 길");
+  const g = groups(state).find((x) => x.key === groupKey);
+  state.results = state.results.filter((x) => x.id !== resultId); // 쓴 결과는 다시 못 쓴다
+  const movers = state.pieces.filter((p) => p.team === state.turn && g.members.includes(p.n));
+  const stacked = rt.finish ? 0 : state.pieces.filter((p) => p.team === state.turn && p.node === rt.dest && !movers.includes(p)).length;
+  const captured = [];
+  if (!rt.finish) for (const p of state.pieces) if (p.team !== state.turn && p.node === rt.dest) { captured.push({ team: p.team, n: p.n }); p.node = HOME; p.prev = null; }
+  for (const p of movers) { p.node = rt.dest; p.prev = rt.finish ? null : rt.prev; }
+  if (!rt.finish) for (const p of state.pieces) if (p.team === state.turn && p.node === rt.dest) p.prev = rt.prev; // 업으면 들어온 길을 같이 쓴다
+  const extra = captured.length > 0;
+  if (extra) state.throwsLeft += 1; // 잡기: 한 번 더(잡은 말 수와 상관없이 한 번)
+  const out = { path: rt.path, from: g.node, members: g.members, finished: rt.finish, stacked, captured, extra, winner: null, nextTurn: false };
+  if (state.pieces.filter((p) => p.team === state.turn && p.node === DONE).length === PIECES) {
+    state.winner = state.turn; state.phase = "over"; out.winner = state.turn;
+    return out;
+  }
+  if (state.throwsLeft > 0) state.phase = "throw";
+  else if (state.results.length > 0) state.phase = "move";
+  else { endTurn(state); out.nextTurn = true; }
+  return out;
+}
+function endTurn(state) {
+  state.turn = (state.turn + 1) % state.teams.length;
+  state.throwsLeft = 1;
+  state.results = [];
+  state.phase = "throw";
+}
+export const counts = (state, team) => ({
+  home: state.pieces.filter((p) => p.team === team && p.node === HOME).length,
+  board: state.pieces.filter((p) => p.team === team && p.node !== HOME && p.node !== DONE).length,
+  done: state.pieces.filter((p) => p.team === team && p.node === DONE).length,
+});

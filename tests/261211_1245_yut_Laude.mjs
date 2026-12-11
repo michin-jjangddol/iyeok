@@ -1,0 +1,198 @@
+// 261211_1245 LAUDE: 원본 261211_1240_yut_Laude.mjs. 스타일 261211_1245(윷과 팀 칸 사이).
+// 261211_1240 LAUDE: 원본 261211_1235_yut_Laude.mjs. 스타일 261211_1240(완주 수는 아래 테두리선).
+// 261211_1235 LAUDE: 원본 261211_1230_yut_Laude.mjs. 스타일 261211_1235(윷 양옆에 두 팀 칸).
+// 261211_1230 LAUDE: 원본 261211_1225_yut_Laude.mjs. 화면 261211_1230(팀 칸 말 네 자리).
+// 261211_1225 LAUDE: 원본 261211_1220_yut_Laude.mjs. 스타일 261211_1225(완주 수도 테두리선 위에).
+// 261211_1220 LAUDE: 원본 261210_1240_yut_Laude.mjs. 스타일 261211_1220(팀 이름을 테두리선 위에).
+// 261210_1240 LAUDE: 전통 윷놀이 첫 판 시험 — 윷 결과, 차례·추가 던지기, 결과 고르기, 지름길·방, 업기·잡기·완주·승리, 페이지·홈 연결.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import * as T from "../game/yut/261210_1240_throw_Laude.js";
+import * as B from "../game/yut/261210_1240_board_Laude.js";
+import * as R from "../game/yut/261210_1240_rules_Laude.js";
+const read = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
+
+// ---- 1. 윷 네 개의 16가지 앞뒤 조합 ----
+const combos = T.allCombos();
+assert.equal(combos.length, 16);
+assert.equal(new Set(combos.map((c) => c.join())).size, 16, "16가지가 모두 다름");
+const tally = {};
+for (const c of combos) { const k = T.resultOf(c); tally[k] = (tally[k] || 0) + 1; }
+assert.deepEqual(tally, { do: 4, gae: 6, geol: 4, yut: 1, mo: 1 }, "도4 개6 걸4 윷1 모1");
+assert.equal(T.resultOf([true, false, false, false]), "do");
+assert.equal(T.resultOf([true, true, true, true]), "yut");
+assert.equal(T.resultOf([false, false, false, false]), "mo");
+assert.deepEqual(Object.values(T.RESULTS).map((r) => r.steps), [1, 2, 3, 4, 5]);
+assert.deepEqual(Object.entries(T.RESULTS).filter(([, r]) => r.again).map(([k]) => k), ["yut", "mo"]);
+assert.throws(() => T.resultOf([true, true]));
+// 던지기는 배·등 반반(이상화한 모형): rng < 0.5 → 배
+assert.deepEqual(T.throwSticks(() => 0.1), [true, true, true, true]);
+assert.deepEqual(T.throwSticks(() => 0.9), [false, false, false, false]);
+
+// 결과별 윷가락
+const S = { do: [true, false, false, false], gae: [true, true, false, false], geol: [true, true, true, false], yut: [true, true, true, true], mo: [false, false, false, false] };
+const game = (first = 0) => R.newGame({ teams: [{ name: "가" }, { name: "나" }], first });
+const put = (s, team, n, node, prev = null) => { const p = s.pieces.find((q) => q.team === team && q.n === n); p.node = node; p.prev = prev; };
+const toMove = (s, ...keys) => { for (const k of keys) R.throwOnce(s, S[k]); };
+
+// ---- 2. 말판 ----
+assert.equal(Object.keys(B.NODES).length, 29, "29자리");
+assert.deepEqual(B.NODES.C, [50, 50]);
+// 출발: 대기 말은 도 = o1, 모 = o5(모)
+assert.deepEqual(B.routes(B.HOME, null, 1).map((r) => r.dest), ["o1"]);
+assert.deepEqual(B.routes(B.HOME, null, 5).map((r) => r.dest), ["o5"]);
+// 모를 지나가기만 하면 바깥길(갈림길 없음)
+assert.deepEqual(B.routes("o3", "o2", 4).map((r) => r.path), [["o4", "o5", "o6", "o7"]]);
+// 모에 멈춘 뒤: 바깥길 / 지름길
+assert.deepEqual(B.routes("o5", "o4", 3).map((r) => [r.label, r.dest]), [["바깥길", "o8"], ["지름길", "C"]]);
+// 뒷모에 멈춘 뒤: 바깥길 / 지름길(방을 지나 참먹이 쪽으로 곧게)
+assert.deepEqual(B.routes("o10", "o9", 4).map((r) => [r.label, r.dest]), [["바깥길", "o14"], ["지름길", "d1"]]);
+// 방을 지나가기: 들어온 방향 그대로
+assert.deepEqual(B.routes("a2", "a1", 3).map((r) => r.path), [["C", "c1", "c2"]], "모 쪽에서 방을 지나면 찌모 쪽");
+assert.deepEqual(B.routes("b2", "b1", 3).map((r) => r.path), [["C", "d1", "d2"]], "뒷모 쪽에서 방을 지나면 참먹이 쪽");
+// 방에 멈춘 뒤: 모 쪽에서 들어왔으면 두 길, 뒷모 쪽이면 한 길
+assert.deepEqual(B.routes("C", "a2", 2).map((r) => [r.label, r.dest]), [["곧게 찌모 쪽", "c2"], ["참먹이 쪽 지름길", "d2"]]);
+assert.deepEqual(B.routes("C", "b2", 2).map((r) => r.dest), ["d2"]);
+// 찌모 쪽 대각선 끝은 바깥 아래길로 이어진다(찌모에서는 갈림길 없음)
+assert.deepEqual(B.routes("c2", "c1", 3).map((r) => r.path), [["o15", "o16", "o17"]]);
+assert.equal(B.firstSteps("o15", "c2").length, 1);
+// 완주: 참먹이에 닿거나 지나가면(정확한 수 필요 없음)
+for (const [cur, prev, n] of [["o19", "o18", 1], ["o19", "o18", 5], ["o17", "o16", 3], ["d2", "d1", 1], ["d1", "C", 5]]) {
+  const r = B.routes(cur, prev, n); assert.equal(r.length, 1); assert.ok(r[0].finish && r[0].dest === B.DONE, `${cur}+${n} 완주`);
+}
+assert.equal(B.routes("o17", "o16", 2)[0].dest, "o19", "참먹이 앞이면 아직 완주 아님");
+// 두 길이 모두 완주면 하나로
+assert.equal(B.routes("C", "a2", 20).filter((r) => r.finish).length, 1);
+
+// ---- 3. 차례·보관 결과·추가 던지기 ----
+let s = game();
+assert.equal(s.phase, "throw"); assert.equal(s.throwsLeft, 1);
+R.throwOnce(s, S.yut);
+assert.equal(s.phase, "throw", "윷이면 한 번 더");
+R.throwOnce(s, S.mo);
+assert.equal(s.phase, "throw", "모도 한 번 더");
+R.throwOnce(s, S.gae);
+assert.equal(s.phase, "move"); assert.deepEqual(s.results.map((r) => r.name), ["윷", "모", "개"]);
+assert.throws(() => R.throwOnce(s, S.do), /던질 차례/, "던지기가 끝나면 더 못 던짐");
+// 결과를 고르는 순서는 마음대로: 개 먼저
+const gae = s.results[2].id;
+R.move(s, gae, "home");
+assert.deepEqual(s.results.map((r) => r.name), ["윷", "모"]); assert.equal(s.turn, 0);
+assert.throws(() => R.move(s, gae, "home"), "쓴 결과는 다시 못 씀");
+R.move(s, s.results[1].id, "o2"); // 모: o2 → o7
+assert.equal(s.pieces.find((p) => p.team === 0 && p.node === "o7").n, 0);
+const out = R.move(s, s.results[0].id, "home"); // 윷: 새 말 o4
+assert.ok(out.nextTurn); assert.equal(s.turn, 1); assert.equal(s.phase, "throw"); assert.equal(s.results.length, 0);
+assert.throws(() => R.move(s, 999, "home"), /움직일 차례/);
+
+// ---- 4. 잡기와 추가 던지기(윷·모와 따로) ----
+s = game();
+put(s, 1, 0, "o3", "o2"); put(s, 1, 1, "o3", "o2"); // 상대 말 둘이 업혀 있음
+toMove(s, "geol");
+let mv = R.move(s, s.results[0].id, "home");
+assert.equal(mv.captured.length, 2, "업힌 상대 말 모두 잡기");
+assert.ok(mv.extra); assert.equal(s.phase, "throw"); assert.equal(s.throwsLeft, 1, "잡기 한 번에 추가 던지기 한 번");
+assert.equal(R.counts(s, 1).home, 4, "잡힌 말은 출발 대기로");
+assert.equal(s.pieces.filter((p) => p.team === 1 && p.prev !== null).length, 0);
+// 추가 던지기에서 윷 → 또 한 번(따로 셈), 그 뒤 개
+R.throwOnce(s, S.yut); assert.equal(s.phase, "throw");
+R.throwOnce(s, S.gae); assert.equal(s.phase, "move"); assert.equal(s.results.length, 2);
+// 결과가 남아 있는데 잡으면: 먼저 던지고, 남은 결과는 그대로
+s = game();
+put(s, 1, 0, "o2", "o1");
+toMove(s, "yut", "gae");
+mv = R.move(s, s.results[1].id, "home"); // 개로 잡기
+assert.ok(mv.extra); assert.equal(s.phase, "throw"); assert.equal(s.results.length, 1, "윷은 보관된 채");
+assert.throws(() => R.move(s, s.results[0].id, "o2"), /움직일 차례/, "추가 던지기를 먼저");
+R.throwOnce(s, S.do);
+assert.equal(s.phase, "move"); assert.equal(s.results.length, 2);
+R.move(s, s.results[0].id, "o2"); R.move(s, s.results[0].id, "home");
+assert.equal(s.turn, 1, "남은 결과와 추가 던지기를 다 쓰면 상대 차례");
+// 같은 칸 잡기를 두 번 세지 않음: 상대 말 셋이 한 칸 → 추가 던지기 하나
+s = game();
+for (const n of [0, 1, 2]) put(s, 1, n, "o1", null);
+toMove(s, "do"); mv = R.move(s, s.results[0].id, "home");
+assert.equal(mv.captured.length, 3); assert.equal(s.throwsLeft, 1);
+
+// ---- 5. 업기 ----
+s = game();
+put(s, 0, 0, "o3", "o2");
+toMove(s, "geol"); mv = R.move(s, s.results[0].id, "home");
+assert.equal(mv.stacked, 1);
+assert.deepEqual(R.groups(s, 0).find((g) => g.key === "o3").members.sort(), [0, 1]);
+s.turn = 0; s.phase = "throw"; s.throwsLeft = 1; s.results = [];
+toMove(s, "gae"); R.move(s, s.results[0].id, "o3");
+assert.equal(s.pieces.filter((p) => p.team === 0 && p.node === "o5").length, 2, "업힌 말은 함께");
+// 업힌 무리가 모에 멈췄으니 다음엔 지름길 고르기
+s.turn = 0; s.phase = "throw"; s.throwsLeft = 1; s.results = [];
+toMove(s, "geol");
+const op = R.options(s, s.results[0].id, "o5");
+assert.deepEqual(op.map((o) => o.dest), ["o8", "C"]);
+R.move(s, s.results[0].id, "o5", 1);
+assert.equal(s.pieces.filter((p) => p.team === 0 && p.node === "C" && p.prev === "a2").length, 2);
+// 업힌 상대(둘)를 잡기
+s.turn = 1; s.phase = "throw"; s.throwsLeft = 1; s.results = [];
+put(s, 1, 0, "b1", "o10");
+toMove(s, "gae"); mv = R.move(s, s.results[0].id, "b1");
+assert.equal(mv.captured.length, 2); assert.equal(R.counts(s, 0).home, 4);
+
+// ---- 6. 방에서 들어온 길 ----
+s = game();
+put(s, 0, 0, "C", "a2");
+toMove(s, "do");
+assert.deepEqual(R.options(s, s.results[0].id, "C").map((o) => o.dest), ["c1", "d1"]);
+s = game();
+put(s, 0, 0, "C", "b2");
+toMove(s, "do");
+assert.deepEqual(R.options(s, s.results[0].id, "C").map((o) => o.dest), ["d1"], "뒷모 쪽으로 들어오면 참먹이 쪽만");
+
+// ---- 7. 여러 말 동시 완주와 승리 ----
+s = game();
+put(s, 0, 0, "o18", "o17"); put(s, 0, 1, "o18", "o17"); put(s, 0, 2, "d2", "d1");
+toMove(s, "yut", "do");
+mv = R.move(s, s.results[1].id, "o18"); // 도: o19
+assert.ok(!mv.finished);
+mv = R.move(s, s.results[0].id, "o19"); // 윷: 참먹이를 지나 완주(둘 함께)
+assert.ok(mv.finished); assert.equal(R.counts(s, 0).done, 2); assert.equal(s.turn, 1);
+s.turn = 0; s.phase = "throw"; s.throwsLeft = 1; s.results = [];
+put(s, 0, 3, "o19", "o18");
+toMove(s, "mo", "do");
+R.move(s, s.results[1].id, "d2"); // 도로 d2 완주(참먹이에 딱)
+assert.equal(R.counts(s, 0).done, 3); assert.equal(s.phase, "move", "모 결과가 남음");
+mv = R.move(s, s.results[0].id, "o19");
+assert.equal(mv.winner, 0); assert.equal(s.winner, 0); assert.equal(s.phase, "over");
+assert.throws(() => R.throwOnce(s, S.do));
+// 완주한 말은 고를 수 없다
+assert.equal(R.groups(s, 0).length, 0);
+
+// ---- 8. 무작위 판을 끝까지(규칙이 막히지 않음) ----
+let seed = 7; const rng = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+for (let g = 0; g < 200; g++) {
+  s = game(g % 2);
+  let guard = 0;
+  while (s.phase !== "over" && guard++ < 5000) {
+    if (s.phase === "throw") { R.throwOnce(s, T.throwSticks(rng)); continue; }
+    const gs = R.groups(s), r = s.results[Math.floor(rng() * s.results.length)];
+    const grp = gs[Math.floor(rng() * gs.length)];
+    const os = R.options(s, r.id, grp.key);
+    assert.ok(os.length >= 1, "늘 갈 곳이 있음");
+    R.move(s, r.id, grp.key, Math.floor(rng() * os.length));
+    for (const t of [0, 1]) { const c = R.counts(s, t); assert.equal(c.home + c.board + c.done, 4); }
+    // 한 자리에 두 팀이 같이 있지 않음
+    const at = new Map(); for (const p of s.pieces) if (p.node !== B.HOME && p.node !== B.DONE) { if (at.has(p.node)) assert.equal(at.get(p.node), p.team); at.set(p.node, p.team); }
+  }
+  assert.equal(s.phase, "over"); assert.equal(R.counts(s, s.winner).done, 4);
+}
+
+// ---- 9. 페이지·홈 연결, 팔괘 게임은 그대로 ----
+const page = read("game/yut/index.html"), home = read("index.html");
+assert.ok(page.includes(`src="261211_1230_game_Laude.js"`) && page.includes("261211_1245_game_Laude.css"));
+assert.ok(page.includes('name="name1"') && page.includes('name="first"'), "설정: 두 팀 이름, 먼저 할 팀");
+assert.ok(!/빽도|낙/.test(page.replace(/<li>빽도[^<]*<\/li>/, "")), "변형 규칙 설정 없음");
+assert.ok(/data-again="same"/.test(page) && /data-again="setup"/.test(page) && page.includes('id="yut-confirm"'));
+const i1 = home.indexOf('href="game/eight/"'), i2 = home.indexOf('href="game/eight/3d/"'), i3 = home.indexOf('href="game/yut/"');
+assert.ok(i1 > 0 && i2 > i1 && i3 > i2, "홈: 8괘 2D · 3D 아래 전통 윷놀이");
+assert.ok(home.includes("전통 윷놀이하기 →"));
+assert.ok(read("game/eight/index.html").includes("261209_1910_game_Laude.js"), "8괘 2D 그대로");
+assert.ok(read("game/eight/3d/index.html").includes("261209_1545_game3d_Laude.js"), "8괘 3D 그대로");
+console.log("yut (1245): passed");

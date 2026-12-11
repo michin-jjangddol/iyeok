@@ -1,0 +1,293 @@
+// 261211_1230 LAUDE: 원본 261210_1240_game_Laude.js. 팀 칸에서 '대기' 글자를 빼고 말 네 자리만: 대기 말은 색 동그라미, 판에 나간 말·완주한 말은 빈 자리(JJDD).
+// 261210_1240 LAUDE: 전통 윷놀이 화면과 움직임(JJDD 요청, SHANA 정리). 두 사람이 한 화면에서 번갈아 한다.
+//   윷 결과: 261210_1240_throw_Laude.js · 말판 길: 261210_1240_board_Laude.js · 차례·말: 261210_1240_rules_Laude.js
+//   설정(두 팀 이름, 먼저 할 팀)은 이 브라우저에만 저장한다. 움직임 줄이기는 기기 설정(prefers-reduced-motion)을 따른다.
+import { throwSticks, RESULTS } from "./261210_1240_throw_Laude.js";
+import { NODES, NODE_NAMES, LINES, HOME, DONE } from "./261210_1240_board_Laude.js";
+import { newGame, throwOnce, groups, options, move, counts, PIECES } from "./261210_1240_rules_Laude.js";
+
+const $ = (id) => document.getElementById(id);
+const span = (text, cls = "") => Object.assign(document.createElement("span"), { textContent: text, className: cls });
+const button = (text, cls, onClick) => { const b = Object.assign(document.createElement("button"), { type: "button", className: cls }); b.append(...[].concat(text)); b.addEventListener("click", onClick); return b; };
+const reduced = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+const sleep = (ms) => new Promise((r) => setTimeout(r, reduced() ? 0 : ms));
+
+// ---- 설정 ----
+const KEY = "iyeok.yut.v1";
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const save = (o) => { try { localStorage.setItem(KEY, JSON.stringify({ ...load(), ...o })); } catch { /* 저장 못 해도 놀이는 된다 */ } };
+const form = $("yut-setup");
+const clean = (v, d) => String(v || "").replace(/\s+/g, " ").trim().slice(0, 10) || d;
+function readSetup() {
+  const f = new FormData(form);
+  return { names: [clean(f.get("name1"), "1팀"), clean(f.get("name2"), "2팀")], first: f.get("first") === "2" ? 1 : 0 };
+}
+(function restore() {
+  const s = load();
+  if (s.names) { form.elements.name1.value = s.names[0] || ""; form.elements.name2.value = s.names[1] || ""; }
+  if (s.first === 1) form.querySelector('input[name="first"][value="2"]').checked = true;
+})();
+
+let state = null, busy = false, started = false;
+let sel = { result: null, group: null };
+let used = []; // 이번 차례에 쓴 결과(보이기만)
+let anim = null; // { team, members, at }
+let lastThrow = null;
+
+function show(id) { for (const s of document.querySelectorAll(".y-step")) s.hidden = s.id !== id; }
+form.addEventListener("submit", (e) => { e.preventDefault(); const s = readSetup(); save(s); start(s); });
+function start(s) {
+  state = newGame({ teams: s.names.map((name) => ({ name })), first: s.first });
+  sel = { result: null, group: null }; used = []; anim = null; lastThrow = null; started = false;
+  $("yut-log").replaceChildren(); $("yut-win").hidden = true; $("yut-confirm").hidden = true;
+  sticksView(null);
+  show("step-play");
+  render();
+  $("yut-throw").focus({ preventScroll: true });
+}
+
+// ---- 이름표 ----
+const teamName = (t) => span(state.teams[t].name, `y-name t${t + 1}`);
+function placeName(node) {
+  if (node === HOME) return "출발 대기";
+  if (node === DONE) return "완주";
+  if (NODE_NAMES[node]) return NODE_NAMES[node];
+  if (node[0] === "o") return `바깥 ${node.slice(1)}번째 자리`;
+  const side = { a: "모에서 방 쪽", b: "뒷모에서 방 쪽", c: "방에서 찌모 쪽", d: "방에서 참먹이 쪽" }[node[0]];
+  return `${side} ${node[1]}번째 자리`;
+}
+
+// ---- 말판 그리기 ----
+const NS = "http://www.w3.org/2000/svg";
+const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e; };
+const BIG = new Set(["o0", "o5", "o10", "o15", "C"]);
+function drawBoard() {
+  const svg = $("yut-svg");
+  svg.replaceChildren();
+  const g = el("g", { class: "y-lines" }, svg);
+  for (const [a, b] of LINES) el("line", { x1: NODES[a][0], y1: NODES[a][1], x2: NODES[b][0], y2: NODES[b][1] }, g);
+  const nodes = el("g", { class: "y-nodes" }, svg);
+  for (const [id, [x, y]] of Object.entries(NODES)) {
+    el("circle", { cx: x, cy: y, r: BIG.has(id) ? 5.2 : 3.4, class: `y-node${BIG.has(id) ? " is-big" : ""}`, "data-node": id }, nodes);
+  }
+  const names = el("g", { class: "y-node-names" }, svg);
+  const POS = { o0: [90, 101, "출발·도착"], o5: [90, -2.5, "모"], o10: [10, -2.5, "뒷모"], o15: [10, 101, "찌모"], C: [50, 61.5, "방"] };
+  for (const [, [x, y, t]] of Object.entries(POS)) el("text", { x, y, "text-anchor": "middle" }, names).textContent = t;
+  el("g", { class: "y-marks" }, svg);
+  el("g", { class: "y-tokens" }, svg);
+}
+function tokenAt(parent, x, y, team, size, opts = {}) {
+  const t = el("g", { class: `y-token t${team + 1}${opts.cls ? " " + opts.cls : ""}`, transform: `translate(${x} ${y})` }, parent);
+  el("circle", { r: 4.6 }, t);
+  el("text", { y: 1.6, "text-anchor": "middle" }, t).textContent = String(team + 1);
+  if (size > 1) { el("circle", { cx: 4, cy: -4, r: 2.9, class: "y-badge" }, t); el("text", { x: 4, y: -2.9, "text-anchor": "middle", class: "y-badge-text" }, t).textContent = `×${size}`; }
+  return t;
+}
+function render() {
+  if (!state) return;
+  if (!$("yut-svg").firstChild) drawBoard();
+  const svg = $("yut-svg");
+  const marks = svg.querySelector(".y-marks"), toks = svg.querySelector(".y-tokens");
+  marks.replaceChildren(); toks.replaceChildren();
+  const moving = state.phase === "move" && !busy;
+  const opts = moving && sel.result && sel.group ? options(state, sel.result, sel.group) : [];
+  // 도착 후보
+  opts.forEach((o, i) => {
+    const [x, y] = NODES[o.finish ? "o0" : o.dest];
+    const m = el("g", { class: "y-target", tabindex: 0, role: "button", "aria-label": `${placeName(o.dest)}${o.label ? ` (${o.label})` : ""}로 이동`, transform: `translate(${x} ${y})` }, marks);
+    el("circle", { r: 7.2 }, m);
+    if (opts.length > 1) el("text", { y: o.finish ? 12.5 : i === 0 ? -9 : 12.5, "text-anchor": "middle", class: "y-target-label" }, m).textContent = o.finish ? "완주" : String.fromCharCode(0x2460 + i);
+    activate(m, () => doMove(i));
+  });
+  // 판 위의 말
+  const at = new Map();
+  for (const p of state.pieces) {
+    if (p.node === HOME || p.node === DONE) continue;
+    if (anim && p.team === anim.team && anim.members.includes(p.n)) continue;
+    const k = p.node; if (!at.has(k)) at.set(k, { team: p.team, n: 0 }); at.get(k).n++;
+  }
+  for (const [node, { team, n }] of at) {
+    const [x, y] = NODES[node];
+    const mine = moving && team === state.turn;
+    const t = tokenAt(toks, x, y, team, n, { cls: `${mine ? "is-movable" : ""}${sel.group === node ? " is-selected" : ""}` });
+    if (mine) { t.setAttribute("tabindex", 0); t.setAttribute("role", "button"); t.setAttribute("aria-label", `${state.teams[team].name} 말${n > 1 ? ` ${n}개(업힘)` : ""} · ${placeName(node)}`); activate(t, () => pick(node)); }
+  }
+  if (anim && anim.at) { const [x, y] = NODES[anim.at]; tokenAt(toks, x, y, anim.team, anim.members.length, { cls: "is-moving" }); }
+  trays(); controls(opts);
+}
+function activate(node, fn) {
+  node.addEventListener("click", fn);
+  node.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+}
+
+// ---- 대기·완주 칸 ----
+function trays() {
+  for (const team of [0, 1]) {
+    const box = $(`yut-tray-${team + 1}`), c = counts(state, team);
+    box.replaceChildren();
+    box.classList.toggle("is-turn", state.turn === team && state.phase !== "over");
+    box.append(teamName(team));
+    const wait = span("", "y-tray-group"); wait.setAttribute("role", "group"); wait.setAttribute("aria-label", `대기 말 ${c.home}개`);
+    const homeKey = state.phase === "move" && !busy && state.turn === team;
+    for (let i = 0; i < c.home; i++) {
+      const d = span("", `y-dot t${team + 1}${homeKey ? " is-movable" : ""}${homeKey && sel.group === "home" ? " is-selected" : ""}`);
+      d.textContent = String(team + 1);
+      if (homeKey && i === 0) { d.tabIndex = 0; d.setAttribute("role", "button"); d.setAttribute("aria-label", `${state.teams[team].name} 대기 말 올리기`); activate(d, () => pick("home")); }
+      else if (homeKey) d.addEventListener("click", () => pick("home"));
+      wait.append(d);
+    }
+    for (let i = c.home; i < PIECES; i++) { const e = span("", `y-dot t${team + 1} is-out`); e.setAttribute("aria-hidden", "true"); wait.append(e); } // 판에 나갔거나 완주한 말은 빈 자리
+    const done = span("", "y-tray-group"); done.append(span("완주", "y-tray-label"), span(`${c.done} / ${PIECES}`, "y-tray-count"));
+    box.append(wait, done);
+  }
+}
+
+// ---- 말판 아래: 차례 · 던지기 · 결과 · 안내 · 고르기 ----
+function controls(opts) {
+  const over = state.phase === "over";
+  $("yut-turn").replaceChildren(...(over ? [span("끝!")] : [span("차례:"), " ", teamName(state.turn)]));
+  const btn = $("yut-throw");
+  btn.hidden = over;
+  btn.disabled = busy || state.phase !== "throw";
+  btn.className = `g-btn g-primary y-throw t${state.turn + 1}`;
+  btn.textContent = state.phase === "throw" && (state.results.length || used.length) ? "한 번 더 던지기" : "윷 던지기";
+  // 결과 칩
+  const box = $("yut-results"); box.replaceChildren();
+  for (const r of used) box.append(span(`${r.name} ${r.steps}`, "y-chip is-used"));
+  for (const r of state.results) {
+    const on = sel.result === r.id;
+    const b = button([span(r.name, "y-chip-name"), span(`${r.steps}칸`, "y-chip-steps")], `y-chip${on ? " is-selected" : ""}`, () => { if (state.phase === "move" && !busy) { sel.result = r.id; render(); } });
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.disabled = state.phase !== "move" || busy;
+    box.append(b);
+  }
+  box.hidden = !used.length && !state.results.length;
+  // 안내
+  const guide = $("yut-guide"), acts = $("yut-acts");
+  acts.replaceChildren();
+  if (over) { guide.textContent = ""; return; }
+  if (busy) { guide.textContent = "…"; return; }
+  if (state.phase === "throw") {
+    guide.textContent = state.results.length ? "한 번 더 던지세요. 보관한 결과는 던지기가 끝난 뒤에 씁니다." : used.length ? "한 번 더 던지세요." : "윷을 던지세요.";
+    return;
+  }
+  const r = state.results.find((x) => x.id === sel.result);
+  if (!sel.group) {
+    guide.textContent = state.results.length > 1 ? `${r.name}(${r.steps}칸)로 움직일 말을 고르세요. 다른 결과를 먼저 쓰려면 위에서 고르세요.` : `${r.name}(${r.steps}칸)로 움직일 말을 고르세요.`;
+  } else if (opts.length > 1) {
+    guide.textContent = "갈림길입니다. 갈 길을 고르세요.";
+  } else {
+    guide.textContent = `${placeName(opts[0].dest)}${opts[0].captures.length ? "(상대 말 잡기!)" : ""}로 갑니다. 빛나는 자리나 아래 단추를 누르세요.`;
+  }
+  // 고르기 단추: 말 무리
+  const gs = groups(state);
+  const row = document.createElement("div"); row.className = "y-act-row"; row.setAttribute("role", "group"); row.setAttribute("aria-label", "움직일 말");
+  for (const g of gs) {
+    const label = g.node === HOME ? `새 말 올리기(대기 ${g.size})` : `말${g.size > 1 ? ` ×${g.size}` : ""} · ${placeName(g.node)}`;
+    const b = button(label, `g-btn y-pick${sel.group === g.key ? " is-selected" : ""}`, () => pick(g.key));
+    b.setAttribute("aria-pressed", sel.group === g.key ? "true" : "false");
+    row.append(b);
+  }
+  acts.append(row);
+  if (sel.group && opts.length) {
+    const row2 = document.createElement("div"); row2.className = "y-act-row"; row2.setAttribute("role", "group"); row2.setAttribute("aria-label", "갈 곳");
+    opts.forEach((o, i) => {
+      const what = o.finish ? "완주" : placeName(o.dest);
+      const text = opts.length > 1 ? `${String.fromCharCode(0x2460 + i)} ${o.label} → ${what}` : `→ ${what}로 이동`;
+      row2.append(button(text + (o.captures.length ? " · 잡기" : ""), "g-btn g-primary y-go", () => doMove(i)));
+    });
+    acts.append(row2);
+  }
+}
+function pick(key) {
+  if (busy || state.phase !== "move") return;
+  if (!sel.result) sel.result = state.results[0]?.id ?? null;
+  if (sel.group === key) { const o = options(state, sel.result, key); if (o.length === 1) return doMove(0); }
+  sel.group = key;
+  render();
+  $("yut-acts").querySelector(".y-go")?.focus({ preventScroll: true });
+}
+
+// ---- 윷 ----
+function sticksView(sticks) {
+  const box = $("yut-sticks"); box.replaceChildren();
+  for (let i = 0; i < 4; i++) {
+    const s = span("", `y-stick${sticks ? (sticks[i] ? " is-flat" : " is-round") : " is-idle"}`);
+    s.append(span(sticks ? (sticks[i] ? "배" : "등") : "", "y-stick-face"));
+    box.append(s);
+  }
+  box.setAttribute("aria-label", sticks ? `윷가락: ${sticks.map((f) => (f ? "배" : "등")).join(", ")}` : "윷가락");
+}
+async function doThrow() {
+  if (busy || !state || state.phase !== "throw") return;
+  busy = true; started = true; render();
+  const sticks = throwSticks();
+  const box = $("yut-sticks");
+  if (!reduced()) { box.classList.add("is-tossing"); for (let k = 0; k < 4; k++) { sticksView(throwSticks()); await sleep(90); } box.classList.remove("is-tossing"); }
+  sticksView(sticks);
+  const team = state.turn, { result, again } = throwOnce(state, sticks);
+  lastThrow = result;
+  $("yut-flash").replaceChildren(teamName(team), " ", span(result.name, "y-flash-name"), ` ${result.steps}칸${again ? " · 한 번 더!" : ""}`);
+  log([teamName(team), ` ${result.name}`, again ? " · 한 번 더" : ""]);
+  if (state.phase === "move") { sel = { result: state.results[0].id, group: null }; }
+  await sleep(250);
+  busy = false; render();
+  if (state.phase === "throw") $("yut-throw").focus({ preventScroll: true });
+  else $("yut-acts").querySelector(".y-pick")?.focus({ preventScroll: true });
+}
+$("yut-throw").addEventListener("click", doThrow);
+
+async function doMove(i) {
+  if (busy || state.phase !== "move") return;
+  const opts = options(state, sel.result, sel.group);
+  const o = opts[i]; if (!o) return;
+  const team = state.turn, r = state.results.find((x) => x.id === sel.result);
+  const g = groups(state).find((x) => x.key === sel.group);
+  busy = true;
+  anim = { team, members: g.members, at: g.node === HOME ? null : g.node };
+  render();
+  for (const node of o.path) { anim.at = node; render(); await sleep(170); }
+  const out = move(state, r.id, g.key, i);
+  used.push(r);
+  anim = null;
+  const parts = [teamName(team), ` ${r.name}: `, g.node === HOME ? "새 말" : `말${g.members.length > 1 ? ` ×${g.members.length}` : ""}`, ` → ${out.finished ? "완주" : placeName(o.dest)}`];
+  if (out.stacked) parts.push(span(" · 업기", "y-log-note"));
+  if (out.captured.length) parts.push(span(` · ${state.teams[out.captured[0].team].name} 말 ${out.captured.length}개 잡기 · 한 번 더`, "y-log-note"));
+  log(parts);
+  const fl = $("yut-flash"); fl.replaceChildren(teamName(team), ` ${out.finished ? `완주! (${g.members.length}개)` : out.captured.length ? "잡았다! 한 번 더 던지세요" : out.stacked ? "업었다!" : `${placeName(o.dest)}에 도착`}`);
+  sel = { result: state.results[0]?.id ?? null, group: null };
+  if (out.nextTurn) { used = []; fl.append(" · ", teamName(state.turn), " 차례"); }
+  busy = false;
+  if (out.winner !== null) return finish(out.winner);
+  render();
+  if (state.phase === "throw") $("yut-throw").focus({ preventScroll: true });
+  else $("yut-acts").querySelector(".y-pick")?.focus({ preventScroll: true });
+}
+
+function log(parts) { const li = document.createElement("li"); li.append(...parts); $("yut-log").prepend(li); }
+function finish(team) {
+  render();
+  const box = $("yut-win"); box.replaceChildren(teamName(team), " ", span("승리!"), " 🎉");
+  box.hidden = false;
+  $("yut-flash").replaceChildren(teamName(team), " 말 네 개가 모두 완주했습니다.");
+  started = false;
+  box.scrollIntoView?.({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
+}
+
+// ---- 다시 하기(진행 중이면 확인) ----
+let pending = null;
+for (const b of document.querySelectorAll("[data-again]")) b.addEventListener("click", () => {
+  const act = b.dataset.again;
+  if (state && started && state.phase !== "over") { pending = act; $("yut-confirm-text").textContent = act === "same" ? "지금 판을 그만두고 같은 설정으로 새로 할까요?" : "지금 판을 그만두고 설정으로 돌아갈까요?"; $("yut-confirm").hidden = false; $("yut-confirm-yes").focus(); return; }
+  again(act);
+});
+$("yut-confirm-yes").addEventListener("click", () => { $("yut-confirm").hidden = true; again(pending); });
+$("yut-confirm-no").addEventListener("click", () => { $("yut-confirm").hidden = true; pending = null; });
+function again(act) {
+  if (busy) return;
+  if (act === "same") start(readSetup());
+  else { state = null; show("step-setup"); form.querySelector("input")?.focus(); }
+}
+// 쓸 수 있는 결과 이름(규칙 표와 맞추기용)
+export const RESULT_KEYS = Object.keys(RESULTS);
+show("step-setup");

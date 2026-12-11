@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/style.css">
-  <link rel="stylesheet" href="261211_1230_game_Laude.css">
+  <link rel="stylesheet" href="261211_1235_game_Laude.css">
   <link rel="stylesheet" href="../../assets/i18n/261121_1836_language_Laude.css">
   <script type="module" src="../../assets/i18n/261209_1230_language_Laude.js"></script>
 </head>
@@ -47,13 +47,14 @@
 
     <section class="y-step" id="step-play" hidden aria-labelledby="board-title">
       <h2 id="board-title" class="g-visually-hidden">윷판</h2>
-      <div class="y-trays">
-        <p class="y-tray" id="yut-tray-1"></p>
-        <p class="y-tray" id="yut-tray-2"></p>
-      </div>
       <div class="y-board"><svg id="yut-svg" class="y-svg" viewBox="-8 -9 116 116" role="img" aria-label="전통 윷판: 바깥 네모 20자리와 두 대각선, 가운데 방"></svg></div>
       <!-- 말판 바로 아래: 차례 · 윷 · 던지기 · 보관한 결과 · 안내 -->
-      <div class="y-sticks" id="yut-sticks" aria-label="윷가락"></div>
+      <!-- 261211_1235 LAUDE: 윷 네 개 양옆에 두 팀 칸(JJDD) -->
+      <div class="y-under">
+        <p class="y-tray" id="yut-tray-1"></p>
+        <div class="y-sticks" id="yut-sticks" aria-label="윷가락"></div>
+        <p class="y-tray" id="yut-tray-2"></p>
+      </div>
       <div class="y-throw-row">
         <p class="g-turn y-turn" id="yut-turn" aria-live="polite"></p>
         <button type="button" class="g-btn g-primary y-throw" id="yut-throw">윷 던지기</button>

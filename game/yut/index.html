@@ -9,12 +9,12 @@
   <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/style.css">
-  <link rel="stylesheet" href="261210_1240_game_Laude.css">
+  <link rel="stylesheet" href="261211_1250_game_Laude.css">
   <link rel="stylesheet" href="../../assets/i18n/261121_1836_language_Laude.css">
   <script type="module" src="../../assets/i18n/261209_1230_language_Laude.js"></script>
 </head>
 <body>
-  <!-- 261210_1240 LAUDE: 전통 윷놀이 첫 판(JJDD 요청, SHANA 정리). 윷 결과: 261210_1240_throw_Laude.js, 말판: 261210_1240_board_Laude.js, 차례·말: 261210_1240_rules_Laude.js, 화면: 261210_1240_game_Laude.js -->
+  <!-- 261210_1240 LAUDE: 전통 윷놀이 첫 판(JJDD 요청, SHANA 정리). 윷 결과: 261210_1240_throw_Laude.js, 말판: 261210_1240_board_Laude.js, 차례·말: 261210_1240_rules_Laude.js, 화면: 261210_1240_game_Laude.js · 261211_1230: 화면 261211_1230_game_Laude.js -->
   <header class="site-header">
     <a class="brand" href="../../" aria-label="아이역 홈">
       <span class="brand-mark">i易</span>
@@ -47,16 +47,23 @@
 
     <section class="y-step" id="step-play" hidden aria-labelledby="board-title">
       <h2 id="board-title" class="g-visually-hidden">윷판</h2>
-      <div class="y-trays">
-        <p class="y-tray" id="yut-tray-1"></p>
-        <p class="y-tray" id="yut-tray-2"></p>
-      </div>
       <div class="y-board"><svg id="yut-svg" class="y-svg" viewBox="-8 -9 116 116" role="img" aria-label="전통 윷판: 바깥 네모 20자리와 두 대각선, 가운데 방"></svg></div>
       <!-- 말판 바로 아래: 차례 · 윷 · 던지기 · 보관한 결과 · 안내 -->
-      <div class="y-sticks" id="yut-sticks" aria-label="윷가락"></div>
-      <div class="y-throw-row">
-        <p class="g-turn y-turn" id="yut-turn" aria-live="polite"></p>
-        <button type="button" class="g-btn g-primary y-throw" id="yut-throw">윷 던지기</button>
+      <!-- 261211_1235 LAUDE: 윷 네 개 양옆에 두 팀 칸(JJDD) -->
+      <!-- 261211_1250 LAUDE: 던지기 단추는 팀 칸 아래 팀마다 하나, 차례인 팀만 누름(JJDD) -->
+      <div class="y-under">
+        <div class="y-side">
+          <p class="y-tray" id="yut-tray-1"></p>
+          <button type="button" class="g-btn g-primary y-throw t1" id="yut-throw-1">윷 던지기</button>
+        </div>
+        <div class="y-mid">
+          <div class="y-sticks" id="yut-sticks" aria-label="윷가락"></div>
+          <p class="g-turn y-turn" id="yut-turn" aria-live="polite"></p>
+        </div>
+        <div class="y-side">
+          <p class="y-tray" id="yut-tray-2"></p>
+          <button type="button" class="g-btn g-primary y-throw t2" id="yut-throw-2">윷 던지기</button>
+        </div>
       </div>
       <p class="y-flash" id="yut-flash" aria-live="polite"></p>
       <div class="y-results" id="yut-results" aria-label="보관한 결과" hidden></div>
@@ -110,6 +117,6 @@
   <footer class="site-footer">
     <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
   </footer>
-  <script type="module" src="261210_1240_game_Laude.js"></script>
+  <script type="module" src="261211_1250_game_Laude.js"></script>
 </body>
 </html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전통 윷놀이 · 아이역 iYeok</title>
+  <meta name="description" content="윷가락 네 개를 던져 전통 윷판 위에서 말 네 개를 먼저 모두 완주시키는 두 사람 놀이입니다.">
+  <meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="261212_1742_game_Laude.css">
+  <link rel="stylesheet" href="../../assets/i18n/261121_1836_language_Laude.css">
+  <script type="module" src="../../assets/i18n/261209_1230_language_Laude.js"></script>
+</head>
+<body>
+  <!-- 261210_1240 LAUDE: 전통 윷놀이 첫 판(JJDD 요청, SHANA 정리). 윷 결과: 261210_1240_throw_Laude.js, 말판: 261210_1240_board_Laude.js, 차례·말: 261210_1240_rules_Laude.js, 화면: 261210_1240_game_Laude.js · 261211_1230: 화면 261211_1230_game_Laude.js · 261212_1640: 말 숫자 고르기(생수·성수, 천수·지수) 261212_1640_game_Laude.js · 261212_1640_numbers_Laude.js · 261212_1647: 사회자 말(진행 알림)을 말판 바로 아래로 261212_1647_game_Laude.js · 261212_1658: 말을 누르면 점선 자리, 확정 단추 하나 261212_1658_game_Laude.js · 261212_1708: 빽도(설정) 261212_1708_game_Laude.js · 261212_1708_throw_Laude.js · 261212_1708_rules_Laude.js · 261212_1715: 올릴 대기 말 고르기 261212_1715_game_Laude.js · 261212_1715_rules_Laude.js · 261212_1729: 팀 칸 말 2×2로 크게 261212_1729_game_Laude.css · 261212_1733: 윷가락 길게, 세로 가운데 261212_1733_game_Laude.css · 261212_1734: 던지기 단추까지 합친 높이의 가운데 261212_1734_game_Laude.css · 261212_1737: 윷 바닥 판에 흩어지게 261212_1737_game_Laude.js · 261212_1737_toss_Laude.js · 261212_1737_game_Laude.css · 261212_1742: 입체 윷(위에서 보기, 눌러서 크게) 261212_1742_game_Laude.js · 261212_1742_yut3d_Laude.js · 261212_1742_game_Laude.css · 261212_1748: 마당에 깐 멍석 261212_1748_game_Laude.js · 261212_1748_yut3d_Laude.js · 261212_1750: 겹친 가락은 위에 걸쳐 261212_1750_game_Laude.js · 261212_1750_yut3d_Laude.js · 261212_1800: 빽도 점은 배에만 261212_1800_game_Laude.js · 261212_1800_yut3d_Laude.js · 261212_1804: 컴퓨터와 겨루기 261212_1804_game_Laude.js · 261212_1804_ai_Laude.js -->
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="아이역 홈">
+      <span class="brand-mark">i易</span>
+      <span class="brand-name">iYeok</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../eight/">8괘 게임</a>
+    </nav>
+  </header>
+
+  <main class="g-page">
+    <p class="eyebrow">아이역 · 괘 게임</p>
+    <h1>전통 윷놀이</h1>
+    <p class="g-intro">윷가락 네 개를 던져 전통 윷판을 도는 놀이입니다. 한 화면에서 둘이 번갈아 던지거나 컴퓨터와 겨루고, 자기 말 네 개를 먼저 모두 완주시키면 이깁니다.</p>
+    <p class="g-note">지역마다 규칙이 조금씩 다릅니다. 이 판에서 쓰는 약속은 아래 「이 판의 약속」에 있습니다.</p>
+
+    <section class="y-step" id="step-setup">
+      <form id="yut-setup" class="g-form">
+        <!-- 261212_1804 LAUDE: 컴퓨터와 겨루기(JJDD) -->
+        <fieldset><legend>상대</legend>
+          <label class="g-opt"><input type="radio" name="vs" value="human" checked><span><b>사람과</b><small>한 화면에서 둘이 번갈아</small></span></label>
+          <label class="g-opt"><input type="radio" name="vs" value="cpu"><span><b>컴퓨터와</b><small>2팀은 컴퓨터가 맡습니다</small></span></label>
+        </fieldset>
+        <fieldset class="y-level" hidden><legend>컴퓨터 수준</legend>
+          <label class="g-opt"><input type="radio" name="level" value="easy"><span><b>초급</b><small>아무렇게나 둘 때가 많습니다</small></span></label>
+          <label class="g-opt"><input type="radio" name="level" value="mid" checked><span><b>중급</b><small>완주·잡기는 노리지만 잡힐 자리는 잘 안 봅니다</small></span></label>
+          <label class="g-opt"><input type="radio" name="level" value="hard"><span><b>고급</b><small>상대가 잡을 수 있는 자리까지 따집니다</small></span></label>
+        </fieldset>
+        <fieldset><legend>두 팀 이름</legend>
+          <label class="y-field"><span class="y-dot t1" aria-hidden="true">1</span><span class="y-field-label">1팀</span><input type="text" name="name1" maxlength="10" placeholder="1팀" autocomplete="off"></label>
+          <label class="y-field"><span class="y-dot t2" aria-hidden="true">2</span><span class="y-field-label">2팀</span><input type="text" name="name2" maxlength="10" placeholder="2팀" autocomplete="off"></label>
+        </fieldset>
+        <!-- 261212_1640 LAUDE: 말 숫자(JJDD). 하도의 수: 생수 1~5 / 성수 6~10, 천수 홀수 / 지수 짝수. 말이 넷이라 5·10은 뺀다 -->
+        <fieldset><legend>말 숫자</legend>
+          <label class="g-opt"><input type="radio" name="nums" value="team" checked><span><b>팀 번호</b><small>1팀 말은 1, 2팀 말은 2</small></span></label>
+          <label class="g-opt"><input type="radio" name="nums" value="sx"><span><b>생수 · 성수</b><small>1·2·3·4 / 6·7·8·9 — 하도에서 사물을 낳는 수(1~5)와 이루는 수(6~10)</small></span></label>
+          <label class="g-opt"><input type="radio" name="nums" value="tj"><span><b>천수 · 지수</b><small>1·3·7·9 / 2·4·6·8 — 하늘의 수(홀수)와 땅의 수(짝수)</small></span></label>
+          <p class="g-note y-nums-note">말이 넷이라 가운데 수 5와 10은 쓰지 않습니다. 팀 이름 칸을 비워 두면 「생수」「성수」처럼 고른 수의 이름이 팀 이름이 됩니다.</p>
+        </fieldset>
+        <!-- 261212_1708 LAUDE: 빽도(JJDD) -->
+        <fieldset><legend>빽도</legend>
+          <label class="g-check"><input type="checkbox" name="backdo"><span><b>빽도 쓰기</b> — 점 찍은 윷가락 하나만 배가 나오면 뒤로 한 칸</span></label>
+          <p class="g-note y-backdo-note">판 위에 말이 없으면 빽도는 쓰지 못하고 넘어갑니다. 도 자리에서 빽도면 참먹이에 서고, 다음에 앞으로 움직이면 바로 완주합니다.</p>
+        </fieldset>
+        <fieldset><legend>먼저 할 팀</legend>
+          <label class="g-opt"><input type="radio" name="first" value="1" checked><span><b>1팀 먼저</b></span></label>
+          <label class="g-opt"><input type="radio" name="first" value="2"><span><b>2팀 먼저</b></span></label>
+        </fieldset>
+        <p class="g-actions"><button type="submit" class="g-btn g-primary">시작</button></p>
+      </form>
+    </section>
+
+    <section class="y-step" id="step-play" hidden aria-labelledby="board-title">
+      <h2 id="board-title" class="g-visually-hidden">윷판</h2>
+      <div class="y-board"><svg id="yut-svg" class="y-svg" viewBox="-8 -9 116 116" role="img" aria-label="전통 윷판: 바깥 네모 20자리와 두 대각선, 가운데 방"></svg></div>
+      <!-- 261212_1647 LAUDE: 사회자 말(누가 무엇을 던졌는지, 잡았다·업었다 등)은 말판 바로 아래(JJDD) -->
+      <p class="y-flash" id="yut-flash" aria-live="polite"></p>
+      <!-- 말판 바로 아래: 차례 · 윷 · 던지기 · 보관한 결과 · 안내 -->
+      <!-- 261211_1235 LAUDE: 윷 네 개 양옆에 두 팀 칸(JJDD) -->
+      <!-- 261211_1250 LAUDE: 던지기 단추는 팀 칸 아래 팀마다 하나, 차례인 팀만 누름(JJDD) -->
+      <div class="y-under">
+        <div class="y-side">
+          <p class="y-tray" id="yut-tray-1"></p>
+          <button type="button" class="g-btn g-primary y-throw t1" id="yut-throw-1">윷 던지기</button>
+        </div>
+        <div class="y-mid">
+          <div class="y-sticks y-mat" id="yut-sticks" role="button" tabindex="0" aria-label="윷가락 · 눌러서 크게 보기"><canvas id="yut-3d" class="y-3d" aria-hidden="true"></canvas></div><!-- 261212_1742: 입체 윷, 위에서 내려다보기 -->
+          <!-- 261212_1654 LAUDE: 「차례: 팀」 글은 화면에서 숨김(팀 칸 테두리와 던지기 단추로 보임), 화면 읽기에는 남김(JJDD) -->
+          <p class="g-turn y-turn g-visually-hidden" id="yut-turn" aria-live="polite"></p>
+        </div>
+        <div class="y-side">
+          <p class="y-tray" id="yut-tray-2"></p>
+          <button type="button" class="g-btn g-primary y-throw t2" id="yut-throw-2">윷 던지기</button>
+        </div>
+      </div>
+      <div class="y-results" id="yut-results" aria-label="보관한 결과" hidden></div>
+      <p class="y-guide g-visually-hidden" id="yut-guide" aria-live="polite"></p><!-- 261212_1658: 안내 글은 화면 읽기에만(JJDD) -->
+      <div class="y-acts" id="yut-acts"></div>
+      <div class="g-win" id="yut-win" hidden aria-live="polite"></div>
+      <p class="g-actions">
+        <button type="button" class="g-btn" data-again="same">같은 설정으로 다시</button>
+        <button type="button" class="g-btn" data-again="setup">설정으로</button>
+      </p>
+      <!-- 261212_1742 LAUDE: 윷 크게 보기(JJDD) -->
+      <div class="y-3d-view" id="yut-3d-view" hidden role="dialog" aria-modal="true" aria-label="윷 크게 보기">
+        <div class="y-3d-box">
+          <canvas id="yut-3d-big" class="y-3d-big" tabindex="0" role="img" aria-label="윷가락"></canvas>
+          <p class="y-3d-help">끌어서 돌리기 · 두 손가락으로 키우기·줄이기 · 두 번 누르면 처음 보기</p>
+          <p class="g-actions"><button type="button" class="g-btn" id="yut-3d-reset">처음 보기</button><button type="button" class="g-btn g-primary" id="yut-3d-close">닫기</button></p>
+        </div>
+      </div>
+      <div class="y-confirm" id="yut-confirm" hidden role="alertdialog" aria-labelledby="yut-confirm-text">
+        <p id="yut-confirm-text"></p>
+        <p class="g-actions"><button type="button" class="g-btn g-primary" id="yut-confirm-yes">그만두기</button><button type="button" class="g-btn" id="yut-confirm-no">계속하기</button></p>
+      </div>
+      <h3 class="g-log-h">지난 기록</h3>
+      <ol class="g-log" id="yut-log"></ol>
+    </section>
+
+    <section class="g-rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">이 판의 약속</h2>
+      <div class="g-table-wrap">
+        <table class="g-table">
+          <thead><tr><th scope="col">결과</th><th scope="col">배가 위인 윷</th><th scope="col">이동</th><th scope="col">16가지 중</th></tr></thead>
+          <tbody>
+            <tr><td>도</td><td>1개</td><td>1칸</td><td>4</td></tr>
+            <tr><td>개</td><td>2개</td><td>2칸</td><td>6</td></tr>
+            <tr><td>걸</td><td>3개</td><td>3칸</td><td>4</td></tr>
+            <tr><td>윷</td><td>4개</td><td>4칸 · 한 번 더</td><td>1</td></tr>
+            <tr><td>모</td><td>0개(모두 등)</td><td>5칸 · 한 번 더</td><td>1</td></tr>
+            <tr><td>빽도(켤 때만)</td><td>점 찍은 가락 1개</td><td>뒤로 1칸</td><td>1(도는 3)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="g-note">윷가락마다 배(평평한 면)와 등(둥근 면)이 나올 확률을 반반으로 둔 단순한 모형입니다. 실제 윷은 모양과 던지는 법에 따라 확률이 다릅니다.</p>
+      <ul>
+        <li>팀마다 말이 4개 있습니다. 설정에서 말에 붙일 숫자를 고를 수 있습니다(팀 번호, 생수·성수 1234·6789, 천수·지수 1379·2468). 숫자는 이름표일 뿐 규칙은 같습니다. 말은 오른쪽 아래 참먹이(출발·도착)에서 위쪽으로 출발해 윷판을 시계 반대 방향으로 돕니다. 자기 말 4개를 모두 완주시키면 이깁니다.</li>
+        <li>한 차례에 한 번 던집니다. 윷이나 모가 나오면 결과를 보관하고 한 번 더 던집니다.</li>
+        <li>던지기가 끝나면 보관한 결과 가운데 하나를 고르고, 움직일 말을 누릅니다. 갈 자리가 점선으로 나오면 「확정」을 누릅니다. 갈림길에서는 점선 자리 가운데 하나를 눌러 고릅니다. 결과가 여럿이면 쓰는 순서를 마음대로 정할 수 있습니다. 아직 출발하지 않은 말도 골라 판에 올릴 수 있습니다. 팀 칸의 대기 말을 눌러 어느 말을 올릴지 고릅니다.</li>
+        <li>자기 말이 있는 자리에 멈추면 업습니다. 업힌 말은 나누지 않고 함께 움직입니다.</li>
+        <li>상대 말이 있는 자리에 멈추면 그 자리의 상대 말을 모두 잡아 출발 대기로 돌려보냅니다. 잡으면 바로 한 번 더 던집니다. 윷·모로 얻은 한 번 더와는 따로 셉니다.</li>
+        <li>지름길은 모·뒷모·방에 딱 멈췄을 때, 그다음 움직일 때만 고를 수 있습니다. 지나가기만 하면 곧게 갑니다.</li>
+        <li>방에서는 들어온 길을 따집니다. 모 쪽 대각선으로 들어와 방에 멈추면 참먹이 쪽 지름길이나 곧게 찌모 쪽 가운데 고릅니다. 뒷모 쪽으로 들어왔으면 곧게 참먹이 쪽으로만 갑니다. 방을 지나가기만 하면 들어온 방향 그대로 곧게 갑니다.</li>
+        <li>참먹이에 닿거나 지나가면 완주입니다. 수가 딱 맞지 않아도 됩니다.</li>
+        <li>남은 결과와 추가 던지기를 모두 쓰면 상대 차례입니다.</li>
+        <li>빽도는 설정에서 켤 수 있습니다. 첫째 윷가락 위쪽에 점이 있고, 그 가락 하나만 배가 나오면 빽도입니다. 판 위의 말(업힌 말은 함께)을 뒤로 한 칸 옮깁니다. 들어온 길을 따라 물러나고, 물러난 자리에 상대 말이 있으면 잡고(한 번 더), 자기 말이 있으면 업습니다.</li>
+        <li>판 위에 말이 없어 빽도를 쓸 수 없으면 그 결과는 버리고 넘어갑니다. 도 자리에서 빽도가 나오면 참먹이에 서고, 그 말은 다음에 앞으로 움직이면 바로 완주합니다.</li>
+        <li>낙, 잡기를 고르는 규칙 같은 다른 변형 규칙은 이번 판에 없습니다.</li>
+      </ul>
+    </section>
+
+    <p class="try g-back"><a href="../../">← 아이역 홈으로</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
+  </footer>
+  <script type="module" src="261212_1804_game_Laude.js"></script>
+</body>
+</html>

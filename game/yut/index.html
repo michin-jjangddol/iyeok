@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/style.css">
-  <link rel="stylesheet" href="261214_0713_game_Laude.css">
+  <link rel="stylesheet" href="261214_0728_game_Laude.css">
   <link rel="stylesheet" href="../../assets/i18n/261121_1836_language_Laude.css">
   <script type="module" src="../../assets/i18n/261209_1230_language_Laude.js"></script>
 </head>
@@ -71,13 +71,12 @@
           <label class="g-opt"><input type="radio" name="finish" value="reach" checked><span><b>참먹이에 닿거나 지나가면</b></span></label>
           <label class="g-opt"><input type="radio" name="finish" value="pass"><span><b>참먹이를 지나가야</b></span></label>
         </fieldset>
-        <!-- 261212_1708 LAUDE: 빽도(JJDD) -->
-        <fieldset><legend>빽도</legend>
-          <label class="g-check"><input type="checkbox" name="backdo"><span><b>빽도 쓰기</b> — 점 찍은 윷가락 하나만 배가 나오면 뒤로 한 칸</span></label>
-        </fieldset>
-        <!-- 261214_0651 LAUDE: 낙(JJDD). 컴퓨터의 낙 확률은 수준에 숨긴다 -->
-        <fieldset><legend>낙</legend>
-          <label class="g-check"><input type="checkbox" name="nak"><span><b>낙 쓰기</b> — 윷가락이 멍석 밖으로 나가면 그 던지기는 무효</span></label>
+        <!-- 261212_1708 LAUDE: 빽도(JJDD) · 261214_0651: 낙(JJDD, 컴퓨터의 낙 확률은 수준에 숨긴다) · 261214_0728: 둘을 설명 없이 한 줄에(JJDD). 규칙은 「이 판의 약속」에 -->
+        <fieldset><legend class="g-visually-hidden">빽도 · 낙</legend>
+          <div class="y-checks">
+            <label class="g-check"><input type="checkbox" name="backdo"><span><b>빽도 사용</b></span></label>
+            <label class="g-check"><input type="checkbox" name="nak"><span><b>낙 사용</b></span></label>
+          </div>
         </fieldset>
         <fieldset><legend>먼저 할 팀</legend>
           <label class="g-opt"><input type="radio" name="first" value="1" checked><span><b>1팀 먼저</b></span></label>

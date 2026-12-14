@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/style.css">
-  <link rel="stylesheet" href="261214_0812_game_Laude.css">
+  <link rel="stylesheet" href="261214_1956_game_Laude.css">
   <link rel="stylesheet" href="../../assets/i18n/261121_1836_language_Laude.css">
   <script type="module" src="../../assets/i18n/261209_1230_language_Laude.js"></script>
 </head>
@@ -88,11 +88,19 @@
           </div>
         </fieldset>
         <!-- 261212_1708 LAUDE: 빽도(JJDD) · 261214_0651: 낙(JJDD, 컴퓨터의 낙 확률은 수준에 숨긴다) · 261214_0728: 둘을 설명 없이 한 줄에(JJDD). 규칙은 「이 판의 약속」에 -->
-        <fieldset><legend class="g-visually-hidden">빽도 · 낙 · 잡으면 한 번 더</legend>
+        <!-- 261214_1940 LAUDE: 윷 확률(반반 / 실제 윷처럼), 물리기(JJDD) · 261214_1956: 물리기는 사람끼리만(JJDD) -->
+        <fieldset><legend>윷 확률</legend>
+          <div class="y-row">
+            <label class="g-opt"><input type="radio" name="odds" value="half" checked><span><b>반반</b></span></label>
+            <label class="g-opt"><input type="radio" name="odds" value="real"><span><b>실제 윷처럼</b></span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend class="g-visually-hidden">빽도 · 낙 · 잡으면 한 번 더 · 물리기</legend>
           <div class="y-checks">
             <label class="g-check"><input type="checkbox" name="backdo"><span><b>빽도 사용</b></span></label>
             <label class="g-check"><input type="checkbox" name="nak"><span><b>낙 사용</b></span></label>
             <label class="g-check"><input type="checkbox" name="capture" checked><span><b>잡으면 한 번 더</b></span></label>
+            <label class="g-check y-undo-opt"><input type="checkbox" name="undo"><span><b>물리기</b></span></label>
           </div>
         </fieldset>
         <fieldset><legend>먼저 할 팀</legend>
@@ -137,6 +145,7 @@
       <div class="y-results" id="yut-results" aria-label="보관한 결과" hidden></div>
       <p class="y-guide g-visually-hidden" id="yut-guide" aria-live="polite"></p><!-- 261212_1658: 안내 글은 화면 읽기에만(JJDD) -->
       <div class="y-acts" id="yut-acts"></div>
+      <p class="y-undo-row" hidden><button type="button" class="g-btn y-undo" id="yut-undo" hidden>↶ 한 수 물리기</button></p><!-- 261214_1940 LAUDE: 물리기(JJDD) -->
       <div class="g-win" id="yut-win" hidden aria-live="polite"></div>
       <!-- 261214_0812 LAUDE: 게임 중 컴퓨터 빠르기 막대(JJDD) -->
       <div class="y-pace" id="yut-pace" hidden>
@@ -178,7 +187,7 @@
           </tbody>
         </table>
       </div>
-      <p class="g-note">윷가락마다 배(평평한 면)와 등(둥근 면)이 나올 확률을 반반으로 둔 단순한 모형입니다. 실제 윷은 모양과 던지는 법에 따라 확률이 다릅니다.</p>
+      <p class="g-note">「반반」은 윷가락마다 배(평평한 면)와 등(둥근 면)이 나올 확률을 반반으로 둔 단순한 모형입니다. 「실제 윷처럼」은 등이 둥글어 배가 조금 더 잘 나온다고 보고 배를 60%로 둡니다. 그러면 도 15% · 개 35% · 걸 35% · 윷 13% · 모 3% 정도가 됩니다. 실제 윷은 모양과 던지는 법에 따라 확률이 다릅니다.</p>
       <ul>
         <li>팀마다 말이 4개 있습니다(설정에서 2개·3개로 줄일 수 있고, 숫자는 앞에서부터 씁니다). 설정에서 말에 붙일 숫자를 고를 수 있습니다(팀 번호, 생수·성수 1234·6789, 천수·지수 1379·2468). 숫자는 이름표일 뿐 규칙은 같습니다. 말은 오른쪽 아래 참먹이(출발·도착)에서 위쪽으로 출발해 윷판을 시계 반대 방향으로 돕니다. 자기 말 4개를 모두 완주시키면 이깁니다.</li>
         <li>한 차례에 한 번 던집니다. 윷이나 모가 나오면 결과를 보관하고 한 번 더 던집니다.</li>
@@ -193,6 +202,7 @@
         <li>판 위에 말이 없어 빽도를 쓸 수 없으면 그 결과는 버리고 넘어갑니다. 도 자리에서 빽도가 나오면 참먹이에 서고, 그 말은 다음에 앞으로 움직이면 바로 완주합니다.</li>
         <li>컴퓨터와 할 때는 내 팀을 고르면 다른 팀을 컴퓨터가 맡습니다. 컴퓨터 수준: 초급은 아무렇게나 둘 때가 많고, 중급은 완주·잡기를 노리지만 잡힐 자리는 잘 안 보며, 고급은 상대가 잡을 수 있는 자리까지 따집니다. 「컴퓨터끼리」를 고르면 두 팀을 모두 컴퓨터가 맡아 구경할 수 있고, 컴퓨터 빠르기는 천천히·보통·빠르게 가운데 고르고, 게임 중에도 말판 아래 막대로 조절할 수 있습니다.</li>
         <li>낙은 설정에서 켤 수 있습니다. 윷가락이 멍석 밖으로 나가면 그 던지기는 무효입니다. 앞서 윷·모로 보관한 결과는 그대로 쓰고, 보관한 결과가 없으면 상대 차례입니다. 사람끼리는 두 팀이 같은 정도로 나오고, 컴퓨터와 할 때 컴퓨터는 수준에 따라 낙이 나오는 정도가 다릅니다(초급일수록 자주).</li>
+        <li>물리기는 사람끼리 할 때 설정에서 켤 수 있습니다(기본은 꺼짐, 낙장불입). 켜면 말을 움직인 뒤 「한 수 물리기」 단추가 나오고, 누르면 바로 앞 한 수만 되돌립니다. 누구든 다음 윷을 던지면 물릴 수 없습니다. 컴퓨터와 할 때는 컴퓨터가 바로 이어 두므로 물리기가 없습니다.</li>
         <li>잡기를 고르는 규칙 같은 다른 변형 규칙은 이번 판에 없습니다.</li>
       </ul>
     </section>
@@ -203,6 +213,6 @@
   <footer class="site-footer">
     <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
   </footer>
-  <script type="module" src="261214_0812_game_Laude.js"></script>
+  <script type="module" src="261214_1956_game_Laude.js"></script>
 </body>
 </html>

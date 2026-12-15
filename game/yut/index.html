@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/style.css">
-  <link rel="stylesheet" href="261215_1912_game_Laude.css">
+  <link rel="stylesheet" href="261215_1915_game_Laude.css">
   <link rel="stylesheet" href="../../assets/i18n/261121_1836_language_Laude.css">
   <script type="module" src="../../assets/i18n/261209_1230_language_Laude.js"></script>
 </head>
@@ -149,8 +149,8 @@
       <div class="g-win" id="yut-win" hidden aria-live="polite"></div>
       <!-- 261214_0812 LAUDE: 게임 중 컴퓨터 빠르기 막대(JJDD) -->
       <div class="y-pace" id="yut-pace" hidden>
-        <label for="yut-pace-range">컴퓨터 빠르기 <b id="yut-pace-word">보통</b></label>
-        <div class="y-pace-bar"><span aria-hidden="true">느리게</span><input type="range" id="yut-pace-range" min="0" max="100" step="1" value="50"><span aria-hidden="true">빠르게</span></div>
+        <!-- 261215_1915 LAUDE: 한 줄로, 빠르기 말은 손잡이 위에(JJDD) -->
+        <div class="y-pace-bar"><span aria-hidden="true">느리게</span><span class="y-pace-track"><input type="range" id="yut-pace-range" min="0" max="100" step="1" value="50" aria-label="컴퓨터 빠르기"><b class="y-pace-word" id="yut-pace-word" aria-hidden="true">보통</b></span><span aria-hidden="true">빠르게</span></div>
         <p class="y-wake" id="yut-wake" hidden aria-live="polite"></p><!-- 261215_1217 LAUDE: 컴퓨터끼리 구경할 때 화면 켜짐 유지(JJDD) -->
       </div>
       <p class="g-actions">
@@ -215,6 +215,6 @@
   <footer class="site-footer">
     <p>© 2026 iYeok Project · <a href="https://github.com/michin-jjangddol/iyeok">Source</a> · <a href="https://github.com/michin-jjangddol/iyeok/blob/main/LICENSE">AGPL-3.0</a></p>
   </footer>
-  <script type="module" src="261215_1908_game_Laude.js"></script>
+  <script type="module" src="261215_1915_game_Laude.js"></script>
 </body>
 </html>

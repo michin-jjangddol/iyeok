@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/style.css">
-  <link rel="stylesheet" href="261215_1922_game_Laude.css">
+  <link rel="stylesheet" href="261215_1934_game_Laude.css">
   <link rel="stylesheet" href="../../assets/i18n/261121_1836_language_Laude.css">
   <script type="module" src="../../assets/i18n/261209_1230_language_Laude.js"></script>
 </head>
@@ -121,6 +121,7 @@
     </dialog>
     <section class="y-step" id="step-play" hidden aria-labelledby="board-title">
       <h2 id="board-title" class="g-visually-hidden">윷판</h2>
+      <div class="y-results y-results-top" id="yut-results" aria-label="보관한 결과" hidden></div><!-- 261215_1934 LAUDE: 윷 결과 줄은 말판 바로 위(JJDD) -->
       <div class="y-board"><svg id="yut-svg" class="y-svg" viewBox="-2 -2 104 104" role="img" aria-label="전통 윷판: 바깥 네모 20자리와 두 대각선, 가운데 방"></svg></div>
       <!-- 261212_1647 LAUDE: 사회자 말(누가 무엇을 던졌는지, 잡았다·업었다 등)은 말판 바로 아래(JJDD) -->
       <p class="y-flash" id="yut-flash" aria-live="polite"></p>
@@ -142,7 +143,6 @@
           <button type="button" class="g-btn g-primary y-throw t2" id="yut-throw-2">윷 던지기</button>
         </div>
       </div>
-      <div class="y-results" id="yut-results" aria-label="보관한 결과" hidden></div>
       <p class="y-guide g-visually-hidden" id="yut-guide" aria-live="polite"></p><!-- 261212_1658: 안내 글은 화면 읽기에만(JJDD) -->
       <div class="y-acts" id="yut-acts"></div>
       <p class="y-undo-row" hidden><button type="button" class="g-btn y-undo" id="yut-undo" hidden>↶ 한 수 물리기</button></p><!-- 261214_1940 LAUDE: 물리기(JJDD) -->

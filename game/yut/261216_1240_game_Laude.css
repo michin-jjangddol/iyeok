@@ -495,34 +495,29 @@ body.y-3d-open { overflow: hidden; }
 .y-under .y-throw.is-undo.t4 { color: var(--t4-deep); }
 .y-under .y-throw.is-undo:disabled { opacity: 0.5; }
 
-/* ---- 261216_1240: 가로형 — 말판을 가운데 두고 좌우에 자리 ---- */
+/* ---- 261216_1240: 가로형 — 말판을 가운데 두고 좌우에 자리 ----
+   팀 칸(말·확인 단추)과 윷 결과·멍석 상자는 세로형과 같은 모양(폭 7rem)으로 두고, 말판 크기에 맞춰 --k배로 함께 키운다(JS fitWide). */
 .y-table.is-wide {
-  --bw: min(44rem, calc(100svh - 5.5rem));
-  --tw: min(calc(100vw - 2rem), 76rem);
-  width: var(--tw); margin-inline: calc(50% - var(--tw) / 2); box-sizing: border-box;
-  --cg: clamp(0.6rem, 2vw, 1.6rem); display: grid; justify-content: center; column-gap: var(--cg); row-gap: 0.8rem;
-  grid-template-columns: minmax(0, 15rem) min(var(--bw), calc(100% - 13rem - 2 * var(--cg))) minmax(0, 15rem); /* 말판 먼저, 남는 폭을 양옆 자리로 */
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  --k: 1; --bw: 30rem; --cw: calc(7rem * var(--k));
+  width: calc(var(--bw) + 2 * var(--cw) + 2rem); max-width: calc(100vw - 2rem); margin-inline: calc(50% - min(calc(var(--bw) + 2 * var(--cw) + 2rem), calc(100vw - 2rem)) / 2); box-sizing: border-box;
+  display: grid; justify-content: center; align-content: start; column-gap: 1rem; row-gap: 0.75rem;
+  grid-template-columns: var(--cw) var(--bw) var(--cw);
+  grid-template-rows: auto auto auto auto;
   grid-template-areas: "s3 board s2" "res board st" "s0 board s1" ". flash .";
 }
 .y-table.is-wide > .y-under { display: contents; }
-.y-table.is-wide .y-side { display: grid; align-content: start; gap: 0.8rem; min-width: 0; }
+.y-table.is-wide .y-side, .y-table.is-wide .y-under .y-mid { zoom: var(--k); width: 7rem; min-width: 0; }
+.y-table.is-wide .y-side { display: grid; align-content: start; gap: 1.2rem; }
 .y-table.is-wide .y-under .y-side > * { grid-column: 1; grid-row: auto; }
 .y-table.is-wide .y-over .y-side > .y-throw { order: -1; }
-.y-table.is-wide .y-side[data-seat="3"] { grid-area: s3; }
-.y-table.is-wide .y-side[data-seat="2"] { grid-area: s2; }
-.y-table.is-wide .y-side[data-seat="0"] { grid-area: s0; align-content: end; }
-.y-table.is-wide .y-side[data-seat="1"] { grid-area: s1; align-content: end; }
-.y-table.is-wide .y-over .y-mid { grid-area: res; display: flex; align-self: stretch; }
-.y-table.is-wide .y-under:not(.y-over) .y-mid { grid-area: st; align-self: stretch; }
-.y-table.is-wide .y-res-box, .y-table.is-wide .y-sticks.y-mat { min-height: 7rem; }
-.y-table.is-wide > .y-board { grid-area: board; align-self: center; width: 100%; box-sizing: border-box; }
+.y-table.is-wide .y-side[data-seat="3"] { grid-area: s3; align-self: start; }
+.y-table.is-wide .y-side[data-seat="2"] { grid-area: s2; align-self: start; }
+.y-table.is-wide .y-side[data-seat="0"] { grid-area: s0; align-self: end; }
+.y-table.is-wide .y-side[data-seat="1"] { grid-area: s1; align-self: end; }
+.y-table.is-wide .y-over .y-mid { grid-area: res; display: block; align-self: center; }
+.y-table.is-wide .y-under:not(.y-over) .y-mid { grid-area: st; align-self: center; }
+.y-table.is-wide .y-res-box, .y-table.is-wide .y-sticks.y-mat { width: 7rem; height: 7rem; min-height: 0; }
+.y-table.is-wide > .y-board { grid-area: board; grid-row: 1 / span 3; align-self: center; width: 100%; box-sizing: border-box; }
 .y-table.is-wide .y-svg { max-height: none; }
 .y-table.is-wide > .y-flash { grid-area: flash; margin: 0; }
-.y-table.is-wide .y-under .y-throw { padding: 0.65rem 0.4rem; }
 body.y-wide { overflow-x: clip; } /* 스크롤 막대 폭만큼 넘쳐도 가로 스크롤은 없게 */
-@media (max-height: 520px) { /* 휴대폰 가로: 양옆 가운데 칸을 낮게 */
-  .y-table.is-wide { row-gap: 0.5rem; --bw: calc(100svh - 4.5rem); }
-  .y-table.is-wide .y-res-box, .y-table.is-wide .y-sticks.y-mat { min-height: 3.5rem; }
-  .y-table.is-wide .y-side { gap: 0.6rem; }
-}

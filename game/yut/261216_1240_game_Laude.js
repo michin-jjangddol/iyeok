@@ -293,21 +293,14 @@ function layoutView() {
   $("yut-layout").textContent = wide ? "세로형으로" : "가로형으로";
   fitWide(); fitFlash(); draw3d();
 }
-// 가로형 크기: 말판 높이 = 양옆 기둥(자리 + 상자 + 자리) 높이가 되게 --k를 정하고, 화면 높이와 폭 안에 맞춘다
+// 가로형: 말판 크기에 맞춰 말 칸·단추·사회자 글을 함께 키움(세로형 휴대폰 말판 351px일 때 1배)
 function fitWide() {
-  const tb = $("yut-table");
-  if (!tb.classList.contains("is-wide")) { tb.style.removeProperty("--k"); tb.style.removeProperty("--bw"); return; }
-  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, k0 = parseFloat(tb.style.getPropertyValue("--k")) || 1;
-  const h0 = Math.max(...[...tb.querySelectorAll(".y-side")].map((e) => e.getBoundingClientRect().height)) / k0 || 9 * rem, w0 = 7 * rem;
-  const rg = 0.75 * rem, cg = rem, D = 2 * h0 + w0; // 기둥 높이 = k·D + 2·rg
-  const H = window.innerHeight - 4.2 * rem, W = document.documentElement.clientWidth - 2 * rem - 2 * cg;
-  let bw = Math.max(8 * rem, H);
-  if (bw + 2 * w0 * ((bw - 2 * rg) / D) > W) bw = (W + 4 * w0 * rg / D) / (1 + 2 * w0 / D);
-  // 낮은 화면(휴대폰 가로)에서는 팀 칸이 너무 작아지지 않게, 기둥은 화면 높이까지 써도 된다(말판은 기둥 가운데)
-  const k = Math.max(0.5, (bw - 2 * rg) / D, Math.min(1, (window.innerHeight - 2 * rem - 2 * rg) / D, (W - bw) / (2 * w0)));
-  tb.style.setProperty("--k", k.toFixed(3)); tb.style.setProperty("--bw", `${Math.floor(bw)}px`);
+  const tb = $("yut-table"), wide = tb.classList.contains("is-wide");
+  const k = wide ? Math.min(2.2, Math.max(0.8, tb.querySelector(".y-board").getBoundingClientRect().width / 351)) : 1;
+  if (wide) tb.style.setProperty("--k", k.toFixed(3)); else tb.style.removeProperty("--k");
 }
 window.addEventListener("resize", () => { if (state) fitWide(); });
+
 WIDE_MQ?.addEventListener?.("change", () => { if (layoutMode === "auto") layoutView(); });
 $("yut-layout").addEventListener("click", () => {
   layoutMode = isWide() ? "tall" : "wide";
@@ -345,7 +338,7 @@ function start(s) {
   sticksView(null);
   show("step-play");
   render();
-  layoutMode = s.screen || "auto"; layoutView(); // 261216_1240: 팀 칸을 채운 뒤에 높이를 재서 맞춘다
+  layoutMode = s.screen || "auto"; layoutView(); // 261216_1240
   (isWide() ? $("yut-table") : $("step-play")).scrollIntoView?.({ block: "start" }); // 261216_1240: 가로형은 말판 줄이 화면에 꽉 차게 · 261212_1811: 설정이 길어져서, 시작하면 말판이 보이게
   if (!cpuTurn()) throwBtn().focus({ preventScroll: true });
   if (watching()) wakeOn(); else wakeOff();

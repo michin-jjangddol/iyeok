@@ -783,6 +783,6 @@ assert.ok(read("game/yut/261214_0731_game_Laude.css").includes(".g-form fieldset
   const t = page.indexOf('<div class="y-table" id="yut-table">');
   assert.ok(t > 0 && t < page.indexOf('<div class="y-under y-over">') && page.indexOf('id="yut-sticks"') < page.indexOf('<p class="y-guide'), "말판 줄 묶음");
   assert.ok(j.includes('screen: ["tall", "wide"].includes(f.get("screen")) ? f.get("screen") : "auto"') && j.includes('layoutMode === "auto" && !!WIDE_MQ?.matches'), "자동은 화면이 가로로 넓으면 가로형");
-  assert.ok(css.includes('grid-template-areas: "s3 board s2" "res board st" "s0 board s1" ". flash .";'), "가로형: 말판 가운데, 자리는 귀퉁이 그대로 좌우");
+  assert.ok(css.includes('grid-template-areas: "b3 t3 board t2 b2" "res res board st st" "b0 t0 board t1 b1" ". . flash . .";'), "가로형: 세로형을 90° 돌림 — 단추는 바깥 가장자리, 말 칸은 말판 쪽");
 }
 console.log("yut (1240): passed");

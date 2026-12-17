@@ -294,8 +294,11 @@ function layoutView() {
   fitWide(); fitFlash(); draw3d();
 }
 // 가로형: 말판 크기에 맞춰 말 칸·단추·사회자 글을 함께 키움(세로형 휴대폰 말판 351px일 때 1배)
+let vhW = 0, vhH = 0; // 가로형 높이: 실제로 보이는 화면 높이(폰 주소창이 접히면 더 커짐 — 커질 때만 따라감, 돌리면 새로)
 function fitWide() {
   const tb = $("yut-table"), wide = tb.classList.contains("is-wide");
+  if (innerWidth !== vhW) { vhW = innerWidth; vhH = innerHeight; } else vhH = Math.max(vhH, innerHeight);
+  if (wide) tb.style.setProperty("--vh", vhH + "px"); else tb.style.removeProperty("--vh");
   const k = wide ? Math.min(4, Math.max(0.6, tb.querySelector(".y-board").getBoundingClientRect().width / 351)) : 1;
   if (wide) tb.style.setProperty("--k", k.toFixed(3)); else tb.style.removeProperty("--k");
 }
@@ -304,7 +307,7 @@ window.addEventListener("resize", () => { if (state) fitWide(); });
 // 폰을 돌리면(자동) 그 방향에 맞추고, 게임 줄을 화면 맨 위로 — 진행 중인 판은 그대로
 WIDE_MQ?.addEventListener?.("change", () => {
   layoutTemp = null; if (!state || layoutMode !== "auto") return;
-  layoutView(); setTimeout(() => (isWide() ? $("yut-table") : $("step-play")).scrollIntoView?.({ block: "start" }), 150);
+  layoutView(); setTimeout(() => { fitWide(); (isWide() ? $("yut-table") : $("step-play")).scrollIntoView?.({ block: "start" }); }, 450); // 폰이 다 돈 뒤에
 });
 $("yut-layout").addEventListener("click", () => {
   layoutTemp = isWide() ? "tall" : "wide"; // 이 판에서만 — 설정의 「화면」은 그대로

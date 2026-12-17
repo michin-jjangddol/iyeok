@@ -302,6 +302,15 @@
 .y-3d-help { margin: 0.5rem 0 0; text-align: center; font-size: 0.8rem; color: var(--ink-soft); }
 .y-3d-box .g-actions { margin: 0.6rem 0 0.2rem; }
 body.y-3d-open { overflow: hidden; }
+/* 261216_1240: 화면이 낮으면(폰 가로) 아래가 잘리지 않게 — 윷 그림은 정사각형으로 높이에 맞추고 설명·단추는 오른쪽에 */
+.y-3d-box { max-height: 100%; overflow: auto; box-sizing: border-box; }
+@media (max-height: 520px) and (orientation: landscape) {
+  .y-3d-box { width: auto; display: grid; grid-template-columns: auto 11rem; grid-template-rows: 1fr auto; column-gap: 0.9rem; align-items: center; }
+  .y-3d-big { grid-row: 1 / span 2; width: calc(100dvh - 58px); max-height: none; }
+  .y-3d-help { margin: 0; align-self: end; word-break: keep-all; }
+  .y-3d-box .g-actions { align-self: start; flex-direction: column; flex-wrap: nowrap; gap: 0.5rem; margin: 0.6rem 0 0; }
+  .y-3d-box .g-actions .g-btn { width: 100%; margin: 0; }
+}
 
 /* ---- 261214_0651: 팀 색 고르기 ---- */
 .y-color-note { margin: 0.2rem 0 0; }

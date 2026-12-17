@@ -785,5 +785,6 @@ assert.ok(read("game/yut/261214_0731_game_Laude.css").includes(".g-form fieldset
   assert.ok(j.includes('screen: ["tall", "wide"].includes(f.get("screen")) ? f.get("screen") : "auto"') && j.includes('m === "auto" && !!WIDE_MQ?.matches') && j.includes("layoutTemp = null; if (!state || layoutMode !== \"auto\") return;"), "자동은 화면이 가로로 넓으면 가로형");
   assert.ok(css.includes('grid-template-areas: "b3 t3 board t2 b2" "res res board st st" "b0 t0 board t1 b1" ". . flash . .";'), "가로형: 세로형을 90° 돌림 — 단추는 바깥 가장자리, 말 칸은 말판 쪽");
   assert.ok(css.includes("--tw: calc(var(--bw) * 1.92);") && css.includes("writing-mode: vertical-rl; text-orientation: upright;"), "가로형: 세로형 비율 그대로(말판 1 : 양옆 0.41), 단추는 세로로 긴 알약·글자는 똑바로");
+  assert.ok(css.includes("@media (max-height: 520px) and (orientation: landscape) {\n  .y-3d-box { width: auto; display: grid;"), "윷 크게 보기: 폰 가로에서도 아래가 잘리지 않게");
 }
 console.log("yut (1240): passed");

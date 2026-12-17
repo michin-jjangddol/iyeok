@@ -547,3 +547,7 @@ body.y-3d-open { overflow: hidden; }
 body.y-wide { overflow-x: clip; } /* 스크롤 막대 폭만큼 넘쳐도 가로 스크롤은 없게 */
 /* 261217_1827: 영어(아이역 홈에서 English)일 때 가로형 세로 단추 — 알파벳은 한 글자씩 세우지 않고 옆으로 눕혀 한 줄로 */
 html[data-language="en"] .y-table.is-wide .y-under .y-throw { text-orientation: mixed; letter-spacing: 0; word-spacing: 0; }
+/* 261217_1827: 영어는 낱말이 길어(Counterclockwise 등) 한 줄 단추 글이 칸을 넘지 않게 줄바꿈 허용(사전에 줄바꿈 자리 표시) */
+html[data-language="en"] .y-row .g-opt b { white-space: normal; hyphens: manual; overflow-wrap: anywhere; line-height: 1.25; }
+html[data-language="en"] .y-checks .g-check b { white-space: normal; }
+html[data-language="en"] .y-checks .g-check span { line-height: 1.3; }

@@ -285,8 +285,8 @@ const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // 261216_1240: 화면 배치 — 자동(가로로 넓으면 가로형) · 세로형 · 가로형
 const WIDE_MQ = window.matchMedia?.("(min-aspect-ratio: 5/4) and (min-width: 600px)");
-let layoutMode = "auto";
-const isWide = () => layoutMode === "wide" || (layoutMode === "auto" && !!WIDE_MQ?.matches);
+let layoutMode = "auto", layoutTemp = null; // layoutTemp: 게임 중 단추로 잠깐 바꾼 것 — 폰을 돌리면 풀림
+const isWide = () => { const m = layoutTemp || layoutMode; return m === "wide" || (m === "auto" && !!WIDE_MQ?.matches); };
 function layoutView() {
   const wide = isWide();
   $("yut-table").classList.toggle("is-wide", wide); document.body.classList.toggle("y-wide", wide);
@@ -301,12 +301,14 @@ function fitWide() {
 }
 window.addEventListener("resize", () => { if (state) fitWide(); });
 
-WIDE_MQ?.addEventListener?.("change", () => { if (layoutMode === "auto") layoutView(); });
+// 폰을 돌리면(자동) 그 방향에 맞추고, 게임 줄을 화면 맨 위로 — 진행 중인 판은 그대로
+WIDE_MQ?.addEventListener?.("change", () => {
+  layoutTemp = null; if (!state || layoutMode !== "auto") return;
+  layoutView(); setTimeout(() => (isWide() ? $("yut-table") : $("step-play")).scrollIntoView?.({ block: "start" }), 150);
+});
 $("yut-layout").addEventListener("click", () => {
-  layoutMode = isWide() ? "tall" : "wide";
-  const r = form.querySelector(`input[name="screen"][value="${layoutMode}"]`); if (r) r.checked = true;
-  save({ screen: layoutMode }); layoutView();
-  $("yut-table").scrollIntoView?.({ block: "nearest" });
+  layoutTemp = isWide() ? "tall" : "wide"; // 이 판에서만 — 설정의 「화면」은 그대로
+  layoutView(); $("yut-table").scrollIntoView?.({ block: "start" });
 });
 function show(id) { for (const s of document.querySelectorAll(".y-step")) s.hidden = s.id !== id; }
 form.addEventListener("submit", (e) => { e.preventDefault(); const s = readSetup(); if (s.seats.filter((x) => x.kind !== "off").length < 2) return; save({ ...s, seats: s.seats.map((x, i) => ({ kind: x.kind, name: form.elements[`name${i}`].value.trim() })) }); start(s); }); // 261212_1647: 이름은 적은 그대로 저장(비우면 비운 채)
@@ -338,7 +340,7 @@ function start(s) {
   sticksView(null);
   show("step-play");
   render();
-  layoutMode = s.screen || "auto"; layoutView(); // 261216_1240
+  layoutMode = s.screen || "auto"; layoutTemp = null; layoutView(); // 261216_1240
   (isWide() ? $("yut-table") : $("step-play")).scrollIntoView?.({ block: "start" }); // 261216_1240: 가로형은 말판 줄이 화면에 꽉 차게 · 261212_1811: 설정이 길어져서, 시작하면 말판이 보이게
   if (!cpuTurn()) throwBtn().focus({ preventScroll: true });
   if (watching()) wakeOn(); else wakeOff();

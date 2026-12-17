@@ -501,7 +501,7 @@ body.y-3d-open { overflow: hidden; }
 .y-table.is-wide {
   /* 세로형 휴대폰 화면의 실제 비율(말판 = 1): 위·아래 띠 0.41(단추 0.105 · 틈 0.045 · 말 칸 0.265), 말 칸 높이 0.264, 가운데 상자 0.4, 틈 0.036
      → 가로형은 이 비율 그대로 90° 돌려 말판 양옆에 둔다. 남는 가로 공간은 비워 두고 개별 칸을 늘리지 않는다(JJDD·SHANA) */
-  --bw: max(9rem, min(calc(100svh - 5rem), calc((100vw - 2rem) / 1.92)));
+  --bw: max(9rem, min(calc((100svh - 1.5rem) / 1.14), calc((100vw - 2rem) / 1.92))); /* 높이: 말판 + 위 팀 이름 + 아래 사회자 글이 한 화면에 */
   --tw: calc(var(--bw) * 1.92);
   width: var(--tw); margin-inline: calc(50% - var(--tw) / 2); box-sizing: border-box;
   display: grid; column-gap: calc(var(--bw) * 0.045); row-gap: calc(var(--bw) * 0.036);
@@ -529,4 +529,6 @@ body.y-3d-open { overflow: hidden; }
 .y-table.is-wide .y-svg { max-height: none; }
 .y-table.is-wide > .y-flash { grid-area: flash; margin: 0; }
 .y-table.is-wide .y-under .y-tray, .y-table.is-wide .y-under .y-throw, .y-table.is-wide > .y-flash { zoom: var(--k, 1); } /* 말판이 커진 만큼 말·단추·글자도(세로형 휴대폰 말판 351px 기준, JS) */
+/* 세로형인데 화면이 가로로 넓을 때: 말판 틀만 넓고 안쪽 윷판은 작게 남지 않게, 세로형 전체를 윷판 크기에 맞춰 가운데로 */
+.y-table:not(.is-wide) { max-width: calc(62vh + 18px); margin-inline: auto; }
 body.y-wide { overflow-x: clip; } /* 스크롤 막대 폭만큼 넘쳐도 가로 스크롤은 없게 */

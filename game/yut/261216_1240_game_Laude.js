@@ -300,7 +300,7 @@ function fitWide() {
   if (innerWidth !== vhW) { vhW = innerWidth; vhH = innerHeight; } else vhH = Math.max(vhH, innerHeight);
   if (wide) tb.style.setProperty("--vh", vhH + "px"); else tb.style.removeProperty("--vh");
   const k = wide ? Math.min(4, Math.max(0.6, tb.querySelector(".y-board").getBoundingClientRect().width / 351)) : 1;
-  if (wide) tb.style.setProperty("--k", k.toFixed(3)); else tb.style.removeProperty("--k");
+  if (wide) { tb.style.setProperty("--k", k.toFixed(3)); tb.style.setProperty("--ks", (k * 1.11).toFixed(3)); } else { tb.style.removeProperty("--k"); tb.style.removeProperty("--ks"); } // --ks: 양옆 팀 띠(말판+사회자 글 높이)
 }
 window.addEventListener("resize", () => { if (state) fitWide(); });
 

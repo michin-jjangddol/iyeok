@@ -296,7 +296,7 @@ function layoutView() {
 // 가로형: 말판 크기에 맞춰 말 칸·단추·사회자 글을 함께 키움(세로형 휴대폰 말판 351px일 때 1배)
 function fitWide() {
   const tb = $("yut-table"), wide = tb.classList.contains("is-wide");
-  const k = wide ? Math.min(2.2, Math.max(0.8, tb.querySelector(".y-board").getBoundingClientRect().width / 351)) : 1;
+  const k = wide ? Math.min(4, Math.max(0.6, tb.querySelector(".y-board").getBoundingClientRect().width / 351)) : 1;
   if (wide) tb.style.setProperty("--k", k.toFixed(3)); else tb.style.removeProperty("--k");
 }
 window.addEventListener("resize", () => { if (state) fitWide(); });

@@ -497,14 +497,16 @@ body.y-3d-open { overflow: hidden; }
 
 /* ---- 261216_1240: 가로형 — 세로형 화면을 90° 돌린 배치(JJDD) ----
    세로형: 위 [단추/말 칸 | 윷 결과 | 단추/말 칸] · 말판 · 아래 [말 칸/단추 | 멍석 | 말 칸/단추]
-   가로형: 왼쪽 [단추 | 말 칸] · 윷 결과 · [단추 | 말 칸] — 말판 — 오른쪽 [말 칸 | 단추] · 멍석 · [말 칸 | 단추]. 단추는 화면 바깥 가장자리, 화면을 꽉 채운다 */
+   가로형: 왼쪽 [단추 | 말 칸] · 윷 결과 · [단추 | 말 칸] — 말판 — 오른쪽 [말 칸 | 단추] · 멍석 · [말 칸 | 단추]. 단추는 화면 바깥 가장자리, 크기 비율은 세로형 그대로 */
 .y-table.is-wide {
-  --bw: max(9rem, min(calc(100svh - 5rem), calc(100vw - 2rem - 2 * 11rem - 4 * 0.75rem)));
-  --tw: min(calc(100vw - 2rem), calc(var(--bw) + 2 * 24rem));
+  /* 세로형 휴대폰 화면의 실제 비율(말판 = 1): 위·아래 띠 0.41(단추 0.105 · 틈 0.045 · 말 칸 0.265), 말 칸 높이 0.264, 가운데 상자 0.4, 틈 0.036
+     → 가로형은 이 비율 그대로 90° 돌려 말판 양옆에 둔다. 남는 가로 공간은 비워 두고 개별 칸을 늘리지 않는다(JJDD·SHANA) */
+  --bw: max(9rem, min(calc(100svh - 5rem), calc((100vw - 2rem) / 1.92)));
+  --tw: calc(var(--bw) * 1.92);
   width: var(--tw); margin-inline: calc(50% - var(--tw) / 2); box-sizing: border-box;
-  display: grid; column-gap: 0.75rem; row-gap: 0.75rem;
-  grid-template-columns: minmax(3.6rem, 0.5fr) minmax(7rem, 1fr) var(--bw) minmax(7rem, 1fr) minmax(3.6rem, 0.5fr);
-  grid-template-rows: minmax(auto, 0.82fr) minmax(5rem, 1.2fr) minmax(auto, 0.82fr) auto; padding-top: calc(0.9rem * var(--k, 1)); /* 세로형 가로 비율(0.82 : 1.2 : 0.82)을 그대로 세로로 */
+  display: grid; column-gap: calc(var(--bw) * 0.045); row-gap: calc(var(--bw) * 0.036);
+  grid-template-columns: calc(var(--bw) * 0.105) calc(var(--bw) * 0.265) var(--bw) calc(var(--bw) * 0.265) calc(var(--bw) * 0.105);
+  grid-template-rows: calc(var(--bw) * 0.264) calc(var(--bw) * 0.4) calc(var(--bw) * 0.264) auto; padding-top: calc(0.9rem * var(--k, 1));
   grid-template-areas: "b3 t3 board t2 b2" "res res board st st" "b0 t0 board t1 b1" ". . flash . .";
 }
 .y-table.is-wide > .y-under { display: contents; }
@@ -517,14 +519,14 @@ body.y-3d-open { overflow: hidden; }
 .y-table.is-wide .y-side[data-seat="0"] > .y-tray { grid-area: t0; }
 .y-table.is-wide .y-side[data-seat="1"] > .y-throw { grid-area: b1; }
 .y-table.is-wide .y-side[data-seat="1"] > .y-tray { grid-area: t1; }
-.y-table.is-wide .y-under .y-tray { align-self: stretch; justify-content: center; }
-.y-table.is-wide .y-under .y-throw { align-self: stretch; height: auto; padding: 0.5rem 0.3rem; writing-mode: horizontal-tb; white-space: normal; }
+.y-table.is-wide .y-under .y-tray { align-self: stretch; justify-content: center; min-height: 0; }
+/* 단추도 90° 돌린 모양(세로로 긴 알약). 글자는 세로쓰기로 똑바로 서게 */
+.y-table.is-wide .y-under .y-throw { align-self: stretch; justify-self: stretch; height: auto; min-height: 0; padding: 0.4rem 0; writing-mode: vertical-rl; text-orientation: upright; white-space: nowrap; letter-spacing: -0.04em; word-spacing: -0.55em; display: flex; align-items: center; justify-content: center; }
 .y-table.is-wide .y-over .y-mid { grid-area: res; display: block; align-self: stretch; }
 .y-table.is-wide .y-under:not(.y-over) .y-mid { grid-area: st; align-self: stretch; }
-.y-table.is-wide .y-res-box, .y-table.is-wide .y-sticks.y-mat { width: 100%; height: 100%; min-height: 5rem; }
+.y-table.is-wide .y-res-box, .y-table.is-wide .y-sticks.y-mat { width: 100%; height: 100%; min-height: 0; }
 .y-table.is-wide > .y-board { grid-area: board; align-self: start; width: 100%; box-sizing: border-box; }
 .y-table.is-wide .y-svg { max-height: none; }
 .y-table.is-wide > .y-flash { grid-area: flash; margin: 0; }
-.y-table.is-wide .y-under .y-tray, .y-table.is-wide > .y-flash { zoom: var(--k, 1); }
-.y-table.is-wide .y-under .y-throw { font-size: calc(0.88rem * min(var(--k, 1), 1.5)); word-break: keep-all; } /* 말판이 커진 만큼 말·글자도(세로형 휴대폰 말판 351px 기준, JS) */
+.y-table.is-wide .y-under .y-tray, .y-table.is-wide .y-under .y-throw, .y-table.is-wide > .y-flash { zoom: var(--k, 1); } /* 말판이 커진 만큼 말·단추·글자도(세로형 휴대폰 말판 351px 기준, JS) */
 body.y-wide { overflow-x: clip; } /* 스크롤 막대 폭만큼 넘쳐도 가로 스크롤은 없게 */
